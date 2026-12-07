@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Host in Theia | Hydranium | EMF Cloud</title>
+  <meta name="description" content="Use this when your language's editors live in a Theia application: text through the LSP head, forms and views through the data head, and diagrams through the…">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/hydranium/guides/host-in-theia/">
+  <link rel="preload" href="../../../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <link rel="icon" href="../../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Host in Theia | Hydranium | EMF Cloud">
+  <meta property="og:description" content="Use this when your language's editors live in a Theia application: text through the LSP head, forms and views through the data head, and diagrams through the…">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/hydranium/guides/host-in-theia/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Host in Theia | Hydranium | EMF Cloud">
+  <meta name="twitter:description" content="Use this when your language's editors live in a Theia application: text through the LSP head, forms and views through the data head, and diagrams through the…">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../../../assets/js/theme.js"></script>
+  <script defer src="../../../../assets/js/copy.js"></script>
+  <script defer src="../../../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../../../">
+      <img src="../../../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../../architecture/">Architecture</a></li>
+        <li><a href="../../../../ai/">AI</a></li>
+        <li><a href="../../../../migration/">Migration</a></li>
+        <li><a href="../../../../components/">Components</a></li>
+        <li><a href="../../../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../../../">Overview</a></li><li class="is-current-set"><a href="../../">Hydranium</a><div class="docs-nav__pages"><p class="docs-nav__group" id="docs-nav-group-0">Adopting</p><ul aria-labelledby="docs-nav-group-0"><li><a href="../../adopting/getting-started/">Getting started</a></li><li><a href="../../adopting/packages/">Packages</a></li><li><a href="../../adopting/requirements/">Requirements</a></li><li><a href="../../adopting/troubleshooting/">Troubleshooting</a></li><li><a href="../../adopting/status/">Status and limitations</a></li></ul><p class="docs-nav__group" id="docs-nav-group-1">Concepts</p><ul aria-labelledby="docs-nav-group-1"><li><a href="../../concepts/how-it-works/">How it works</a></li><li><a href="../../concepts/customizing-services/">Customizing services</a></li><li><a href="../../concepts/customizing-names-and-scope/">Customizing names, scope and visibility</a></li><li><a href="../../concepts/document-layers/">The four document layers</a></li></ul><p class="docs-nav__group" id="docs-nav-group-2">Guides</p><ul aria-labelledby="docs-nav-group-2"><li><a href="../coding-agent-skills/">Work with coding-agent skills</a></li><li><a href="../add-validation-check/">Add a validation check</a></li><li><a href="../ship-a-standard-library/">Ship a standard library</a></li><li><a href="../translate-your-language/">Translate your language</a></li><li><a href="../test-your-language/">Test your language</a></li><li><a href="../data-server-method/">Add a data-server method</a></li><li><a href="../editable-diagram/">Make a diagram editable</a></li><li><a href="../connect-a-data-client/">Connect a data client</a></li><li><a href="./" aria-current="page">Host in Theia</a></li><li><a href="../host-in-a-browser/">Host in a browser</a></li><li><a href="../host-in-vscode/">Host in VS Code</a></li><li><a href="../compose-a-server/">Compose a server by hand</a></li></ul></div></li><li><a href="../../../modelhub/">Model Hub</a></li><li><a href="../../../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="host-in-theia">Host in Theia</h1>
+<p class="callout callout--warning docs-status" data-pagefind-ignore><span class="callout__title">Alpha.</span> The Hydranium API still changes between releases, so pin exact versions. <a href="../../adopting/status/">Status and limitations</a></p>
+
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#the-seam">The seam</a></li><li class="docs-toc__l2"><a href="#steps">Steps</a></li><li class="docs-toc__l2"><a href="#unsaved-diagrams-and-reloads">Unsaved diagrams and reloads</a></li><li class="docs-toc__l2"><a href="#things-to-know">Things to know</a></li></ul></nav></details>
+
+<p>Use this when your language's editors live in a Theia application: text
+through the LSP head, forms and views through the data head, and diagrams
+through the GLSP head. The order-flow example splits it over three packages:
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/order-flow/theia/README.md"><code>theia</code></a>, the Theia extension,
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/order-flow/theia-app/README.md"><code>theia-app</code></a>, the application
+that loads it, and
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/order-flow/vscode-servers/README.md"><code>vscode-servers</code></a>, which
+launches the server;
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/order-flow/theia-electron-app/README.md"><code>theia-electron-app</code></a>
+loads the same extension in Electron. <code>init --hosts theia-browser</code> scaffolds
+the same three for your own language, and <code>--hosts theia-electron</code> the
+Electron application. The extension comes with the diagram editor, a command
+reading a file through the data head and the connection hardening, which
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/bookstore/theia/README.md">bookstore's</a> shows as emitted.</p>
+<p>Heads: LSP · data · GLSP</p>
+<h2 id="the-seam">The seam</h2>
+<p>Three libraries carry the Theia side, and none of them is a Theia extension on
+its own: your extension declares the <code>theiaExtensions</code> entries and binds from
+them.</p>
+<ul>
+<li><code>@hydranium/client-theia</code>: what every head shares, such as the output-channel
+logger, the editor's save handling, and the backend's socket bridge;</li>
+<li><code>@hydranium/data-client-theia</code>: the data head's connection;</li>
+<li><code>@hydranium/glsp-client-theia</code>: the diagram, over <code>@hydranium/glsp-client</code>,
+whose classes it binds for you.</li>
+</ul>
+<p>Each head gets a frontend module and a backend module. The backend forwards
+the frontend's channel to the head's socket on the server, so the server runs
+outside Theia's backend and announces its ports.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>
+<p><strong>Launch the server.</strong> In the example, a small VS Code extension, sideloaded
+through <code>@theia/plugin-ext</code>, forks the language server over IPC and
+publishes each socket head's port as a command, such as
+<code>order-flow.port.glsp</code>. It contributes nothing else: hosting your full VS
+Code extension in Theia as well would register its custom editors, and every
+diagram file would get two <em>Open With</em> entries.</p>
+</li>
+<li>
+<p><strong>Bind the shared pieces in a frontend module.</strong> Call <code>bindChannelLogger</code>,
+so the frontend's log lines land beside the server's, and
+<code>bindLogLevelPreference</code>. Call <code>bindEditorDiskSync</code> as soon as any head can
+save a file an editor has open: without it, Theia keeps the editor dirty
+after the server saves, and the editor's next save applies its edits a
+second time. Call <code>bindReadOnlyContentResources(rebind)</code> to default content
+resources without a save operation or an explicit read-only policy to
+read-only, including libraries supplied by your language server.</p>
+</li>
+<li>
+<p><strong>Connect the data head.</strong> In the frontend, subclass <code>ChannelDataPort</code> with
+your service path, bind it as a singleton, and bind the connection over it
+with <code>bindDataConnection</code>. In the backend, export
+<code>createDataServerConnectionContainerModule(MyHandler)</code>, where <code>MyHandler</code>
+extends <code>DataServerConnectionHandler</code> and names the port command. Every part
+of your UI then takes its own session on that one connection; see
+<a href="../connect-a-data-client/">Connect a data client</a>. A second channel on the
+same service path is refused without an error, and the second consumer
+waits forever.</p>
+</li>
+<li>
+<p><strong>Mount the diagram.</strong> In the frontend, subclass
+<code>AbstractHydraniumGlspTheiaFrontendModule</code> and declare its
+<code>diagramLanguage</code>, <code>diagramConfiguration</code> and <code>diagramManager</code>. Return a
+subclass of <code>HydraniumGlspClientContribution</code> from its
+<code>bindClientContribution()</code>: it waits for a workspace before it starts the
+client, and starts a new one after a lost connection. In the backend, extend
+<code>GlspServerConnectionHandler</code>. When the LSP head already
+reports the same problems, set <code>propagateMarkersToProblemsView</code> to <code>false</code>
+in your diagram configuration, so the Problems view lists them once.</p>
+</li>
+<li>
+<p><strong>Check the port command names with a test.</strong> When a backend names a port
+command nobody registered, it keeps asking for the port forever, with no
+error. The example's <code>test/order-flow-host-port-commands.test.ts</code> checks the
+names against the server's own.</p>
+</li>
+</ol>
+<h2 id="unsaved-diagrams-and-reloads">Unsaved diagrams and reloads</h2>
+<p>A diagram keeps its unsaved changes across a reload or a reconnect of its
+window, as long as the server is still the same one. The diagram comes back
+under the same client id, with a resume token the window keeps, and takes its
+old session over. That works when the server outlives the page, as one server
+for all windows or a standalone socket server does. A server the plugin host
+starts, as in the example, is a new process after a reload, because Theia
+starts a new plugin host for every page load; there, only a reconnect within
+Theia's <code>frontendConnectionTimeout</code> keeps the server and the unsaved text.
+The scaffold sets it and binds <code>bindConnectionResilience</code> from
+<code>@hydranium/client-theia</code> on both ends, so messages sent while the socket is
+down, up to <code>connectionBufferBytes</code>, wait for the reconnect. In Electron the
+frontend call does nothing, and only the backend half runs.</p>
+<p>The window's id and token come from <code>WindowSessionService</code>, which keeps them in
+<code>sessionStorage</code>: a reload resumes, and a duplicated tab starts afresh. Rebind
+it if your application has its own notion of a window.</p>
+<h2 id="things-to-know">Things to know</h2>
+<ul>
+<li><strong>Theia themes do not colour semantic tokens</strong>, so the server's semantic
+highlighting shows in VS Code but not in Theia; see
+<a href="../../adopting/status/#semantic-tokens-add-no-colour-in-theia">Status and limitations</a>.</li>
+<li><strong>A diagram whose identifier is still in use does not open</strong>; see
+<a href="../../adopting/troubleshooting/#a-diagram-does-not-open-saying-its-identifier-is-in-use">Troubleshooting</a>.</li>
+</ul>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/hydranium/edit/main/docs/guides/host-in-theia.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#the-seam">The seam</a></li><li class="docs-toc__l2"><a href="#steps">Steps</a></li><li class="docs-toc__l2"><a href="#unsaved-diagrams-and-reloads">Unsaved diagrams and reloads</a></li><li class="docs-toc__l2"><a href="#things-to-know">Things to know</a></li></ul></nav>
+</div>
+<script defer src="../../../../assets/js/docs-search.js"></script>
+<script type="module" src="../../../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Ship a standard library | Hydranium | EMF Cloud</title>
+  <meta name="description" content="Use this when your language has built-ins that every model can reference without importing anything: primitive types, a base library of common definitions. The…">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/hydranium/guides/ship-a-standard-library/">
+  <link rel="preload" href="../../../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <link rel="icon" href="../../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Ship a standard library | Hydranium | EMF Cloud">
+  <meta property="og:description" content="Use this when your language has built-ins that every model can reference without importing anything: primitive types, a base library of common definitions. The…">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/hydranium/guides/ship-a-standard-library/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ship a standard library | Hydranium | EMF Cloud">
+  <meta name="twitter:description" content="Use this when your language has built-ins that every model can reference without importing anything: primitive types, a base library of common definitions. The…">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../../../assets/js/theme.js"></script>
+  <script defer src="../../../../assets/js/copy.js"></script>
+  <script defer src="../../../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../../../">
+      <img src="../../../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../../architecture/">Architecture</a></li>
+        <li><a href="../../../../ai/">AI</a></li>
+        <li><a href="../../../../migration/">Migration</a></li>
+        <li><a href="../../../../components/">Components</a></li>
+        <li><a href="../../../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../../../">Overview</a></li><li class="is-current-set"><a href="../../">Hydranium</a><div class="docs-nav__pages"><p class="docs-nav__group" id="docs-nav-group-0">Adopting</p><ul aria-labelledby="docs-nav-group-0"><li><a href="../../adopting/getting-started/">Getting started</a></li><li><a href="../../adopting/packages/">Packages</a></li><li><a href="../../adopting/requirements/">Requirements</a></li><li><a href="../../adopting/troubleshooting/">Troubleshooting</a></li><li><a href="../../adopting/status/">Status and limitations</a></li></ul><p class="docs-nav__group" id="docs-nav-group-1">Concepts</p><ul aria-labelledby="docs-nav-group-1"><li><a href="../../concepts/how-it-works/">How it works</a></li><li><a href="../../concepts/customizing-services/">Customizing services</a></li><li><a href="../../concepts/customizing-names-and-scope/">Customizing names, scope and visibility</a></li><li><a href="../../concepts/document-layers/">The four document layers</a></li></ul><p class="docs-nav__group" id="docs-nav-group-2">Guides</p><ul aria-labelledby="docs-nav-group-2"><li><a href="../coding-agent-skills/">Work with coding-agent skills</a></li><li><a href="../add-validation-check/">Add a validation check</a></li><li><a href="./" aria-current="page">Ship a standard library</a></li><li><a href="../translate-your-language/">Translate your language</a></li><li><a href="../test-your-language/">Test your language</a></li><li><a href="../data-server-method/">Add a data-server method</a></li><li><a href="../editable-diagram/">Make a diagram editable</a></li><li><a href="../connect-a-data-client/">Connect a data client</a></li><li><a href="../host-in-theia/">Host in Theia</a></li><li><a href="../host-in-a-browser/">Host in a browser</a></li><li><a href="../host-in-vscode/">Host in VS Code</a></li><li><a href="../compose-a-server/">Compose a server by hand</a></li></ul></div></li><li><a href="../../../modelhub/">Model Hub</a></li><li><a href="../../../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="ship-a-standard-library">Ship a standard library</h1>
+<p class="callout callout--warning docs-status" data-pagefind-ignore><span class="callout__title">Alpha.</span> The Hydranium API still changes between releases, so pin exact versions. <a href="../../adopting/status/">Status and limitations</a></p>
+
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#the-seam">The seam</a></li><li class="docs-toc__l2"><a href="#steps">Steps</a></li><li class="docs-toc__l2"><a href="#things-to-know">Things to know</a></li></ul></nav></details>
+
+<p>Use this when your language has built-ins that every model can reference
+without importing anything: primitive types, a base library of common
+definitions. The order-flow example ships <code>String</code>, <code>Number</code> and <code>Boolean</code> this
+way, in <code>server/src/language-server/order-flow-stdlib.ts</code>.</p>
+<p>Heads: any</p>
+<h2 id="the-seam">The seam</h2>
+<p>A standard library is a document no file backs. You hand it to the workspace
+through an <code>AdditionalDocumentContribution</code> in the shared <code>additionalDocuments</code>
+group, under a <code>virtual:</code> URI. From then on it is built and indexed like any
+file, so every head resolves references into it.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>
+<p><strong>Write the library in your language's own syntax.</strong> Keep it as text, so
+your parser checks it against the grammar and a grammar change cannot leave
+it silently broken. Leave out any <code>project</code> header: a document that belongs
+to no project exports its declarations to every project, so models use the
+built-ins without a <code>requires</code>.</p>
+</li>
+<li>
+<p><strong>Give it a URI that ends in your file extension.</strong> A document finds its
+language by extension, so build the URI with
+<code>virtualUri(contributor, 'name.&lt;ext&gt;')</code> and export it as a constant, for
+code that needs to recognise the library later.</p>
+</li>
+<li>
+<p><strong>Register it in a contribution:</strong></p>
+</li>
+</ol>
+<!-- snippet-preamble
+import {
+   type AdditionalDocumentContribution,
+   type AdditionalDocumentRegistry,
+   type ServerSharedServices,
+   virtualUri
+} from '@hydranium/core';
+import type { LangiumDocumentFactory } from '@hydranium/langium';
+-->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> STDLIB_URI</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> virtualUri</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'my-lang-builtin'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'primitives.my-lang'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> STDLIB_SOURCE</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> `type String {}</span></span>
+<span class="line"><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">type Number {}</span></span>
+<span class="line"><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">`</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> class</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> StdlibContribution</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> implements</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> AdditionalDocumentContribution</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   protected</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> readonly</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> factory</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> LangiumDocumentFactory</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   constructor</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">services</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> ServerSharedServices</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) {</span></span>
+<span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">      this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.factory </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> services.workspace.LangiumDocumentFactory;</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">   registerAdditionalDocuments</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">registry</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> AdditionalDocumentRegistry</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> void</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      registry.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">register</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.factory.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">fromString</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">STDLIB_SOURCE</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">STDLIB_URI</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">));</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
+<ol start="4">
+<li><strong>Bind it in your shared module</strong>, under a key of your own:</li>
+</ol>
+<!-- snippet-preamble
+import type { AdditionalDocumentContribution, ServerSharedServices } from '@hydranium/core';
+declare const StdlibContribution: new (services: ServerSharedServices) => AdditionalDocumentContribution;
+-->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> mySharedModule</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   additionalDocuments: {</span></span>
+<span class="line"><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">      stdlib</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: (</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">services</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> ServerSharedServices</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> StdlibContribution</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(services)</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">};</span></span></code></pre></div>
+<ol start="5">
+<li><strong>Check that a model can use it.</strong> Write a model that references a
+built-in and validate it: the reference resolves. If the server log shows
+that the initial workspace build failed, naming an extension the service
+registry has no services for, the URI's extension is wrong: <code>fromString</code>
+finds no grammar to parse the library with.</li>
+</ol>
+<h2 id="things-to-know">Things to know</h2>
+<ul>
+<li><strong>The library is not validated.</strong> A diagnostic on a document your editors
+keep read-only could never be acted on. <code>validateVirtualDocuments</code> in
+<code>DocumentValidatorOptions</code> turns validation back on, if you want to check it
+during development.</li>
+<li><strong>Open it read-only in your editors.</strong> A client can open the library, for
+example on go-to-definition, and an edit to it lives until the server
+restarts. Keeping it read-only is up to the client. VS Code keeps it
+read-only, and so does the Monaco client in <code>@hydranium/client-browser</code> for
+a model <code>openContentDocument</code> returns. In Theia, bind
+<code>bindReadOnlyContentResources</code> as <a href="../host-in-theia/#steps">Host in Theia</a>
+describes. A client gets its text from the server, a VS Code host through
+the content middleware and a page through the Monaco client, as
+<a href="../host-in-vscode/#steps">Host in VS Code</a> and
+<a href="../host-in-a-browser/#steps">Host in a browser</a> describe.</li>
+<li><strong>To recognise its content</strong>, compare a document's URI with your exported
+constant, or check <code>isVirtualUri</code> for any document no file backs.</li>
+</ul>
+<p><a href="../../concepts/customizing-services/#synthetic-content">Customizing services</a>
+describes the other kind of built content, a single node built in code beside a
+real declaration.</p>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/hydranium/edit/main/docs/guides/ship-a-standard-library.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#the-seam">The seam</a></li><li class="docs-toc__l2"><a href="#steps">Steps</a></li><li class="docs-toc__l2"><a href="#things-to-know">Things to know</a></li></ul></nav>
+</div>
+<script defer src="../../../../assets/js/docs-search.js"></script>
+<script type="module" src="../../../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

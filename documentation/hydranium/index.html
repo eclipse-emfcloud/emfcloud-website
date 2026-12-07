@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Adopting Hydranium | EMF Cloud</title>
+  <meta name="description" content="Everything for building a modeling language on Hydranium: how to start, the examples to learn from, the guides and the reference.">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/hydranium/">
+  <link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Adopting Hydranium | EMF Cloud">
+  <meta property="og:description" content="Everything for building a modeling language on Hydranium: how to start, the examples to learn from, the guides and the reference.">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/hydranium/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Adopting Hydranium | EMF Cloud">
+  <meta name="twitter:description" content="Everything for building a modeling language on Hydranium: how to start, the examples to learn from, the guides and the reference.">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../assets/js/theme.js"></script>
+  <script defer src="../../assets/js/copy.js"></script>
+  <script defer src="../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../">
+      <img src="../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../architecture/">Architecture</a></li>
+        <li><a href="../../ai/">AI</a></li>
+        <li><a href="../../migration/">Migration</a></li>
+        <li><a href="../../components/">Components</a></li>
+        <li><a href="../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../">Overview</a></li><li class="is-current-set"><a href="./" aria-current="page">Hydranium</a><div class="docs-nav__pages"><p class="docs-nav__group" id="docs-nav-group-0">Adopting</p><ul aria-labelledby="docs-nav-group-0"><li><a href="adopting/getting-started/">Getting started</a></li><li><a href="adopting/packages/">Packages</a></li><li><a href="adopting/requirements/">Requirements</a></li><li><a href="adopting/troubleshooting/">Troubleshooting</a></li><li><a href="adopting/status/">Status and limitations</a></li></ul><p class="docs-nav__group" id="docs-nav-group-1">Concepts</p><ul aria-labelledby="docs-nav-group-1"><li><a href="concepts/how-it-works/">How it works</a></li><li><a href="concepts/customizing-services/">Customizing services</a></li><li><a href="concepts/customizing-names-and-scope/">Customizing names, scope and visibility</a></li><li><a href="concepts/document-layers/">The four document layers</a></li></ul><p class="docs-nav__group" id="docs-nav-group-2">Guides</p><ul aria-labelledby="docs-nav-group-2"><li><a href="guides/coding-agent-skills/">Work with coding-agent skills</a></li><li><a href="guides/add-validation-check/">Add a validation check</a></li><li><a href="guides/ship-a-standard-library/">Ship a standard library</a></li><li><a href="guides/translate-your-language/">Translate your language</a></li><li><a href="guides/test-your-language/">Test your language</a></li><li><a href="guides/data-server-method/">Add a data-server method</a></li><li><a href="guides/editable-diagram/">Make a diagram editable</a></li><li><a href="guides/connect-a-data-client/">Connect a data client</a></li><li><a href="guides/host-in-theia/">Host in Theia</a></li><li><a href="guides/host-in-a-browser/">Host in a browser</a></li><li><a href="guides/host-in-vscode/">Host in VS Code</a></li><li><a href="guides/compose-a-server/">Compose a server by hand</a></li></ul></div></li><li><a href="../modelhub/">Model Hub</a></li><li><a href="../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="adopting-hydranium">Adopting Hydranium</h1>
+<p class="callout callout--warning docs-status" data-pagefind-ignore><span class="callout__title">Alpha.</span> The Hydranium API still changes between releases, so pin exact versions. <a href="adopting/status/">Status and limitations</a></p>
+
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#getting-started">Getting started</a></li><li class="docs-toc__l2"><a href="#the-examples">The examples</a></li><li class="docs-toc__l2"><a href="#how-it-works">How it works</a></li><li class="docs-toc__l2"><a href="#guides">Guides</a></li><li class="docs-toc__l3"><a href="#build-your-language">Build your language</a></li><li class="docs-toc__l3"><a href="#work-with-the-heads">Work with the heads</a></li><li class="docs-toc__l3"><a href="#host-and-compose">Host and compose</a></li><li class="docs-toc__l2"><a href="#reference">Reference</a></li></ul></nav></details>
+
+<p>Everything for building a modeling language on Hydranium: how to start, the
+examples to learn from, the guides and the reference.</p>
+<h2 id="getting-started">Getting started</h2>
+<p><a href="adopting/getting-started/">Getting started</a> takes you from nothing to a
+language server you have built, tested and run a model through, then on to the
+examples.</p>
+<h2 id="the-examples">The examples</h2>
+<p>Two examples, for two different questions:</p>
+<ul>
+<li><a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/bookstore/README.md"><strong>bookstore</strong></a> is what <code>init</code> gives you: one
+grammar, all three heads with a diagram, and a sample workspace. Read it
+beside your own scaffold to understand what each piece does.</li>
+<li><a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/order-flow/README.md"><strong>order-flow</strong></a> is a complete application
+and the one behind the
+<a href="https://eclipse-emfcloud.github.io/hydranium/">live demo</a>: three grammars
+that reference each other, all three heads, and Theia, VS Code and browser
+hosts. Look things up in it, and copy from it for an application of your own.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li><a href="concepts/how-it-works/">How it works</a>: the heads, the one shared
+workspace behind them, and how clients open, write and save documents.</li>
+<li><a href="concepts/customizing-services/">Customizing services</a>: where a binding
+goes, how the modules compose, contributions, documents from another
+filesystem, and synthetic content.</li>
+<li><a href="concepts/customizing-names-and-scope/">Customizing names, scope and visibility</a>:
+how an element is named, referenced and found, and the four seams that
+change it.</li>
+<li><a href="concepts/document-layers/">The four document layers</a>: what the user
+typed, what Langium built from it, what in-process consumers get, and what
+crosses the wire.</li>
+</ul>
+<h2 id="guides">Guides</h2>
+<h3 id="build-your-language">Build your language</h3>
+<ul>
+<li><a href="guides/coding-agent-skills/">Work with coding-agent skills</a> for
+framework profiling and upstream Langium guidance.</li>
+<li><a href="guides/add-validation-check/">Add a validation check</a> for a
+language-owned invariant.</li>
+<li><a href="guides/ship-a-standard-library/">Ship a standard library</a> of built-ins
+every model can reference.</li>
+<li><a href="guides/translate-your-language/">Translate your language</a> into your
+users' languages.</li>
+<li><a href="guides/test-your-language/">Test your language</a>, from a parse to a whole
+head.</li>
+</ul>
+<h3 id="work-with-the-heads">Work with the heads</h3>
+<ul>
+<li><a href="guides/data-server-method/">Add a data-server method</a> that exposes a typed
+operation on the data head.</li>
+<li><a href="guides/editable-diagram/">Make a diagram editable</a> by connecting GLSP
+operations to the shared model.</li>
+<li><a href="guides/connect-a-data-client/">Connect a data client</a> that opens, edits
+and saves models over the data head.</li>
+</ul>
+<h3 id="host-and-compose">Host and compose</h3>
+<ul>
+<li><a href="guides/host-in-theia/">Host in Theia</a>: text, forms and diagrams in a
+Theia application.</li>
+<li><a href="guides/host-in-a-browser/">Host in a browser</a>: every head in a web
+worker, with no backend.</li>
+<li><a href="guides/host-in-vscode/">Host in VS Code</a>: text, forms and diagrams in a
+VS Code extension.</li>
+<li><a href="guides/compose-a-server/">Compose a server by hand</a> without <code>init</code>.</li>
+</ul>
+<h2 id="reference">Reference</h2>
+<ul>
+<li><a href="adopting/packages/">Packages</a>: which package you need, and when.</li>
+<li><a href="adopting/requirements/">Requirements</a>: what your project must satisfy.</li>
+<li><a href="adopting/troubleshooting/">Troubleshooting</a>: failures whose message names
+the wrong layer.</li>
+<li><a href="adopting/status/">Status and limitations</a>: what alpha means here, and what
+is known to be missing.</li>
+</ul>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/hydranium/edit/main/docs/ADOPTING.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#getting-started">Getting started</a></li><li class="docs-toc__l2"><a href="#the-examples">The examples</a></li><li class="docs-toc__l2"><a href="#how-it-works">How it works</a></li><li class="docs-toc__l2"><a href="#guides">Guides</a></li><li class="docs-toc__l3"><a href="#build-your-language">Build your language</a></li><li class="docs-toc__l3"><a href="#work-with-the-heads">Work with the heads</a></li><li class="docs-toc__l3"><a href="#host-and-compose">Host and compose</a></li><li class="docs-toc__l2"><a href="#reference">Reference</a></li></ul></nav>
+</div>
+<script defer src="../../assets/js/docs-search.js"></script>
+<script type="module" src="../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

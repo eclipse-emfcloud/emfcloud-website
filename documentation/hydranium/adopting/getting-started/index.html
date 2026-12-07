@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Getting started | Hydranium | EMF Cloud</title>
+  <meta name="description" content="This page takes you from nothing to a language server you have built, tested and run a model through. The CLI's init does the wiring.">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/hydranium/adopting/getting-started/">
+  <link rel="preload" href="../../../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <link rel="icon" href="../../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Getting started | Hydranium | EMF Cloud">
+  <meta property="og:description" content="This page takes you from nothing to a language server you have built, tested and run a model through. The CLI's init does the wiring.">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/hydranium/adopting/getting-started/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Getting started | Hydranium | EMF Cloud">
+  <meta name="twitter:description" content="This page takes you from nothing to a language server you have built, tested and run a model through. The CLI's init does the wiring.">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../../../assets/js/theme.js"></script>
+  <script defer src="../../../../assets/js/copy.js"></script>
+  <script defer src="../../../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../../../">
+      <img src="../../../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../../architecture/">Architecture</a></li>
+        <li><a href="../../../../ai/">AI</a></li>
+        <li><a href="../../../../migration/">Migration</a></li>
+        <li><a href="../../../../components/">Components</a></li>
+        <li><a href="../../../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../../../">Overview</a></li><li class="is-current-set"><a href="../../">Hydranium</a><div class="docs-nav__pages"><p class="docs-nav__group" id="docs-nav-group-0">Adopting</p><ul aria-labelledby="docs-nav-group-0"><li><a href="./" aria-current="page">Getting started</a></li><li><a href="../packages/">Packages</a></li><li><a href="../requirements/">Requirements</a></li><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../status/">Status and limitations</a></li></ul><p class="docs-nav__group" id="docs-nav-group-1">Concepts</p><ul aria-labelledby="docs-nav-group-1"><li><a href="../../concepts/how-it-works/">How it works</a></li><li><a href="../../concepts/customizing-services/">Customizing services</a></li><li><a href="../../concepts/customizing-names-and-scope/">Customizing names, scope and visibility</a></li><li><a href="../../concepts/document-layers/">The four document layers</a></li></ul><p class="docs-nav__group" id="docs-nav-group-2">Guides</p><ul aria-labelledby="docs-nav-group-2"><li><a href="../../guides/coding-agent-skills/">Work with coding-agent skills</a></li><li><a href="../../guides/add-validation-check/">Add a validation check</a></li><li><a href="../../guides/ship-a-standard-library/">Ship a standard library</a></li><li><a href="../../guides/translate-your-language/">Translate your language</a></li><li><a href="../../guides/test-your-language/">Test your language</a></li><li><a href="../../guides/data-server-method/">Add a data-server method</a></li><li><a href="../../guides/editable-diagram/">Make a diagram editable</a></li><li><a href="../../guides/connect-a-data-client/">Connect a data client</a></li><li><a href="../../guides/host-in-theia/">Host in Theia</a></li><li><a href="../../guides/host-in-a-browser/">Host in a browser</a></li><li><a href="../../guides/host-in-vscode/">Host in VS Code</a></li><li><a href="../../guides/compose-a-server/">Compose a server by hand</a></li></ul></div></li><li><a href="../../../modelhub/">Model Hub</a></li><li><a href="../../../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="getting-started">Getting started</h1>
+<p class="callout callout--warning docs-status" data-pagefind-ignore><span class="callout__title">Alpha.</span> The Hydranium API still changes between releases, so pin exact versions. <a href="../status/">Status and limitations</a></p>
+
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#before-you-start">Before you start</a></li><li class="docs-toc__l2"><a href="#scaffold-a-language">Scaffold a language</a></li><li class="docs-toc__l2"><a href="#build-and-test">Build and test</a></li><li class="docs-toc__l2"><a href="#rebuild-as-you-work">Rebuild as you work</a></li><li class="docs-toc__l2"><a href="#open-it-in-a-browser">Open it in a browser</a></li><li class="docs-toc__l2"><a href="#open-it-in-vs-code">Open it in VS Code</a></li><li class="docs-toc__l2"><a href="#open-it-in-theia">Open it in Theia</a></li><li class="docs-toc__l2"><a href="#validate-a-model">Validate a model</a></li><li class="docs-toc__l2"><a href="#look-at-the-language-with-the-cli">Look at the language with the CLI</a></li><li class="docs-toc__l2"><a href="#where-to-go-from-here">Where to go from here</a></li></ul></nav></details>
+
+<p>This page takes you from nothing to a language server you have built, tested
+and run a model through. The CLI's <code>init</code> does the wiring.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>You need Node and npm at least at the versions <a href="../requirements/">Requirements</a>
+names.</p>
+<blockquote>
+<p><strong>Pin an exact version.</strong> Every release is a prerelease that may break the
+API, and a range would let npm move you to the next one. <code>init</code> writes exact
+versions for you.</p>
+</blockquote>
+<h2 id="scaffold-a-language">Scaffold a language</h2>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npx</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> @hydranium/cli</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> init</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> ./my-lang</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --name</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> MyLang</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --heads</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> lsp,data,glsp</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --hosts</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> browser,vscode</span></span></code></pre></div>
+<p><code>init</code> writes a complete project: its packages and a starter workspace, each in
+its own directory.</p>
+<ul>
+<li><code>server/</code> holds a starter grammar in <code>src/grammar/</code>, the services wiring, a
+server entry that starts every head, and build and test scripts.</li>
+<li><code>protocol/</code> holds what the server and its clients both import: language ids,
+wire types and, with a diagram, its type ids. A client depends on it instead
+of the server.</li>
+<li><code>client/</code>, with a diagram, holds the diagram's client side, which every host
+mounts.</li>
+<li><code>host-browser/</code> holds a page that runs every head in a web worker, with no
+backend.</li>
+<li><code>host-vscode/</code> holds a VS Code extension: the language client, a Show Model
+command reading a file through the data head, and a custom editor for the
+diagram. It starts the server through <code>vscode-servers/</code>, an extension with
+no editor.</li>
+<li><code>theia/</code> and <code>host-theia-browser/</code>, with <code>--hosts theia-browser</code>, hold a
+Theia extension forwarding the data and GLSP heads, with the same command
+and the diagram editor, and the Theia browser application running it, with
+<code>vscode-servers/</code> sideloaded for the language client.</li>
+<li><code>host-theia-electron/</code>, with <code>--hosts theia-electron</code>, holds the same
+application in Electron, running the same <code>theia/</code> extension.</li>
+<li><code>workspace/</code> holds two starter model files, one referencing the other.</li>
+</ul>
+<p>Three flags shape it:</p>
+<ul>
+<li><code>--heads</code> picks the heads: LSP serves text editors, data serves forms and
+tools, GLSP serves a diagram. Leave <code>glsp</code> out for a language without one.
+Leave <code>lsp</code> out and the server entry takes the workspace path as its
+argument and prints the ports of the heads it started.</li>
+<li><code>--hosts</code> adds host applications around the heads. <code>browser</code> emits the page
+and needs the <code>lsp</code> head or the <code>glsp</code> head, which the page saves through:
+without <code>lsp</code> it has no editor and saves through the diagram. <code>vscode</code> emits
+the two extensions, and <code>theia-browser</code> and <code>theia-electron</code> the Theia
+extension and an application; all three need the <code>lsp</code> head, since the
+language client starts the server. Leave <code>--hosts</code> out for a server you
+connect to from your own host.</li>
+<li>Leave <code>--name</code> off on a terminal and <code>init</code> asks instead, then prints the
+command it composed.</li>
+</ul>
+<p><code>npx @hydranium/cli init --help</code> lists every option.</p>
+<h2 id="build-and-test">Build and test</h2>
+<p>By default, <code>init</code> stays offline. Add <code>--install</code>, or accept the standalone
+wizard's dependency installation prompt, to run <code>npm install</code> after scaffolding,
+including dependency lifecycle scripts, and skip that step below.</p>
+<p>After scaffolding, the wizard separately offers to install coding-agent skills.
+That optional download does not install project dependencies. See
+<a href="../../guides/coding-agent-skills/">Work with coding-agent skills</a> for scripted
+installation, independent updates and compatibility checks.</p>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">cd</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> my-lang</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> install</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> build</span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">    # generate the AST and the transfer model, compile every package</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> test</span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">         # the server's tests, starting with one that composes your services</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> lint</span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">     # oxlint over every package</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> format</span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">   # oxfmt in the scaffold's style, or format:check to only check</span></span></code></pre></div>
+<p><code>init</code> formats every file it writes with oxfmt, so <code>npm run format:check</code>
+passes from the start. <code>.oxfmtrc.json</code>, <code>.oxlintrc.json</code> and <code>.editorconfig</code> at
+the root hold the style for the tools and your editor. Generated code is
+excluded. Both tools also skip whatever an enclosing Git repository ignores, so
+in a folder another repository ignores they find no file until you run
+<code>git init</code> there. <code>init</code> prints that step when it applies.</p>
+<p>Each package's own README describes the files <code>init</code> wrote there.</p>
+<h2 id="rebuild-as-you-work">Rebuild as you work</h2>
+<p>After one <code>npm run build</code>, keep everything built while you edit:</p>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> watch:browser</span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">   # or watch:vscode, watch:theia-browser, watch:theia-electron</span></span></code></pre></div>
+<p>A grammar change regenerates the AST and the transfer model, every package
+recompiles, and the host you named rebundles; reload it to see the change.
+<code>npm run watch</code> alone keeps the packages built without any host. Ctrl+C stops
+everything.</p>
+<h2 id="open-it-in-a-browser">Open it in a browser</h2>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> start:browser</span></span></code></pre></div>
+<p>Open the URL it prints. The page shows the starter files in an editor
+with diagnostics, the diagram of the file picked at the top, and a line read
+through the data head. Edit a file and press Save: the worker keeps the file in
+the browser's storage, so it survives a reload.</p>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --prefix</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> host-browser</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> test:e2e:install</span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">   # once: the Chromium the smoke test drives</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --prefix</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> host-browser</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> test:e2e</span></span></code></pre></div>
+<p>The smoke test checks the same things and fails on any console error. It
+serves the page itself, so stop <code>start:browser</code> first.</p>
+<h2 id="open-it-in-vs-code">Open it in VS Code</h2>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> start:vscode</span></span></code></pre></div>
+<p>VS Code opens <code>workspace/</code> with the extension loaded, which needs <code>code</code> on
+your <code>PATH</code>. <code>nodes.my-lang</code> opens as its diagram, and Reopen Editor With
+offers the text editor, where the server reports problems as you type.</p>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --prefix</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> host-vscode</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> test:e2e:install</span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">   # once: the VS Code the smoke test drives</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --prefix</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> host-vscode</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> test:e2e</span></span></code></pre></div>
+<p>The smoke test runs Show Model, opens the diagram and checks that the server
+reports a broken reference. On Linux without a display, run it under
+<code>xvfb-run -a</code>.</p>
+<h2 id="open-it-in-theia">Open it in Theia</h2>
+<p>Scaffolded with <code>--hosts theia-browser</code>:</p>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> start:theia-browser</span></span></code></pre></div>
+<p>Theia serves <code>workspace/</code> at http://localhost:3000; <code>THEIA_PORT</code> picks
+another port. <code>nodes.my-lang</code> opens as its diagram, Open With offers the text
+editor, and <code>MyLang: Show Model</code> in the Command Palette reads the active file
+through the data head.</p>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --prefix</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> host-theia-browser</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> test:e2e:install</span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">   # once: the Chromium the smoke test drives</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --prefix</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> host-theia-browser</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> test:e2e</span></span></code></pre></div>
+<p>The smoke test starts the application itself, on a port of its own, so
+<code>start:theia-browser</code> can keep running.</p>
+<p>Scaffolded with <code>--hosts theia-electron</code>:</p>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> start:theia-electron</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --prefix</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> host-theia-electron</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> test:e2e</span></span></code></pre></div>
+<p>The same application opens <code>workspace/</code> in a desktop window, and the smoke
+test launches its own window on a copy of it. On Linux without a display, run
+the test under <code>xvfb-run -a -s '-screen 0 1920x1080x24'</code>.</p>
+<h2 id="validate-a-model">Validate a model</h2>
+<p>The starter grammar declares nodes, each of which may point at another.
+<code>workspace/references.my-lang</code> points at a node declared in
+<code>workspace/nodes.my-lang</code>:</p>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npx</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> hydranium-cli</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> validate</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> ./workspace</span></span></code></pre></div>
+<p>It reports no problems. Change <code>Second</code> in <code>references.my-lang</code> to <code>Missing</code>
+and run it again. This time it reports the unresolved reference with its
+position and exits non-zero, so you can use it as a check in CI.</p>
+<h2 id="look-at-the-language-with-the-cli">Look at the language with the CLI</h2>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npx</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> hydranium-cli</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> reflect</span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">        # types, terminals, cross-references</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npx</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> hydranium-cli</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> lint-grammar</span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">   # grammar conventions, as a CI check</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npx</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> hydranium-cli</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> model-docs</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --out-file</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> model-reference.md</span></span></code></pre></div>
+<p>The scaffold's <code>package.json</code> declares the built services file under
+<code>hydranium.services</code>. These commands use that setting; <code>--services &lt;file&gt;</code>
+overrides it when you want another composition. The CLI uses the nearest
+<code>package.json</code> above your current directory and resolves the configured path
+relative to that file. An existing project can add the setting as follows:</p>
+<div class="code-block"><p class="code-block__title">JSON</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">{</span></span>
+<span class="line"><span style="--shiki-light:#116329;--shiki-dark:#7EE787">  "hydranium"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: {</span></span>
+<span class="line"><span style="--shiki-light:#116329;--shiki-dark:#7EE787">    "services"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"./server/lib/node/services.js"</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
+<p>Edit the grammar, rebuild, and run the commands again to see the language as
+it is.</p>
+<h2 id="where-to-go-from-here">Where to go from here</h2>
+<ul>
+<li><strong>Understand what you built.</strong> <a href="../../concepts/how-it-works/">How it works</a>
+explains the heads and the one shared workspace behind them.
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/bookstore/README.md">bookstore</a> is what <code>init</code> gives you;
+read it beside your own project.</li>
+<li><strong>Build a complete application.</strong>
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/order-flow/README.md">order-flow</a> is the application behind
+the <a href="https://eclipse-emfcloud.github.io/hydranium/">live demo</a>: three grammars
+that reference each other, all three heads, and Theia, VS Code and browser
+hosts. The <a href="../../#guides">guides</a> walk through the common tasks, and
+<a href="../../concepts/customizing-services/">customizing services</a> shows where a real
+language changes the defaults.</li>
+</ul>
+<p>To wire Hydranium into an existing project instead of a scaffold, see
+<a href="../../guides/compose-a-server/">Compose a server by hand</a>.</p>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/hydranium/edit/main/docs/adopting/getting-started.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#before-you-start">Before you start</a></li><li class="docs-toc__l2"><a href="#scaffold-a-language">Scaffold a language</a></li><li class="docs-toc__l2"><a href="#build-and-test">Build and test</a></li><li class="docs-toc__l2"><a href="#rebuild-as-you-work">Rebuild as you work</a></li><li class="docs-toc__l2"><a href="#open-it-in-a-browser">Open it in a browser</a></li><li class="docs-toc__l2"><a href="#open-it-in-vs-code">Open it in VS Code</a></li><li class="docs-toc__l2"><a href="#open-it-in-theia">Open it in Theia</a></li><li class="docs-toc__l2"><a href="#validate-a-model">Validate a model</a></li><li class="docs-toc__l2"><a href="#look-at-the-language-with-the-cli">Look at the language with the CLI</a></li><li class="docs-toc__l2"><a href="#where-to-go-from-here">Where to go from here</a></li></ul></nav>
+</div>
+<script defer src="../../../../assets/js/docs-search.js"></script>
+<script type="module" src="../../../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

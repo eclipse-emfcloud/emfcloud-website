@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Status and limitations | Hydranium | EMF Cloud</title>
+  <meta name="description" content="Every merge to main that can change a published package publishes a prerelease to npm. The public API is not frozen: names, module layout, service slots and DI…">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/hydranium/adopting/status/">
+  <link rel="preload" href="../../../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <link rel="icon" href="../../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Status and limitations | Hydranium | EMF Cloud">
+  <meta property="og:description" content="Every merge to main that can change a published package publishes a prerelease to npm. The public API is not frozen: names, module layout, service slots and DI…">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/hydranium/adopting/status/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Status and limitations | Hydranium | EMF Cloud">
+  <meta name="twitter:description" content="Every merge to main that can change a published package publishes a prerelease to npm. The public API is not frozen: names, module layout, service slots and DI…">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../../../assets/js/theme.js"></script>
+  <script defer src="../../../../assets/js/copy.js"></script>
+  <script defer src="../../../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../../../">
+      <img src="../../../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../../architecture/">Architecture</a></li>
+        <li><a href="../../../../ai/">AI</a></li>
+        <li><a href="../../../../migration/">Migration</a></li>
+        <li><a href="../../../../components/">Components</a></li>
+        <li><a href="../../../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../../../">Overview</a></li><li class="is-current-set"><a href="../../">Hydranium</a><div class="docs-nav__pages"><p class="docs-nav__group" id="docs-nav-group-0">Adopting</p><ul aria-labelledby="docs-nav-group-0"><li><a href="../getting-started/">Getting started</a></li><li><a href="../packages/">Packages</a></li><li><a href="../requirements/">Requirements</a></li><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="./" aria-current="page">Status and limitations</a></li></ul><p class="docs-nav__group" id="docs-nav-group-1">Concepts</p><ul aria-labelledby="docs-nav-group-1"><li><a href="../../concepts/how-it-works/">How it works</a></li><li><a href="../../concepts/customizing-services/">Customizing services</a></li><li><a href="../../concepts/customizing-names-and-scope/">Customizing names, scope and visibility</a></li><li><a href="../../concepts/document-layers/">The four document layers</a></li></ul><p class="docs-nav__group" id="docs-nav-group-2">Guides</p><ul aria-labelledby="docs-nav-group-2"><li><a href="../../guides/coding-agent-skills/">Work with coding-agent skills</a></li><li><a href="../../guides/add-validation-check/">Add a validation check</a></li><li><a href="../../guides/ship-a-standard-library/">Ship a standard library</a></li><li><a href="../../guides/translate-your-language/">Translate your language</a></li><li><a href="../../guides/test-your-language/">Test your language</a></li><li><a href="../../guides/data-server-method/">Add a data-server method</a></li><li><a href="../../guides/editable-diagram/">Make a diagram editable</a></li><li><a href="../../guides/connect-a-data-client/">Connect a data client</a></li><li><a href="../../guides/host-in-theia/">Host in Theia</a></li><li><a href="../../guides/host-in-a-browser/">Host in a browser</a></li><li><a href="../../guides/host-in-vscode/">Host in VS Code</a></li><li><a href="../../guides/compose-a-server/">Compose a server by hand</a></li></ul></div></li><li><a href="../../../modelhub/">Model Hub</a></li><li><a href="../../../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="status-and-limitations">Status and limitations</h1>
+<p class="callout callout--warning docs-status" data-pagefind-ignore><span class="callout__title">Alpha.</span> The Hydranium API still changes between releases, so pin exact versions. <a href="./">Status and limitations</a></p>
+
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#status-alpha">Status: alpha</a></li><li class="docs-toc__l2"><a href="#stability-and-versioning">Stability and versioning</a></li><li class="docs-toc__l2"><a href="#server-trust-boundary">Server trust boundary</a></li><li class="docs-toc__l2"><a href="#known-limitations">Known limitations</a></li><li class="docs-toc__l3"><a href="#the-framework-ships-no-translations">The framework ships no translations</a></li><li class="docs-toc__l3"><a href="#data-head-updates-are-whole-document">Data-head updates are whole-document</a></li><li class="docs-toc__l3"><a href="#langium-is-pinned-to-one-exact-version">Langium is pinned to one exact version</a></li><li class="docs-toc__l3"><a href="#semantic-tokens-add-no-colour-in-theia">Semantic tokens add no colour in Theia</a></li><li class="docs-toc__l3"><a href="#client-libraries-cover-theia-vs-code-and-a-web-page">Client libraries cover Theia, VS Code and a web page</a></li><li class="docs-toc__l3"><a href="#persistence-is-text-files-on-disk">Persistence is text files on disk</a></li><li class="docs-toc__l3"><a href="#unsaved-edits-are-kept-only-so-far">Unsaved edits are kept only so far</a></li><li class="docs-toc__l3"><a href="#one-process-writes-a-workspace">One process writes a workspace</a></li><li class="docs-toc__l2"><a href="#getting-involved">Getting involved</a></li></ul></nav></details>
+
+<h2 id="status-alpha">Status: alpha</h2>
+<p>Every merge to <code>main</code> that can change a published package publishes a prerelease
+to npm. The public API is not frozen: names, module layout, service slots and DI
+bindings can change between releases, with no deprecation window.</p>
+<ul>
+<li><strong>Use it</strong> if you can track the framework closely, pin each release exactly,
+and adapt your code when a seam moves.</li>
+<li><strong>Wait</strong> if you need a stable dependency for a product on a fixed schedule.</li>
+</ul>
+<p>Alpha describes the API surface, not the machinery: three protocol heads
+already run on one shared workspace.</p>
+<h2 id="stability-and-versioning">Stability and versioning</h2>
+<ul>
+<li><strong>Pin exactly.</strong> Every release is a prerelease, any of them may break the
+API, and there is no changelog. A range would let npm move you to a newer
+prerelease, and a bare <code>npm install</code> gets the newest one.</li>
+<li><strong>Use one version for every <code>@hydranium/*</code> package.</strong> They are released
+together, and several share types by identity, so mixed versions do not fit
+together.</li>
+<li><strong>Subpaths count as API.</strong> A subpath such as <code>@hydranium/core/lsp</code> is as
+stable as the package root. A <code>testing</code> subpath, and any subpath under it, is
+test support that can change without notice; do not import it from
+production code.</li>
+<li><strong><code>protected</code> members count as API.</strong> You extend the framework by
+subclassing, so a <code>protected</code> member is held to the same bar as a public one,
+even when nothing in the framework calls it.</li>
+</ul>
+<h2 id="server-trust-boundary">Server trust boundary</h2>
+<p>Your host decides who can connect and which workspace roots they may use.
+The socket launchers bind to loopback, but do not authenticate callers. A
+session tracks a client's documents and edits. It does not identify a user or
+isolate their data from other clients in the process.</p>
+<p>With <code>NodeFileSystem</code>, disk access stays inside the initialized workspace
+roots. A client that sends no workspace folders, such as one opened on a single
+file, gets no disk access at all. If you load libraries outside the roots,
+serve such clients, or read before initialization, pass the directories as
+<code>additionalRoots</code> to <code>nodeFileSystem(...)</code> in place of <code>NodeFileSystem</code>. Each
+root permits both reads and writes, so it must come from your host's
+configuration. A custom filesystem provider owns its own access checks.</p>
+<p>Outside the roots, reads, writes and deletes fail with <code>EACCES</code>, while
+existence checks and directory listings answer as if nothing were there.
+Paths containing <code>..</code> components are treated the same way. The checks follow
+symlinks and check the directory entry before a write or delete. They cannot
+prevent another process from replacing a link during an operation, or a hard
+link from sharing a file outside the workspace. If users can change the
+underlying filesystem, isolate their server processes with operating-system
+permissions as well.</p>
+<p>Process diagnostics can expose every client's data, including secrets in heap
+snapshots. They are disabled until you enable them for a connection you trust.
+<a href="../../guides/connect-a-data-client/#process-diagnostics">Connect a data client</a>
+shows the binding and where its output goes.</p>
+<h2 id="known-limitations">Known limitations</h2>
+<h3 id="the-framework-ships-no-translations">The framework ships no translations</h3>
+<p>Every message is English until you supply a catalogue. The server then renders
+diagnostics and messages in each client's locale.
+<a href="../../guides/translate-your-language/">Translate your language</a> shows how, and
+what stays English.</p>
+<h3 id="data-head-updates-are-whole-document">Data-head updates are whole-document</h3>
+<p><code>updateModelDocument</code> takes a complete transfer-model root or the complete
+serialized text. Editing one attribute of a large model sends the whole model,
+and an update notification carries the whole document back.</p>
+<p>This limits throughput on very large models, not correctness. Each update
+carries a <code>baseVersion</code>, so a concurrent update is rejected rather than
+silently merged.</p>
+<h3 id="langium-is-pinned-to-one-exact-version">Langium is pinned to one exact version</h3>
+<p>The framework needs a single physical copy of Langium in your install, so you
+cannot choose a different Langium version. You wait for the framework to adopt
+a Langium release, and every change to the pin needs a from-scratch reinstall.
+<a href="../requirements/">Requirements</a> says what your manifest declares.</p>
+<h3 id="semantic-tokens-add-no-colour-in-theia">Semantic tokens add no colour in Theia</h3>
+<p>In Theia, your server's semantic tokens leave the text in the editor's default
+colour, while VS Code colours them. TextMate highlighting still applies.</p>
+<p>The cause is in Theia: its themes keep <code>tokenColors</code> and drop their semantic
+token colours, and their rules are named by TextMate scope, while Monaco looks
+up a semantic token by its type name. Turning on
+<code>editor.semanticHighlighting.enabled</code> alone colours only the types that happen
+to match a scope, such as <code>comment</code> or <code>keyword</code>.</p>
+<p>The framework cannot ship the colours, because each language has its own token
+types. Your host can: turn the setting on and add theme rules named by your
+server's token types. The browser example's
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/order-flow/browser/src/page/monaco-setup.ts"><code>monaco-setup.ts</code></a>
+holds such rules; there <code>MonacoLspClient.createEditor</code> turns the setting on.</p>
+<h3 id="client-libraries-cover-theia-vs-code-and-a-web-page">Client libraries cover Theia, VS Code and a web page</h3>
+<p>The <code>-theia</code> client packages target Theia and the <code>-vscode</code> ones a VS Code
+extension. For a web page, <code>@hydranium/client-browser</code> covers the worker
+bootstrap, the LSP handshake, a Monaco editor's LSP client and the data head,
+and <code>@hydranium/glsp-client</code> the diagram and its mount. The protocol packages
+are host-neutral, so a client for another host is supported.</p>
+<h3 id="persistence-is-text-files-on-disk">Persistence is text files on disk</h3>
+<p>Your model is text on disk, parsed into a live AST, so files stay readable,
+diffable and reviewable. There is no built-in support for a database, an object
+store or a remote model repository. If you need one, supply your own filesystem
+provider.</p>
+<h3 id="unsaved-edits-are-kept-only-so-far">Unsaved edits are kept only so far</h3>
+<p>Unsaved edits live in the server's memory. You lose some of them when:</p>
+<ul>
+<li><strong>A browser tab closes.</strong> It cannot wait for a save; it can only ask the user
+before leaving.</li>
+<li><strong>The server is killed.</strong> The write in progress is lost. Nothing calls
+<code>fsync</code>, so a power loss is not covered either.</li>
+<li><strong>A page or worker dies</strong> while the heads talk over a <code>MessagePort</code>. A port
+reports no end, so no session ends. A language server in a worker keeps
+running after its page goes; only the editor's documents are closed.</li>
+<li><strong>A client returns after the release grace</strong> (<code>releaseGraceMs</code>). Its
+documents have been reverted. It writes its edits again where it can tell
+they still apply, and reports the rest as lost.</li>
+<li><strong>The language server restarts.</strong> The diagram and data clients then see the
+editor's unsaved buffers as clean, while the editor still shows them dirty.</li>
+<li><strong>The server saves text a VS Code editor shows.</strong> VS Code keeps the editor
+dirty, and its next save writes the same bytes. In Theia,
+<code>bindEditorDiskSync</code> handles this; VS Code has no counterpart.</li>
+</ul>
+<h3 id="one-process-writes-a-workspace">One process writes a workspace</h3>
+<p>A workspace has a single writer by contract. The framework serializes writes
+only within one process, and takes no filesystem lock. Two processes over one
+workspace do not coordinate: the later write wins.</p>
+<ul>
+<li>Run one server process per workspace, with all its heads in that process.</li>
+<li><code>hydranium-cli create</code>, <code>save</code> and <code>delete</code> spawn their own data server.
+Run them only on a workspace nothing else is editing, or accept that the
+later write wins. The other subcommands only read.</li>
+<li>If you need writes from several processes, coordinate them yourself, above
+the framework.</li>
+</ul>
+<p>A write never leaves a file half-written: it replaces the file whole, so a
+reader sees the old revision or the new one. That prevents a torn file, not a
+lost write. Because the replacement is a new file:</p>
+<ul>
+<li>a symlinked model file keeps its link, and its target is replaced;</li>
+<li>permission bits carry over, but ownership, extended attributes and ACLs do
+not. If your model files depend on those, write them through your own
+filesystem provider;</li>
+<li>on Windows, a reader racing the replacement can find the file missing or
+refused for a moment. If your code reads model files while the server saves
+them, ask the file system provider's <code>existsSettled</code> before treating a file
+as deleted: it waits that moment out;</li>
+<li>a file with more than one hard link is written in place instead. All its
+names see the new content and keep their attributes, but a reader can catch
+that write half-done.</li>
+</ul>
+<h2 id="getting-involved">Getting involved</h2>
+<p>Report bugs, ask questions and suggest ideas on the
+<a href="https://github.com/eclipse-emfcloud/hydranium/issues">issue tracker</a>, which
+also tracks planned work.</p>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/hydranium/edit/main/docs/adopting/status.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#status-alpha">Status: alpha</a></li><li class="docs-toc__l2"><a href="#stability-and-versioning">Stability and versioning</a></li><li class="docs-toc__l2"><a href="#server-trust-boundary">Server trust boundary</a></li><li class="docs-toc__l2"><a href="#known-limitations">Known limitations</a></li><li class="docs-toc__l3"><a href="#the-framework-ships-no-translations">The framework ships no translations</a></li><li class="docs-toc__l3"><a href="#data-head-updates-are-whole-document">Data-head updates are whole-document</a></li><li class="docs-toc__l3"><a href="#langium-is-pinned-to-one-exact-version">Langium is pinned to one exact version</a></li><li class="docs-toc__l3"><a href="#semantic-tokens-add-no-colour-in-theia">Semantic tokens add no colour in Theia</a></li><li class="docs-toc__l3"><a href="#client-libraries-cover-theia-vs-code-and-a-web-page">Client libraries cover Theia, VS Code and a web page</a></li><li class="docs-toc__l3"><a href="#persistence-is-text-files-on-disk">Persistence is text files on disk</a></li><li class="docs-toc__l3"><a href="#unsaved-edits-are-kept-only-so-far">Unsaved edits are kept only so far</a></li><li class="docs-toc__l3"><a href="#one-process-writes-a-workspace">One process writes a workspace</a></li><li class="docs-toc__l2"><a href="#getting-involved">Getting involved</a></li></ul></nav>
+</div>
+<script defer src="../../../../assets/js/docs-search.js"></script>
+<script type="module" src="../../../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

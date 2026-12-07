@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Architecture: Langium language server with GLSP diagrams and forms | EMF Cloud</title>
+  <meta name="description" content="How Hydranium serves one live Langium model to text, GLSP diagram and form editors, handles concurrent edits, and runs in VS Code, Theia or a web worker.">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/architecture/">
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Architecture: Langium language server with GLSP diagrams and forms | EMF Cloud">
+  <meta property="og:description" content="How Hydranium serves one live Langium model to text, GLSP diagram and form editors, handles concurrent edits, and runs in VS Code, Theia or a web worker.">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/architecture/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Architecture: Langium language server with GLSP diagrams and forms | EMF Cloud">
+  <meta name="twitter:description" content="How Hydranium serves one live Langium model to text, GLSP diagram and form editors, handles concurrent edits, and runs in VS Code, Theia or a web worker.">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../assets/js/theme.js"></script>
+  <script defer src="../assets/js/copy.js"></script>
+  <script defer src="../assets/js/scroll.js"></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../">
+      <img src="../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../architecture/" aria-current="page">Architecture</a></li>
+        <li><a href="../ai/">AI</a></li>
+        <li><a href="../migration/">Migration</a></li>
+        <li><a href="../components/">Components</a></li>
+        <li><a href="../documentation/">Documentation</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-head wrap" aria-labelledby="page-title">
+  <h1 id="page-title">How one server keeps text, diagrams and forms on one model</h1>
+  <p class="lead">Hydranium runs your Langium language as one server that holds the live model. Each kind of editor talks to it through its own head.</p>
+  <div class="callout callout--warning page-head__status">
+    <p>Hydranium is alpha. The API still changes between releases, so pin exact versions and use the same version for every <code>@hydranium/*</code> package. <a href="../documentation/hydranium/adopting/status/">Status and limitations</a></p>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="heads">
+  <div class="grid">
+    <div class="prose" style="--span: 5">
+      <h2 id="heads">One server, one head per protocol</h2>
+      <p>All heads run in one server process and work on one Langium workspace. No head keeps a copy of the model, so an edit through one head shows up in all the others.</p>
+      <p>Each head speaks JSON-RPC over a connection the host picks: stdio, a socket, a web worker's <code>MessagePort</code>, or an in-process pair in tests. Your server code is the same on every transport, and only the launch differs.</p>
+    </div>
+    <dl class="props heads-list" style="--span: 7">
+      <dt>LSP head</dt>
+      <dd>An ordinary Langium language server for text editors, at <code>@hydranium/core/lsp</code>.</dd>
+      <dt>Data API head</dt>
+      <dd>Typed reads, updates, saves and change notifications in <code>@hydranium/data-server</code>. It sends the live AST in a transfer shape that <code>hydranium-cli generate-transfer-model</code> generates from your grammar. Clients import only <code>@hydranium/protocol</code>, which has no Langium dependency.</dd>
+      <dt>GLSP head</dt>
+      <dd>Derives diagrams from the model and turns each diagram edit into a model edit, in <code>@hydranium/glsp-server</code>. You write one diagram factory per diagram type.</dd>
+      <dt>Custom head</dt>
+      <dd>Your own protocol, for example MCP: code that holds the shared services and speaks its protocol on a connection. Heads coordinate only through the workspace, so yours needs no protocol to the others.</dd>
+    </dl>
+    <figure class="figure arch-figure">
+      <div class="arch-figure__scroll" tabindex="0" role="region" aria-label="Architecture figure, scrolls sideways on small screens">
+        <img src="../assets/img/architecture.svg" width="960" height="600" loading="lazy" decoding="async" alt="Architecture: VS Code, Eclipse Theia and web app clients connect to one language server through an LSP head, a GLSP head, a data API head and optional custom heads. The heads share one Langium workspace with three layers: model coordination, the Langium pipeline and your language. The server reads and writes the model files, on disk or in IndexedDB in the browser.">
+      </div>
+      <figcaption>Clients, heads, the shared workspace and the files underneath. The dashed head is one you add.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="workspace">
+  <div class="grid">
+    <div class="prose" style="--span: 6">
+      <h2 id="workspace">What the shared workspace adds to Langium</h2>
+      <p>Langium parses, links, validates and indexes the live AST. Hydranium adds a layer under that pipeline and one on top of it.</p>
+      <p>Underneath, model coordination lets several clients work on one document. Each document has one shared text, and every head writes to it.</p>
+      <p>On top, <code>@hydranium/core</code> adds language semantics, so you do not build them for each language:</p>
+      <ul>
+        <li>projects and visibility tiers, so a project sees its own elements and what its dependencies make public</li>
+        <li>integrity rules that check and repair across documents</li>
+        <li>AST extensions: computed properties and synthetic children</li>
+        <li>serializers that write an edited model back as your language's text</li>
+        <li>the typed transfer model the data head sends</li>
+      </ul>
+      <p>Cross-references work across documents and across grammars. In the demo, a <code>.layout</code> file points at nodes in a <code>.process</code> file, which points at entities in a <code>.domain</code> file. A standard library can come from virtual documents. Diagnostics carry message codes, so the server can translate them into each client's locale.</p>
+    </div>
+    <div style="--span: 6">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="layers-caption">
+        <table class="layers">
+          <caption id="layers-caption">One document, four types</caption>
+          <thead><tr><th scope="col">Type</th><th scope="col">Carries</th><th scope="col">Who uses it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>TextDocument</code></th><td>The characters and their version</td><td>Text editors</td></tr>
+            <tr><th scope="row"><code>LangiumDocument</code></th><td>Parse result, references, build state</td><td>Your Langium services</td></tr>
+            <tr><th scope="row"><code>AstDocument</code></th><td>Live AST root with the diagnostics and model version read with it</td><td>Server code</td></tr>
+            <tr><th scope="row"><code>TransferDocument</code></th><td>Model and text, each with version and hash</td><td>Data clients, over the wire</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note muted">The four carry the same model as separate types, so the compiler stops you from passing one where another belongs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="sync">
+  <div class="grid">
+    <div class="prose" style="--span: 5">
+      <h2 id="sync">When two editors write at once</h2>
+      <p>Every client opens and writes documents through a client session. The session's client id marks its edits, so a client recognises its own echoes among the update events.</p>
+      <ul>
+        <li>A write names the version it is based on. If the document has moved on since, the write fails with <code>ConflictError</code> and the newer text stays.</li>
+        <li>A model write to a document that does not parse fails with <code>DocumentSyntaxError</code>. A text write still goes through, so the user can repair the document.</li>
+        <li>Updates are whole documents. On very large models that limits throughput, and the docs list it as a known limitation.</li>
+        <li>When a connection drops, its documents keep their unsaved text for <code>releaseGraceMs</code>. A client that reconnects under the same id in that window finds its edits.</li>
+      </ul>
+      <p>Undo stays with each editor. A diagram operation edits a copy of the model, which is written once as one change, and undo and redo through the GLSP command stack revert and reapply that one change. If another editor has changed the same field in the meantime, undo reports that step as skipped. Text undo belongs to the text editor.</p>
+    </div>
+    <figure class="figure" style="--span: 7">
+      <a class="figure__zoom" href="../assets/img/shots/demo-syntax-error.webp"><img src="../assets/img/shots/demo-syntax-error-crop.webp" width="1270" height="784" loading="lazy" decoding="async" alt="The order-flow demo with a syntax error at the end of the fulfillment.process text. Above it, the diagram shows the banner: Read-only: fulfillment.process has a syntax error. Fix it to edit the diagram again."><span class="visually-hidden"> (opens the full screenshot)</span></a>
+      <figcaption>While the process text has a syntax error, the diagram is read-only. The text editor still accepts the fix.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="files">
+  <div class="grid files">
+    <div class="prose" style="--span: 7">
+      <h2 id="files">Files stay the source of truth</h2>
+      <p>Models are text files in your language's syntax, so they diff, merge and go through review like code. If you want a file format rather than a language people type, the grammar can be a generic syntax: <code>JsonSerializer</code> and <code>YamlSerializer</code> write cross-references as <code>{ "$ref": "&lt;id&gt;" }</code>.</p>
+      <p>A save writes the document's current text, including unsaved edits from other clients. The file is replaced whole, so a reader sees the old revision or the new one. In the browser, files live in an in-memory filesystem backed by IndexedDB. For a database or a remote model store, you plug in your own filesystem provider.</p>
+    </div>
+    <div class="callout callout--warning" style="--span: 5">
+      <p class="callout__title">One writer per workspace</p>
+      <p>Put all heads in the one process that writes a workspace. Two processes on one workspace do not coordinate, and the later write wins.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="deploy">
+  <h2 id="deploy">Deployment</h2>
+  <div class="deploy">
+    <div class="prose">
+      <h3>Node process for VS Code and Theia</h3>
+      <p>The extension host forks the server as it would any language server. The LSP head talks over IPC, and the data and GLSP heads listen on sockets.</p>
+      <p>In VS Code, the extension host relays data and GLSP messages to the webviews of the diagram and the forms, because a webview has no sockets. In the Theia example, a small VS Code extension starts the server, and the Theia backend forwards each head's channel from the frontend to its socket. The same Theia extension runs in the browser and in Electron.</p>
+    </div>
+    <figure class="figure arch-figure">
+      <div class="arch-figure__scroll" tabindex="0" role="region" aria-label="Node deployment figure, scrolls sideways on small screens">
+        <img src="../assets/img/deploy-node.svg" width="720" height="520" loading="lazy" decoding="async" alt="VS Code and Eclipse Theia each connect to one Node language server process: LSP over IPC, data and GLSP over sockets. In VS Code the extension host relays to the webviews; in Theia the backend forwards each head to its socket. The server's LSP, data API and GLSP heads share one Langium workspace and read and write the model files on disk.">
+      </div>
+      <figcaption>One Node process per workspace, started by the editor host.</figcaption>
+    </figure>
+    <div class="prose">
+      <h3>Web worker, no backend</h3>
+      <p>For a plain web page, all heads run in one web worker. The page creates one <code>MessageChannel</code> per head and passes the ports to the worker. <code>@hydranium/client-browser</code> covers the worker bootstrap, the LSP handshake, a Monaco editor's LSP client and the data head. <code>@hydranium/glsp-client</code> mounts the diagram.</p>
+      <p>The page is static files, so any web server can host it. The <a href="https://eclipse-emfcloud.github.io/hydranium/">live demo</a> runs this way on GitHub Pages.</p>
+    </div>
+    <figure class="figure arch-figure">
+      <div class="arch-figure__scroll" tabindex="0" role="region" aria-label="Browser deployment figure, scrolls sideways on small screens">
+        <img src="../assets/img/deploy-browser.svg" width="720" height="480" loading="lazy" decoding="async" alt="A web page with a Monaco editor, a diagram and forms connects through one MessagePort per head to a single web worker. The worker runs the LSP, GLSP and data API heads on one shared Langium workspace and reads and writes the model files in IndexedDB.">
+      </div>
+      <figcaption>Every head in one web worker, files in IndexedDB.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="extend">
+  <div class="grid">
+    <div class="prose" style="--span: 4">
+      <h2 id="extend">Where you change the defaults</h2>
+      <p>You extend Hydranium the way you extend Langium: through dependency injection and subclassing. <code>protected</code> members count as API for that reason.</p>
+    </div>
+    <dl class="props extend-list" style="--span: 8">
+      <dt>Heads</dt><dd>Add a head for another protocol beside LSP, GLSP and the data API.</dd>
+      <dt>Services</dt><dd>Override Langium and Hydranium services in your DI module, or subclass them.</dd>
+      <dt>Build</dt><dd>Hook passes into the document build phases.</dd>
+      <dt>Integrity</dt><dd>Write rules that check and repair across documents.</dd>
+      <dt>AST</dt><dd>Attach computed properties and synthetic children while a document builds.</dd>
+      <dt>Storage</dt><dd>Supply a filesystem provider with its own access checks.</dd>
+      <dt>Messages</dt><dd>Add translation catalogues for diagnostics and messages.</dd>
+      <dt>Tests</dt><dd>Run the <code>@hydranium/conformance</code> suite against your server in any test runner.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="path">
+  <h2 id="path">Which component fits</h2>
+  <p class="path__lead">Hydranium is the default. Model Hub and the EMF Model Server cover narrower cases.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-labelledby="path-caption">
+  <table class="path">
+    <caption id="path-caption" class="visually-hidden">Which component fits your situation</caption>
+    <thead>
+      <tr><th scope="col">Your situation</th><th scope="col">Use</th><th scope="col">Why</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>New tool or migration, with a textual syntax or many cross-references</td><th scope="row"><a href="../documentation/hydranium/">Hydranium</a></th><td>Langium handles parsing, linking and indexing, and all editors share one model.</td></tr>
+      <tr><td>No text editing, no reference indexing, JSON is fine</td><th scope="row"><a href="../documentation/modelhub/">Model Hub</a></th><td>Lighter: a TypeScript model API with JSON Patch commands, undo and redo, and validation. No grammar.</td></tr>
+      <tr><td>EMF models that cannot move yet</td><th scope="row"><a href="../documentation/modelserver/">EMF Model Server</a></th><td>Exposes existing EMF models to web editors over REST and JSON-RPC. A bridge for the time being.</td></tr>
+    </tbody>
+  </table>
+</div>
+  <p class="next-links"><a href="../documentation/hydranium/adopting/getting-started/">Get started with Hydranium</a> <a href="../documentation/hydranium/">Hydranium documentation</a> <a href="../components/">All components</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Compose a server by hand | Hydranium | EMF Cloud</title>
+  <meta name="description" content="Use this when you add Hydranium to a project init did not create. init writes all of this for you; the bookstore example is what it writes, and its server/src…">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/hydranium/guides/compose-a-server/">
+  <link rel="preload" href="../../../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <link rel="icon" href="../../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Compose a server by hand | Hydranium | EMF Cloud">
+  <meta property="og:description" content="Use this when you add Hydranium to a project init did not create. init writes all of this for you; the bookstore example is what it writes, and its server/src…">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/hydranium/guides/compose-a-server/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compose a server by hand | Hydranium | EMF Cloud">
+  <meta name="twitter:description" content="Use this when you add Hydranium to a project init did not create. init writes all of this for you; the bookstore example is what it writes, and its server/src…">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../../../assets/js/theme.js"></script>
+  <script defer src="../../../../assets/js/copy.js"></script>
+  <script defer src="../../../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../../../">
+      <img src="../../../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../../architecture/">Architecture</a></li>
+        <li><a href="../../../../ai/">AI</a></li>
+        <li><a href="../../../../migration/">Migration</a></li>
+        <li><a href="../../../../components/">Components</a></li>
+        <li><a href="../../../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../../../">Overview</a></li><li class="is-current-set"><a href="../../">Hydranium</a><div class="docs-nav__pages"><p class="docs-nav__group" id="docs-nav-group-0">Adopting</p><ul aria-labelledby="docs-nav-group-0"><li><a href="../../adopting/getting-started/">Getting started</a></li><li><a href="../../adopting/packages/">Packages</a></li><li><a href="../../adopting/requirements/">Requirements</a></li><li><a href="../../adopting/troubleshooting/">Troubleshooting</a></li><li><a href="../../adopting/status/">Status and limitations</a></li></ul><p class="docs-nav__group" id="docs-nav-group-1">Concepts</p><ul aria-labelledby="docs-nav-group-1"><li><a href="../../concepts/how-it-works/">How it works</a></li><li><a href="../../concepts/customizing-services/">Customizing services</a></li><li><a href="../../concepts/customizing-names-and-scope/">Customizing names, scope and visibility</a></li><li><a href="../../concepts/document-layers/">The four document layers</a></li></ul><p class="docs-nav__group" id="docs-nav-group-2">Guides</p><ul aria-labelledby="docs-nav-group-2"><li><a href="../coding-agent-skills/">Work with coding-agent skills</a></li><li><a href="../add-validation-check/">Add a validation check</a></li><li><a href="../ship-a-standard-library/">Ship a standard library</a></li><li><a href="../translate-your-language/">Translate your language</a></li><li><a href="../test-your-language/">Test your language</a></li><li><a href="../data-server-method/">Add a data-server method</a></li><li><a href="../editable-diagram/">Make a diagram editable</a></li><li><a href="../connect-a-data-client/">Connect a data client</a></li><li><a href="../host-in-theia/">Host in Theia</a></li><li><a href="../host-in-a-browser/">Host in a browser</a></li><li><a href="../host-in-vscode/">Host in VS Code</a></li><li><a href="./" aria-current="page">Compose a server by hand</a></li></ul></div></li><li><a href="../../../modelhub/">Model Hub</a></li><li><a href="../../../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="compose-a-server-by-hand">Compose a server by hand</h1>
+<p class="callout callout--warning docs-status" data-pagefind-ignore><span class="callout__title">Alpha.</span> The Hydranium API still changes between releases, so pin exact versions. <a href="../../adopting/status/">Status and limitations</a></p>
+
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#the-seam">The seam</a></li><li class="docs-toc__l2"><a href="#steps">Steps</a></li><li class="docs-toc__l2"><a href="#how-you-know-it-worked">How you know it worked</a></li></ul></nav></details>
+
+<p>Use this when you add Hydranium to a project <code>init</code> did not create. <code>init</code>
+writes all of this for you; the
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/bookstore/README.md">bookstore example</a> is what it writes, and
+its <code>server/src</code> is the reference for each step.</p>
+<p>Heads: LSP · data · GLSP</p>
+<h2 id="the-seam">The seam</h2>
+<p>Hydranium's services are Langium services. You compose them with your
+generated modules and your own, in one call, and then start each head you want
+on the same shared services, so every head works on the same workspace.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>
+<p><strong>Generate your language</strong> with <code>langium-cli</code>, all grammars in one run: the
+AST reflection is a single shared service, so two separately generated
+packages would leave only the last one's types bound.</p>
+</li>
+<li>
+<p><strong>Compose the services</strong> with <code>createIntegrationServices</code>. It puts
+Langium's defaults, your generated modules, the framework's defaults, the
+head modules you pass in <code>extra</code>, and your own modules together in the
+right order. Your language module must bind a <code>Serializer</code>, the one service
+the framework cannot default:</p>
+</li>
+</ol>
+<!-- snippet-preamble
+import type { ServerAddedServices, ServerSharedServices } from '@hydranium/core';
+import type { LspServerAddedSharedServices } from '@hydranium/core/lsp';
+import type { DeepPartial, Module } from '@hydranium/langium';
+import type { LangiumServices, PartialLangiumServices, PartialLangiumSharedServices } from '@hydranium/langium/lsp';
+declare const MySerializer: new (services: MyServices) => ServerAddedServices['serializer']['Serializer'];
+-->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { createIntegrationServices, </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">type</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> ServerModuleContext } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/core'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { createLspServerLanguageModule, createLspServerSharedModule } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/core/lsp'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { EmptyFileSystem } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/langium'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { DomainGeneratedModule, OrderFlowGeneratedSharedModule } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> './generated/module.js'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> type</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> MySharedServices</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> ServerSharedServices</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> &#x26;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> LspServerAddedSharedServices</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> type</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> MyServices</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> LangiumServices</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> &#x26;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> ServerAddedServices</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> &#x26;</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">shared</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> MySharedServices</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> };</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> MySharedModule</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> Module</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">MySharedServices</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">PartialLangiumSharedServices</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">> </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {};</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> MyLanguageModule</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> Module</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">MyServices</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">PartialLangiumServices</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> &#x26;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> DeepPartial</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">ServerAddedServices</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>> </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   serializer: {</span></span>
+<span class="line"><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">      Serializer</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">services</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =></span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> MySerializer</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(services)</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">};</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> function</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> createMyServices</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">context</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> Partial</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">ServerModuleContext</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">> </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {}) {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> fullContext</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> ServerModuleContext</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">...</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">EmptyFileSystem, </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">...</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">context };</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   return</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> createIntegrationServices</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">ServerModuleContext</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">MySharedServices</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">MyServices</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>({</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      context: fullContext,</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      sharedModules: {</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">         generated: OrderFlowGeneratedSharedModule,</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">         adopter: MySharedModule,</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">         extra: [</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">createLspServerSharedModule</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(fullContext)]</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      },</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      languageModules: {</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">         generated: DomainGeneratedModule,</span></span>
+<span class="line"><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">         adopter</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: () </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> MyLanguageModule,</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">         extra: [</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">createLspServerLanguageModule</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(fullContext)]</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   });</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
+<p>A second grammar goes in <code>additionalLanguages</code>. Where each of your own
+bindings belongs is in
+<a href="../../concepts/customizing-services/">Customizing services</a>.</p>
+<ol start="3">
+<li>
+<p><strong>Start the LSP head</strong> on a connection, with the framework's
+<code>startLanguageServer</code> from <code>@hydranium/core/lsp</code> rather than Langium's: it
+fails the start when the LSP head's shared module is missing, which
+otherwise boots a server whose editor sync quietly does nothing.</p>
+</li>
+<li>
+<p><strong>Start the data head</strong> on a socket, and tell the client its port over the
+LSP connection, so the host can find it:</p>
+</li>
+</ol>
+<!-- snippet-preamble
+import type { ServerSharedServices } from '@hydranium/core';
+import type { LspServerAddedSharedServices } from '@hydranium/core/lsp';
+declare const shared: ServerSharedServices & LspServerAddedSharedServices;
+-->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { publishPortOnLspConnection, startSocketServer } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/core/node'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { DataServer } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/data-server'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> dataServer</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> startSocketServer</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({ shared, port: </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">0</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, logTag: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'DataServer'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, logger: shared.Logger }, </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">dataConnection</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> DataServer</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(dataConnection, shared);</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   return</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { </span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">dispose</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: () </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> undefined</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> };</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">});</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">await</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> dataServer.started;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">if</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (dataServer.port </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">!==</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> undefined</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) {</span></span>
+<span class="line"><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">   publishPortOnLspConnection</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(shared.lsp.Connection, </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'my-lang.port.dataServer'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, dataServer.port);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
+<p>Log a failure to start or publish rather than swallowing it: otherwise the
+editor works while every data client waits for a port nobody announces.</p>
+<ol start="5">
+<li><strong>Start the GLSP head</strong> on the same shared services, as in step 4 of
+<a href="../editable-diagram/">Make a diagram editable</a>.</li>
+</ol>
+<p>Without an LSP head, skip step 3 and compose without a connection. Pass
+<code>workspace</code> to each starter in steps 4 and 5 instead of publishing a port
+over LSP: the starters bring the workspace up once, before they listen, and
+you report the ports to the host yourself.</p>
+<h2 id="how-you-know-it-worked">How you know it worked</h2>
+<p>Start the server from your editor, open a model, and break a reference: the
+editor reports it. For a test that does the same, see
+<a href="../test-your-language/">Test your language</a>; the scaffold's <code>services.test.ts</code>
+checks that the composition boots.</p>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/hydranium/edit/main/docs/guides/compose-a-server.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#the-seam">The seam</a></li><li class="docs-toc__l2"><a href="#steps">Steps</a></li><li class="docs-toc__l2"><a href="#how-you-know-it-worked">How you know it worked</a></li></ul></nav>
+</div>
+<script defer src="../../../../assets/js/docs-search.js"></script>
+<script type="module" src="../../../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Troubleshooting a server you are building | Hydranium | EMF Cloud</title>
+  <meta name="description" content="These failures are hard to diagnose because the message names the wrong layer. Each entry starts with what you see, then the cause, then the remedy.">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/hydranium/adopting/troubleshooting/">
+  <link rel="preload" href="../../../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <link rel="icon" href="../../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Troubleshooting a server you are building | Hydranium | EMF Cloud">
+  <meta property="og:description" content="These failures are hard to diagnose because the message names the wrong layer. Each entry starts with what you see, then the cause, then the remedy.">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/hydranium/adopting/troubleshooting/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Troubleshooting a server you are building | Hydranium | EMF Cloud">
+  <meta name="twitter:description" content="These failures are hard to diagnose because the message names the wrong layer. Each entry starts with what you see, then the cause, then the remedy.">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../../../assets/js/theme.js"></script>
+  <script defer src="../../../../assets/js/copy.js"></script>
+  <script defer src="../../../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../../../">
+      <img src="../../../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../../architecture/">Architecture</a></li>
+        <li><a href="../../../../ai/">AI</a></li>
+        <li><a href="../../../../migration/">Migration</a></li>
+        <li><a href="../../../../components/">Components</a></li>
+        <li><a href="../../../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../../../">Overview</a></li><li class="is-current-set"><a href="../../">Hydranium</a><div class="docs-nav__pages"><p class="docs-nav__group" id="docs-nav-group-0">Adopting</p><ul aria-labelledby="docs-nav-group-0"><li><a href="../getting-started/">Getting started</a></li><li><a href="../packages/">Packages</a></li><li><a href="../requirements/">Requirements</a></li><li><a href="./" aria-current="page">Troubleshooting</a></li><li><a href="../status/">Status and limitations</a></li></ul><p class="docs-nav__group" id="docs-nav-group-1">Concepts</p><ul aria-labelledby="docs-nav-group-1"><li><a href="../../concepts/how-it-works/">How it works</a></li><li><a href="../../concepts/customizing-services/">Customizing services</a></li><li><a href="../../concepts/customizing-names-and-scope/">Customizing names, scope and visibility</a></li><li><a href="../../concepts/document-layers/">The four document layers</a></li></ul><p class="docs-nav__group" id="docs-nav-group-2">Guides</p><ul aria-labelledby="docs-nav-group-2"><li><a href="../../guides/coding-agent-skills/">Work with coding-agent skills</a></li><li><a href="../../guides/add-validation-check/">Add a validation check</a></li><li><a href="../../guides/ship-a-standard-library/">Ship a standard library</a></li><li><a href="../../guides/translate-your-language/">Translate your language</a></li><li><a href="../../guides/test-your-language/">Test your language</a></li><li><a href="../../guides/data-server-method/">Add a data-server method</a></li><li><a href="../../guides/editable-diagram/">Make a diagram editable</a></li><li><a href="../../guides/connect-a-data-client/">Connect a data client</a></li><li><a href="../../guides/host-in-theia/">Host in Theia</a></li><li><a href="../../guides/host-in-a-browser/">Host in a browser</a></li><li><a href="../../guides/host-in-vscode/">Host in VS Code</a></li><li><a href="../../guides/compose-a-server/">Compose a server by hand</a></li></ul></div></li><li><a href="../../../modelhub/">Model Hub</a></li><li><a href="../../../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="troubleshooting-a-server-you-are-building">Troubleshooting a server you are building</h1>
+<p class="callout callout--warning docs-status" data-pagefind-ignore><span class="callout__title">Alpha.</span> The Hydranium API still changes between releases, so pin exact versions. <a href="../status/">Status and limitations</a></p>
+
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#startup-rejects-the-ast-reflection-or-a-cancelled-validation-reports-symboloperationcancelled">Startup rejects the AST reflection, or a cancelled validation reports Symbol(OperationCancelled)</a></li><li class="docs-toc__l2"><a href="#a-framework-fix-disappears-after-you-rebind-a-service">A framework fix disappears after you rebind a service</a></li><li class="docs-toc__l2"><a href="#unknown-parameter-structure-auto">Unknown parameter structure auto</a></li><li class="docs-toc__l2"><a href="#a-responseerror-arrives-as-internalerror-or-as-a-result-or-an-instanceof-check-misses-it">A ResponseError arrives as InternalError or as a result, or an instanceof check misses it</a></li><li class="docs-toc__l2"><a href="#methodnotfound-on-workspaceapplyedit-or-a-server-side-write-that-never-appears">MethodNotFound on workspace/applyEdit, or a server-side write that never appears</a></li><li class="docs-toc__l2"><a href="#a-diagram-does-not-open-saying-its-identifier-is-in-use">A diagram does not open, saying its identifier is in use</a></li><li class="docs-toc__l2"><a href="#semantic-tokens-add-no-colour-in-theia">Semantic tokens add no colour in Theia</a></li><li class="docs-toc__l2"><a href="#still-stuck">Still stuck</a></li></ul></nav></details>
+
+<p>These failures are hard to diagnose because the message names the wrong layer.
+Each entry starts with what you see, then the cause, then the remedy.</p>
+<p>For what the framework does not do, as opposed to what has gone wrong, see
+<a href="../status/">Status and limitations</a>.</p>
+<h2 id="startup-rejects-the-ast-reflection-or-a-cancelled-validation-reports-symboloperationcancelled">Startup rejects the AST reflection, or a cancelled validation reports <code>Symbol(OperationCancelled)</code></h2>
+<p>You see one of these:</p>
+<ul>
+<li>At startup, the server throws a <code>[hydranium]</code> error saying your AST
+reflection extends <code>AbstractAstReflection</code> from another instance of <code>langium</code>
+than the one <code>@hydranium/langium</code> loads.</li>
+<li><code>tsc</code> rejects your generated modules with an error that names no cause, such
+as <code>Types have separate declarations of a private property 'linker'</code>.</li>
+<li>A cancelled validation reports the diagnostic
+<code>An error occurred during validation: Symbol(OperationCancelled)</code>.</li>
+</ul>
+<p>Your server runs two instances of <code>langium</code>. The files <code>langium-cli</code> generates
+import <code>langium</code> directly, so they run on the copy your package resolves. The
+framework runs on the copy <code>@hydranium/langium</code> resolves. Langium does not
+recognise values such as its cancellation signal across the two. The startup
+check sees only the copy your generated code runs on, so a copy nested under
+another dependency shows up only as the cancelled-validation diagnostic.</p>
+<p><strong>Remedy:</strong> list the copies and what requires each. In a workspace, add
+<code>-w &lt;your package&gt;</code> to leave out the other members' copies:</p>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> explain</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> langium</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> ls</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> langium</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --all</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> --parseable</span></span></code></pre></div>
+<p>The second command lists one path per physical copy. Then fix the cause that
+matches:</p>
+<ul>
+<li>
+<p><strong>Your package's <code>langium</code> resolves to another version.</strong> A caret range can
+resolve past the version <code>@hydranium/langium</code> pins. Declare <code>langium</code> at that
+exact version, as <code>init</code> does, and reinstall from scratch. Deleting the
+lockfile alone leaves stale nested copies behind:</p>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">rm</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -rf</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> node_modules</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> package-lock.json</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> install</span></span></code></pre></div>
+</li>
+<li>
+<p><strong>Another workspace member's <code>langium</code> holds the top of the tree.</strong> Your
+package and <code>@hydranium/langium</code> then each get their own copy, even at the
+same version. Add the exact pins <code>init --monorepo</code> prints to the root's
+<code>devDependencies</code> as well. They include the LSP packages, which split the
+same way; see
+<a href="#a-responseerror-arrives-as-internalerror-or-as-a-result-or-an-instanceof-check-misses-it">the <code>ResponseError</code> entry</a>.</p>
+</li>
+<li>
+<p><strong>One install is loaded twice.</strong> <code>npm ls</code> shows one copy, but a test runner or
+bundler inlines <code>langium</code> and leaves <code>@hydranium/*</code> external, such as vitest
+with <code>langium</code> in <code>server.deps.inline</code>. Load <code>langium</code> and <code>@hydranium/*</code> the
+same way: inline both, or neither.</p>
+</li>
+</ul>
+<p><a href="../requirements/">Requirements</a> states the one-copy requirement and the pinned
+chain behind it. Bumping one link of that chain alone splits the copies again.</p>
+<h2 id="a-framework-fix-disappears-after-you-rebind-a-service">A framework fix disappears after you rebind a service</h2>
+<p>Completion stops inserting correctly, a scope stops resolving a name, or a
+diagnostic stops appearing. It starts the moment you bind your own
+implementation of that service. Your class compiles cleanly, and nothing logs
+an error or a warning.</p>
+<p>Your class extends the upstream base class where the framework binds its own
+subclass, for example Langium's <code>DefaultCompletionProvider</code> instead of
+<code>HydraniumCompletionProvider</code>. Both satisfy the slot's type, so nothing
+complains, and your binding drops the framework's fixes.</p>
+<p><strong>Remedy:</strong> before you rebind a service, check whether the framework
+specialises it, and extend that class instead:</p>
+<ul>
+<li>A <code>Hydranium*</code> class is the framework's version of an upstream Langium, GLSP
+or Theia class.</li>
+<li>A slot marked <code>/* override */</code> in a framework module has a specialisation,
+such as <code>/* override */ CompletionProvider: HydraniumCompletionProvider;</code> in
+<code>packages/core/src/lsp/language-module.ts</code>.</li>
+</ul>
+<p>To list every specialisation the framework ships:</p>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">grep</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -rE</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '^export (abstract )?class Hydranium\w+ extends '</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> node_modules/@hydranium/</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">*</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">/src</span></span></code></pre></div>
+<p>Binding a class that does not derive from the framework's is supported. Make it
+a decision, not an accident.</p>
+<h2 id="unknown-parameter-structure-auto"><code>Unknown parameter structure auto</code></h2>
+<p>You see one of these:</p>
+<ul>
+<li><code>Unknown parameter structure auto</code> is thrown when a typed message, a
+<code>RequestType</code> or <code>NotificationType</code>, is sent over a raw <code>vscode-jsonrpc</code>
+connection, by your own code or by GLSP over a connection you handed it.
+GLSP's VS Code integration throws it even unchanged, because its
+<code>SocketGlspVscodeServer</code> creates the connection from the integration's own
+copy.</li>
+<li>In Theia, a GLSP diagram never receives a message, and the console shows
+<code>No runtime abstraction layer installed</code>.</li>
+</ul>
+<p>The message and the connection come from two physical copies of
+<code>vscode-jsonrpc</code>. An install holds several copies as a matter of course;
+<a href="../requirements/#several-copies-of-vscode-jsonrpc-in-one-install">Requirements</a>
+explains why. The connections the framework creates or hands to GLSP already
+send by method name, and so does the LSP connection.</p>
+<p><strong>Remedy:</strong></p>
+<ul>
+<li>Wrap every connection you hand GLSP with <code>sendByMethodName</code> from
+<code>@hydranium/protocol</code>, or for a GLSP client's <code>connectionProvider</code> with
+<code>glspConnection</code> from <code>@hydranium/glsp-client</code>. For the VS Code integration,
+override its <code>createConnection</code>.</li>
+<li>Send your own messages by method string, or over a connection wrapped the
+same way.</li>
+<li>In Theia, make <code>@hydranium/glsp-client-theia</code> resolve the top-level copy that
+GLSP's Theia integration uses, not a nested one. It sets up only the copy it
+resolves.</li>
+<li>Do not pin <code>vscode-jsonrpc</code> or <code>vscode-languageserver-protocol</code> in your root
+<code>overrides</code>. An override of <code>vscode-jsonrpc</code> forces GLSP's own copy onto a
+version it cannot start with, and either one conflicts with the versions
+<code>init</code> declares.</li>
+</ul>
+<h2 id="a-responseerror-arrives-as-internalerror-or-as-a-result-or-an-instanceof-check-misses-it">A <code>ResponseError</code> arrives as <code>InternalError</code> or as a result, or an <code>instanceof</code> check misses it</h2>
+<p>You see one of these:</p>
+<ul>
+<li>A handler throws a <code>ResponseError</code> with a code, and the caller receives
+<code>InternalError</code> with the message folded into
+<code>Request … failed with message: …</code>.</li>
+<li>An <code>instanceof ResponseError</code> check answers <code>false</code> for an error that plainly
+carries a code.</li>
+<li>An LSP request resolves with an error as its result, such as
+<code>{&quot;code&quot;:-32802}</code> for a missing document.</li>
+</ul>
+<p>This is the same split as above. A connection keeps a thrown <code>ResponseError</code>'s
+code and data only when the error comes from the connection's own copy of
+<code>vscode-jsonrpc</code>. <code>instanceof</code> recognises only the copy it was imported from.
+A <code>ResponseError</code> that a handler returns from another copy arrives as the
+request's result, and Langium returns its errors.</p>
+<p><strong>Remedy:</strong></p>
+<ul>
+<li>Declare <code>vscode-jsonrpc</code>, <code>vscode-languageserver</code> and
+<code>vscode-languageserver-protocol</code> at the exact versions
+<a href="../requirements/">Requirements</a> names, as <code>init</code> does, and reinstall from
+scratch.</li>
+<li>In a workspace, add the same pins to the root's <code>devDependencies</code>, as
+<code>init --monorepo</code> prints. Otherwise another member's LSP packages can hold the
+top of the tree, and your package gets copies of its own.</li>
+<li>Recognise errors with <code>isResponseError</code> and the <code>is…Error</code> guards from
+<code>@hydranium/protocol</code>, not with <code>instanceof</code>.</li>
+<li>Throw a <code>ResponseError</code> from the copy that built the connection the handler
+runs on.</li>
+</ul>
+<h2 id="methodnotfound-on-workspaceapplyedit-or-a-server-side-write-that-never-appears"><code>MethodNotFound</code> on <code>workspace/applyEdit</code>, or a server-side write that never appears</h2>
+<p>A write made on the server, such as a diagram operation or an integrity repair,
+does not show up in your client's editor, and nothing obviously fails.</p>
+<p>A server-side change to an open document goes to the client as a
+<code>workspace/applyEdit</code> request, whatever capabilities the client declared. A
+client that sends <code>didOpen</code> but handles no <code>applyEdit</code> answers
+<code>MethodNotFound</code>. The framework logs that over <code>window/logMessage</code>, so a client
+that does not handle that either loses the failure in silence.</p>
+<p><strong>Remedy:</strong> handle both in your client. Apply each <code>workspace/applyEdit</code> to your
+editor's model, and show <code>window/logMessage</code> where a developer will see it. A
+host that only reads documents and never displays them still needs the second.</p>
+<h2 id="a-diagram-does-not-open-saying-its-identifier-is-in-use">A diagram does not open, saying its identifier is in use</h2>
+<p>The diagram stays empty, and the user sees &quot;Could not open this diagram: its
+identifier is still in use by another editor.&quot; The message is
+<code>DIAGRAM_SESSION_REFUSED</code>.</p>
+<p>The server still holds a live session under the diagram's GLSP client id.
+Usually it is the same diagram from before a reload or a reconnect, and the
+server has not yet seen the old connection close. Hydranium's Theia client
+resumes such a session with a token it keeps per window. So this happens when a
+client loads the diagram without that token, or with another window's id.</p>
+<p><strong>Remedy:</strong> close the diagram and open it again once the old connection has
+gone. If you write your own client, keep the client id and the resume token
+stable across a reload, as the Theia client's <code>WindowSessionService</code> does.</p>
+<h2 id="semantic-tokens-add-no-colour-in-theia">Semantic tokens add no colour in Theia</h2>
+<p>The server's semantic highlighting shows in VS Code but not in Theia, wherever
+Theia runs the server. Turning <code>editor.semanticHighlighting.enabled</code> on leaves
+most names in the editor's default foreground.</p>
+<p>Theia's themes have no colours for semantic token types. This is a known
+limitation, not a misconfiguration.</p>
+<p><strong>Remedy:</strong> see
+<a href="../status/#semantic-tokens-add-no-colour-in-theia">Status and limitations</a> for
+what a host can do about it.</p>
+<h2 id="still-stuck">Still stuck</h2>
+<p>Server-side logging is the fastest way to see which hop stalled. Every service
+logs through the server's logger, and you can raise its level. A client session
+shows in the log as its label, a <code>#</code> and the first eight characters of its
+UUID. Starting and ending a session logs its full id at trace level. If the log
+does not show the problem, ask on the
+<a href="https://github.com/eclipse-emfcloud/hydranium/issues">issue tracker</a>.</p>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/hydranium/edit/main/docs/adopting/troubleshooting.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#startup-rejects-the-ast-reflection-or-a-cancelled-validation-reports-symboloperationcancelled">Startup rejects the AST reflection, or a cancelled validation reports Symbol(OperationCancelled)</a></li><li class="docs-toc__l2"><a href="#a-framework-fix-disappears-after-you-rebind-a-service">A framework fix disappears after you rebind a service</a></li><li class="docs-toc__l2"><a href="#unknown-parameter-structure-auto">Unknown parameter structure auto</a></li><li class="docs-toc__l2"><a href="#a-responseerror-arrives-as-internalerror-or-as-a-result-or-an-instanceof-check-misses-it">A ResponseError arrives as InternalError or as a result, or an instanceof check misses it</a></li><li class="docs-toc__l2"><a href="#methodnotfound-on-workspaceapplyedit-or-a-server-side-write-that-never-appears">MethodNotFound on workspace/applyEdit, or a server-side write that never appears</a></li><li class="docs-toc__l2"><a href="#a-diagram-does-not-open-saying-its-identifier-is-in-use">A diagram does not open, saying its identifier is in use</a></li><li class="docs-toc__l2"><a href="#semantic-tokens-add-no-colour-in-theia">Semantic tokens add no colour in Theia</a></li><li class="docs-toc__l2"><a href="#still-stuck">Still stuck</a></li></ul></nav>
+</div>
+<script defer src="../../../../assets/js/docs-search.js"></script>
+<script type="module" src="../../../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

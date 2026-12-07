@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Customizing names, scope and visibility | Hydranium | EMF Cloud</title>
+  <meta name="description" content="This page covers how your language decides what an element is called, which references can find it, and what shows up in completion. The defaults work without…">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/hydranium/concepts/customizing-names-and-scope/">
+  <link rel="preload" href="../../../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <link rel="icon" href="../../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Customizing names, scope and visibility | Hydranium | EMF Cloud">
+  <meta property="og:description" content="This page covers how your language decides what an element is called, which references can find it, and what shows up in completion. The defaults work without…">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/hydranium/concepts/customizing-names-and-scope/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Customizing names, scope and visibility | Hydranium | EMF Cloud">
+  <meta name="twitter:description" content="This page covers how your language decides what an element is called, which references can find it, and what shows up in completion. The defaults work without…">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../../../assets/js/theme.js"></script>
+  <script defer src="../../../../assets/js/copy.js"></script>
+  <script defer src="../../../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../../../">
+      <img src="../../../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../../architecture/">Architecture</a></li>
+        <li><a href="../../../../ai/">AI</a></li>
+        <li><a href="../../../../migration/">Migration</a></li>
+        <li><a href="../../../../components/">Components</a></li>
+        <li><a href="../../../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../../../">Overview</a></li><li class="is-current-set"><a href="../../">Hydranium</a><div class="docs-nav__pages"><p class="docs-nav__group" id="docs-nav-group-0">Adopting</p><ul aria-labelledby="docs-nav-group-0"><li><a href="../../adopting/getting-started/">Getting started</a></li><li><a href="../../adopting/packages/">Packages</a></li><li><a href="../../adopting/requirements/">Requirements</a></li><li><a href="../../adopting/troubleshooting/">Troubleshooting</a></li><li><a href="../../adopting/status/">Status and limitations</a></li></ul><p class="docs-nav__group" id="docs-nav-group-1">Concepts</p><ul aria-labelledby="docs-nav-group-1"><li><a href="../how-it-works/">How it works</a></li><li><a href="../customizing-services/">Customizing services</a></li><li><a href="./" aria-current="page">Customizing names, scope and visibility</a></li><li><a href="../document-layers/">The four document layers</a></li></ul><p class="docs-nav__group" id="docs-nav-group-2">Guides</p><ul aria-labelledby="docs-nav-group-2"><li><a href="../../guides/coding-agent-skills/">Work with coding-agent skills</a></li><li><a href="../../guides/add-validation-check/">Add a validation check</a></li><li><a href="../../guides/ship-a-standard-library/">Ship a standard library</a></li><li><a href="../../guides/translate-your-language/">Translate your language</a></li><li><a href="../../guides/test-your-language/">Test your language</a></li><li><a href="../../guides/data-server-method/">Add a data-server method</a></li><li><a href="../../guides/editable-diagram/">Make a diagram editable</a></li><li><a href="../../guides/connect-a-data-client/">Connect a data client</a></li><li><a href="../../guides/host-in-theia/">Host in Theia</a></li><li><a href="../../guides/host-in-a-browser/">Host in a browser</a></li><li><a href="../../guides/host-in-vscode/">Host in VS Code</a></li><li><a href="../../guides/compose-a-server/">Compose a server by hand</a></li></ul></div></li><li><a href="../../../modelhub/">Model Hub</a></li><li><a href="../../../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="customizing-names-scope-and-visibility">Customizing names, scope and visibility</h1>
+<p class="callout callout--warning docs-status" data-pagefind-ignore><span class="callout__title">Alpha.</span> The Hydranium API still changes between releases, so pin exact versions. <a href="../../adopting/status/">Status and limitations</a></p>
+
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#addressing-an-element">Addressing an element</a></li><li class="docs-toc__l2"><a href="#tier-name-and-scope">Tier, name and scope</a></li><li class="docs-toc__l2"><a href="#seam-1-what-a-declaration-exports">Seam 1: what a declaration exports</a></li><li class="docs-toc__l2"><a href="#seam-2-what-a-declaration-is-called">Seam 2: what a declaration is called</a></li><li class="docs-toc__l2"><a href="#seam-3a-who-can-resolve-a-symbol">Seam 3a: who can resolve a symbol</a></li><li class="docs-toc__l2"><a href="#seam-3b-references-that-depend-on-another-reference">Seam 3b: references that depend on another reference</a></li><li class="docs-toc__l2"><a href="#seam-4-completion">Seam 4: completion</a></li><li class="docs-toc__l2"><a href="#what-order-flow-customizes">What order-flow customizes</a></li></ul></nav></details>
+
+<p>This page covers how your language decides what an element is called, which
+references can find it, and what shows up in completion. The defaults work
+without any code. When you need a different rule, you subclass one service,
+and resolution, completion, forms and diagrams all follow it.</p>
+<p>The worked example is
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/order-flow/server"><code>examples/order-flow/server</code></a>: three grammars
+that reference each other across projects. You bind these services per
+language. order-flow binds its own <code>ScopeComputation</code> on all three languages,
+and its own <code>ScopeProvider</code> on two of them.</p>
+<h2 id="addressing-an-element">Addressing an element</h2>
+<p>You will meet four terms:</p>
+<ul>
+<li><strong>Name.</strong> How an element is spelled, at one of three qualification levels:
+its own name, the document-qualified name (prefixed by its named ancestors),
+and the project-qualified name (prefixed by the project). <code>NameProvider</code>
+computes them.</li>
+<li><strong>Reference name.</strong> The name to write so a reference resolves from a given
+place. <code>ReferenceBuilder.getReferenceName</code> chooses it for a <em>new</em> reference;
+<code>AbstractSerializer.serializeReferenceText</code> renders a reference that already
+exists, as it was written.</li>
+<li><strong>Key.</strong> A handle from <code>ElementKeyProvider</code> that survives a rename, but only
+within one document.</li>
+<li><strong>Id.</strong> Identifies projects, clients, languages and sessions, never
+elements.</li>
+</ul>
+<p>A name does not survive a rename. Forms and diagrams address an element by its
+qualified name, so if you hold one across an edit, derive it again.</p>
+<h2 id="tier-name-and-scope">Tier, name and scope</h2>
+<p>Three things decide whether a reference resolves:</p>
+<ol>
+<li><strong>Tier</strong>: each exported description carries a visibility tier, which
+decides who may resolve it.</li>
+<li><strong>Name</strong>: the key the description is found by.</li>
+<li><strong>Scope</strong>: what one reference can see from where it is written. The
+framework builds it inner-first: the document's own elements, then its
+project's, then those of the projects it depends on, then everything
+universal.</li>
+</ol>
+<p>You choose the tier when you export a declaration (Seam 1):</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tier, name and scope">
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Meaning</th>
+<th>Visible to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>local</code></td>
+<td>per-document</td>
+<td>the same document only; it never enters the global index</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>project-internal</td>
+<td>references from the <em>same</em> project</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>across projects</td>
+<td>projects that depend on its project, and hidden inside its own project, where its <code>project</code> sibling answers</td>
+</tr>
+<tr>
+<td><code>universal</code></td>
+<td>workspace-wide</td>
+<td>everyone; for documents that belong to no project</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>As a rough guide from object-oriented languages: <code>local</code> is private, <code>project</code>
+is package-private, <code>public</code> is public but only to declared dependents, and
+<code>universal</code> is built in.</p>
+<h2 id="seam-1-what-a-declaration-exports">Seam 1: what a declaration exports</h2>
+<p><code>HydraniumScopeComputation.addExportedSymbol</code> exports a declaration through two
+hooks:</p>
+<!-- snippet-skip: override method shown outside its class body -->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">protected override </span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">addExportedSymbol</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(node, </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">exports</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, document): </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">void</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">   this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">exportProject</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(node, </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">exports</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, document);   </span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// primary</span></span>
+<span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">   this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">exportPublic</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(node, </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">exports</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, document);    </span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// conditional</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
+<ul>
+<li><strong><code>exportProject</code></strong> exports it under its document-qualified name, at the
+<code>project</code> tier, or at <code>universal</code> when the document has no project.</li>
+<li><strong><code>exportPublic</code></strong> exports it a second time, at the <code>public</code> tier under its
+project-qualified name, but only when that name differs from the
+document-qualified one, that is, when the project qualifies its names.</li>
+</ul>
+<p>The two exports of one node are <strong>tier siblings</strong>. To create an export, use the
+factory for its tier on <code>DefaultHydraniumAstNodeDescriptionProvider</code>, such as
+<code>createPublic</code>. Each factory rejects the wrong project information at compile
+time.</p>
+<p>The default suits a language whose cross-project references are written
+<code>&lt;project&gt;.&lt;element&gt;</code>. If your references are bare names, the two names
+coincide and the default never exports <code>public</code>. order-flow is such a
+language, so it overrides <code>exportPublic</code> to export a <code>public</code> sibling, under
+the same name, for declarations the grammar marks <code>public</code>:</p>
+<!-- snippet-skip: override method shown outside its class body -->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// OrderFlowScopeComputation</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">protected override </span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">exportPublic</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(node, </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">exports</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, document): </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">void</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   if</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">!</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">isPubliclyVisible</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(node)) </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">return</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;            </span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// the grammar's `public` modifier</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> projectId</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">getProjectIdForDocument</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(document);</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   if</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (projectId </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">===</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> undefined</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">return</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> documentName</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.nameProvider.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">getDocumentQualifiedName</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(node);</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   if</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">!</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">documentName) </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">return</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">   exports</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">push</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.descriptions.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">createPublic</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({ node, name: documentName, document, projectId }));</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
+<p>If your grammar has a visibility modifier, map it onto the tier here.
+Resolution and completion follow with no further work. A declaration that is
+not <code>public</code> keeps only its <code>project</code> export, so other projects cannot see it,
+in their completion lists either.</p>
+<p>Override <code>exportProject</code> and <code>exportPublic</code>, not <code>addExportedSymbol</code>. To change
+only what things are <em>called</em>, use Seam 2.</p>
+<h2 id="seam-2-what-a-declaration-is-called">Seam 2: what a declaration is called</h2>
+<p><code>DefaultNameProvider</code> computes the three name levels. <code>getName</code>, which
+Langium's linker and scopes use, returns the project-qualified one.</p>
+<ul>
+<li>If your grammar names elements by another property, set <code>nameProperties</code> in
+<code>NameProviderOptions</code>, for example <code>nameProperties: ['id']</code>. The separator
+is the <code>nameSeparator</code> option.</li>
+<li>To pick another level, subclass <code>DefaultNameProvider</code> and override <code>getName</code>
+or one of the level methods.</li>
+</ul>
+<p>A name must come from the node's own text: one computed through a reference
+to another document is not recomputed when that document changes, unless the
+document builder's <code>refreshCrossDocumentComputedScopes</code> option is set.</p>
+<p>order-flow keeps the default: its projects do not qualify names, so the
+project-qualified name is already what its files write.</p>
+<p><strong>If a symbol cannot be seen from another project, do not change its name.</strong>
+Check which tier it was exported at, in Seam 1.</p>
+<h2 id="seam-3a-who-can-resolve-a-symbol">Seam 3a: who can resolve a symbol</h2>
+<p><code>DefaultHydraniumScopeProvider</code> filters the global index for each reference by
+the tiers in the table above. You control which projects a project can see
+through the <code>dependencies</code> your <code>ProjectManager</code> declares. Dependencies of
+dependencies count too, unless you pass <code>visibility: 'direct'</code> to
+<code>AbstractProjectManager</code>.</p>
+<p>The filter runs only once your <code>ProjectManager</code> reports more than one
+project. The default, <code>SingleProjectManager</code>, puts the whole workspace in one
+synthetic project, so until you bind your own, every reference sees the whole
+global index and the <code>project</code> and <code>public</code> tiers restrict nothing. A test of
+your visibility rules needs a workspace with at least two projects.</p>
+<p>order-flow changes visibility without touching this filter, and you usually
+can too: its folder-based <code>ProjectManager</code> declares each project's
+dependencies, Seam 1 exports the symbol at the <code>public</code> tier, and the default
+filter does the rest. A
+<a href="../../guides/ship-a-standard-library/">standard library</a> added through an
+<code>AdditionalDocumentContribution</code> lands at <code>universal</code> and resolves everywhere,
+again without a filter change.</p>
+<p>To test it, use a pair: <code>commerce-core</code> declares <code>public valuetype Money</code>,
+which <code>orders</code> resolves; <code>AuditStamp</code> is not declared <code>public</code>, and a reference
+to it from <code>orders</code> <strong>must</strong> fail to link. If it ever resolves, <code>public</code> has
+stopped meaning anything.</p>
+<p>If your language references its own elements by their project-qualified name,
+set <code>includeOwnProjectPublic</code> in <code>HydraniumScopeProviderOptions</code>. To change the
+filter itself, override <code>createGlobalScope</code>. <strong>Never override
+<code>getGlobalScope</code></strong>: the framework adds scope extensions there, and an override
+hides them.</p>
+<h2 id="seam-3b-references-that-depend-on-another-reference">Seam 3b: references that depend on another reference</h2>
+<p>A <strong>dependent reference</strong> is one whose legal targets depend on another
+reference having resolved first: not &quot;everything of this type that is
+visible&quot;, but &quot;the members of <em>that</em> node&quot;. The default scope offers every
+visible node of the reference's type, which is too wide, <strong>and resolves
+anyway</strong>. That is the trap: the happy path keeps working.</p>
+<p>Override <code>getScope</code> on your <code>ScopeProvider</code>, return a narrowed scope for the
+dependent properties, and <strong>fall through to <code>super.getScope</code> for everything
+else</strong>, so the tier filter still governs the grammar's other references:</p>
+<!-- snippet-skip: override method shown outside its class body -->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// OrderFlowLayoutScopeProvider</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">override </span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">getScope</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(context: ReferenceInfo): Scope {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   if</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (context.property </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">===</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'flowNode'</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> &#x26;&#x26;</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> isDiagramNode</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(context.container)) {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      return</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">createFlowNodeScope</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(context.container);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   }</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   return</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> super</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">getScope</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(context);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
+<p>Two order-flow grammars need it, for different reasons:</p>
+<ul>
+<li><strong><code>.process</code></strong>: <code>writes Order.status = PAID</code> is a chain of three references.
+Without narrowing, <code>status</code> would admit every field in the workspace, so
+<code>writes Order.status = SHIPPED</code> would be accepted where <code>status</code> is not an
+<code>OrderStatus</code>. Too wide here <strong>accepts invalid input</strong>.</li>
+<li><strong><code>.layout</code></strong>: a diagram node's <code>flowNode</code> would bind to a same-named task in
+an unrelated process and position the wrong element, with no diagnostic. Too
+wide here <strong>accepts input that is valid but means something else</strong>.</li>
+</ul>
+<p>Reading the previous reference's <code>.ref</code> inside the override resolves it first,
+so you compute the candidates against a resolved target. This is safe only if
+your references depend one way (<code>.layout</code> → <code>.process</code> → <code>.domain</code>); a cycle
+would not terminate. Build the narrowed scope with <code>createScopeForNodes</code> and no
+outer scope, so that <code>Order.nosuchfield</code> fails rather than finds a same-named
+field on an unrelated type. Pass the container's own list, such as
+<code>entity.fields</code>, rather than a copy: the scope for that list is built once per
+build, where a new list costs a scope per reference.</p>
+<p>A scope extension that answers a container's members runs once per reference
+too. If its descriptions depend on that container alone, return it from the
+extension's <code>cacheKey</code>: while a document is being linked, they and their scope
+are built once per container.</p>
+<p><strong>A reference that resolves is not the same as one that is scoped.</strong> If a
+reference's meaning depends on another, the default scope will usually still
+answer: correctly on your first example file, and wrongly on the second.</p>
+<h2 id="seam-4-completion">Seam 4: completion</h2>
+<p>Text completion and the candidate lists of forms and diagrams come from the
+<code>references.CandidateProvider</code> slot. It shows one entry per node, even for a
+node exported at two tiers. To filter candidates or shape their labels,
+subclass <code>DefaultReferenceCandidateProvider</code>. order-flow keeps the default.</p>
+<h2 id="what-order-flow-customizes">What order-flow customizes</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="What order-flow customizes">
+<table>
+<thead>
+<tr>
+<th>Seam</th>
+<th>Framework default</th>
+<th>order-flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1: export</td>
+<td><code>project</code> export, plus a <code>public</code> one decided by name shape</td>
+<td><strong>overrides <code>exportPublic</code></strong> on all three languages, decided by the grammar's <code>public</code> modifier</td>
+</tr>
+<tr>
+<td>2: naming</td>
+<td><code>getName</code> is project-qualified</td>
+<td>default; its projects do not qualify names</td>
+</tr>
+<tr>
+<td>3a: visibility</td>
+<td>tier filter over the projects' declared dependencies</td>
+<td>default; its <code>ProjectManager</code> declares the dependencies</td>
+</tr>
+<tr>
+<td>3b: dependent references</td>
+<td>every visible node of the type</td>
+<td><strong>overrides <code>getScope</code></strong> on <code>.process</code> and <code>.layout</code>; <code>.domain</code> has no dependent references</td>
+</tr>
+<tr>
+<td>4: completion</td>
+<td>one candidate per node</td>
+<td>default</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Customize the minimum and inherit the rest.</strong> order-flow touches two seams,
+each for something the framework cannot know: what this grammar means by
+<code>public</code>, and which of its references depend on another. It binds Seam 1 on
+every language, so one visibility rule governs the workspace. It binds
+Seam 3b only where a grammar has a dependent reference, so the binding shows
+which grammar the behaviour belongs to.</p>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/hydranium/edit/main/docs/concepts/customizing-names-and-scope.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#addressing-an-element">Addressing an element</a></li><li class="docs-toc__l2"><a href="#tier-name-and-scope">Tier, name and scope</a></li><li class="docs-toc__l2"><a href="#seam-1-what-a-declaration-exports">Seam 1: what a declaration exports</a></li><li class="docs-toc__l2"><a href="#seam-2-what-a-declaration-is-called">Seam 2: what a declaration is called</a></li><li class="docs-toc__l2"><a href="#seam-3a-who-can-resolve-a-symbol">Seam 3a: who can resolve a symbol</a></li><li class="docs-toc__l2"><a href="#seam-3b-references-that-depend-on-another-reference">Seam 3b: references that depend on another reference</a></li><li class="docs-toc__l2"><a href="#seam-4-completion">Seam 4: completion</a></li><li class="docs-toc__l2"><a href="#what-order-flow-customizes">What order-flow customizes</a></li></ul></nav>
+</div>
+<script defer src="../../../../assets/js/docs-search.js"></script>
+<script type="module" src="../../../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

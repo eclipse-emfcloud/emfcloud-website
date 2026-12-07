@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Connect a data client | Hydranium | EMF Cloud</title>
+  <meta name="description" content="Use this when your client reads and writes models over the data head: a form, a property view, a tree, or a tool that drives the server over JSON-RPC. The…">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/hydranium/guides/connect-a-data-client/">
+  <link rel="preload" href="../../../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <link rel="icon" href="../../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Connect a data client | Hydranium | EMF Cloud">
+  <meta property="og:description" content="Use this when your client reads and writes models over the data head: a form, a property view, a tree, or a tool that drives the server over JSON-RPC. The…">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/hydranium/guides/connect-a-data-client/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Connect a data client | Hydranium | EMF Cloud">
+  <meta name="twitter:description" content="Use this when your client reads and writes models over the data head: a form, a property view, a tree, or a tool that drives the server over JSON-RPC. The…">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../../../assets/js/theme.js"></script>
+  <script defer src="../../../../assets/js/copy.js"></script>
+  <script defer src="../../../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../../../">
+      <img src="../../../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../../architecture/">Architecture</a></li>
+        <li><a href="../../../../ai/">AI</a></li>
+        <li><a href="../../../../migration/">Migration</a></li>
+        <li><a href="../../../../components/">Components</a></li>
+        <li><a href="../../../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../../../">Overview</a></li><li class="is-current-set"><a href="../../">Hydranium</a><div class="docs-nav__pages"><p class="docs-nav__group" id="docs-nav-group-0">Adopting</p><ul aria-labelledby="docs-nav-group-0"><li><a href="../../adopting/getting-started/">Getting started</a></li><li><a href="../../adopting/packages/">Packages</a></li><li><a href="../../adopting/requirements/">Requirements</a></li><li><a href="../../adopting/troubleshooting/">Troubleshooting</a></li><li><a href="../../adopting/status/">Status and limitations</a></li></ul><p class="docs-nav__group" id="docs-nav-group-1">Concepts</p><ul aria-labelledby="docs-nav-group-1"><li><a href="../../concepts/how-it-works/">How it works</a></li><li><a href="../../concepts/customizing-services/">Customizing services</a></li><li><a href="../../concepts/customizing-names-and-scope/">Customizing names, scope and visibility</a></li><li><a href="../../concepts/document-layers/">The four document layers</a></li></ul><p class="docs-nav__group" id="docs-nav-group-2">Guides</p><ul aria-labelledby="docs-nav-group-2"><li><a href="../coding-agent-skills/">Work with coding-agent skills</a></li><li><a href="../add-validation-check/">Add a validation check</a></li><li><a href="../ship-a-standard-library/">Ship a standard library</a></li><li><a href="../translate-your-language/">Translate your language</a></li><li><a href="../test-your-language/">Test your language</a></li><li><a href="../data-server-method/">Add a data-server method</a></li><li><a href="../editable-diagram/">Make a diagram editable</a></li><li><a href="./" aria-current="page">Connect a data client</a></li><li><a href="../host-in-theia/">Host in Theia</a></li><li><a href="../host-in-a-browser/">Host in a browser</a></li><li><a href="../host-in-vscode/">Host in VS Code</a></li><li><a href="../compose-a-server/">Compose a server by hand</a></li></ul></div></li><li><a href="../../../modelhub/">Model Hub</a></li><li><a href="../../../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="connect-a-data-client">Connect a data client</h1>
+<p class="callout callout--warning docs-status" data-pagefind-ignore><span class="callout__title">Alpha.</span> The Hydranium API still changes between releases, so pin exact versions. <a href="../../adopting/status/">Status and limitations</a></p>
+
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#the-seam">The seam</a></li><li class="docs-toc__l2"><a href="#steps">Steps</a></li><li class="docs-toc__l2"><a href="#process-diagnostics">Process diagnostics</a></li><li class="docs-toc__l2"><a href="#when-the-connection-drops">When the connection drops</a></li><li class="docs-toc__l2"><a href="#in-theia">In Theia</a></li><li class="docs-toc__l2"><a href="#without-the-client-library">Without the client library</a></li><li class="docs-toc__l2"><a href="#going-further">Going further</a></li></ul></nav></details>
+
+<p>Use this when your client reads and writes models over the data head: a form, a
+property view, a tree, or a tool that drives the server over JSON-RPC. The rules
+every writer follows are in
+<a href="../../concepts/how-it-works/#documents-sessions-and-saves">How it works</a>.</p>
+<p>Heads: data</p>
+<h2 id="the-seam">The seam</h2>
+<p>You talk to the data head through a <code>DataConnection</code> from
+<code>@hydranium/protocol</code>. Each part of your UI that edits documents takes its own
+<code>DataSession</code> on that connection. The session's id is how the server tells your
+writes from everyone else's, and it owns what you have open: when the session
+ends, its documents close.</p>
+<p>Your host still decides who may connect. A session id grants no access rights.
+See the <a href="../../adopting/status/#server-trust-boundary">server trust boundary</a>.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>
+<p>Open one connection for your page or process, over a <code>DataPort</code> for your
+transport: <code>new DataConnectionWithEvents(port)</code>. In Theia, bind it with
+<code>bindDataConnection</code> instead, as the
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/packages/data-client-theia/README.md#wiring">data-client-theia README</a>
+shows. When a second part of your UI needs the data head, give it a second
+session on the same connection, not a second connection: two connections on
+one port read each other's replies.</p>
+</li>
+<li>
+<p>Start a session and name it after the part of the UI it serves:
+<code>connection.createSession('form')</code>. You can use it straight away; its calls
+wait until the server has registered it.</p>
+</li>
+<li>
+<p>Open a document, write it, and close it again. When you only need to make
+one change, <code>withOpenDocument</code> does all three:</p>
+</li>
+</ol>
+<!-- snippet-preamble
+import { type TransferElement, TransferDocument } from '@hydranium/protocol';
+import type { DataConnection } from '@hydranium/protocol/client';
+declare const connection: DataConnection<TransferElement>;
+declare const uri: string;
+declare const model: string;
+-->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> form</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> connection.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">createSession</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'form'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">);</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">await</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> form.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">withOpenDocument</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({ uri }, </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">opened</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =></span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   form.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">saveDocument</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({ uri, model, baseVersion: TransferDocument.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">assertLoaded</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(opened).model.version, baseEpoch: opened.epoch })</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">);</span></span></code></pre></div>
+<p>A part of your UI that stays on a document, such as a form, can hand it to a
+<code>WorkingCopy</code> from <code>@hydranium/protocol</code>. Create one per document, <code>open</code>
+it, call <code>edit</code> with a change to the root, and <code>save</code> when the user saves.
+It sends an edit at once, and the edits made while a write is out as one
+write after it. It counts them as unsaved until the server answers, and
+reconciles a write that raced someone else's. Each edit resolves to how it
+went, so you can tell the user when theirs lost, and rejects when its write
+failed for another reason, as with a <code>DocumentSyntaxError</code>. To show another
+document, <code>close</code> it, <code>dispose</code> it, and create a new one. On the same
+session, open a copy of a document still closing only once that close has
+settled, or the close ends the new open too. The order-flow example's
+properties model builds on it, in
+<code>examples/order-flow/client/src/data/order-flow-properties-model.ts</code>, and
+<code>examples/order-flow/client/src/properties/properties-documents.ts</code>
+switches documents this way.</p>
+<p>An edit runs again on every newer root until its write answers, so it must
+be pure. If your form hands you a whole new root per edit, as one built on
+a reducer does, call <code>copy.editRoot(before, after)</code>, where <code>before</code> is the
+root the form edited and <code>after</code> the one it handed back. It replays the
+form's edit on each newer root and keeps another client's update. To match
+array items by key rather than index, create the copy with <code>{ itemKey }</code> as
+its last argument, and pass it on to <code>super</code> from your subclass's
+constructor if it has one. The copy then matches them by key wherever it
+replays an edit. <code>itemKey</code> may see any item of any array, so return
+<code>undefined</code> for one without a key rather than throw.</p>
+<p>Without it, call <code>openDocument</code> once, then <code>updateDocument</code> for each edit
+and <code>saveDocument</code> when the user saves, and <code>closeDocument</code> when you are
+done. Every write names the version it is based on, and fails with a
+<code>ConflictError</code> when someone else has changed the document since. Read it
+again and retry, or tell the user. A write of a model also fails, with
+<code>DocumentSyntaxError</code>, while the document's last build has a syntax error,
+since the model would replace what the parser skipped. A blank document
+takes the write. Write text to repair it. To tell before writing, pass the
+document's diagnostics to <code>TransferDiagnostic.hasSyntaxErrors</code>. It is a
+hint only, since the diagnostics can lag the build or miss an error.</p>
+<ol start="4">
+<li>
+<p>Tell your own writes from other clients' changes. A <code>WorkingCopy</code> does
+this for you. Without one, every change reaches you as an update event,
+your own included. <code>session.isOwnEcho(event.sourceClientId)</code> tells you
+which ones you made yourself. To tell whether a document holds a write that
+has not answered yet, pass <code>onWrite</code> to the update, which is told the
+write's number as it is sent. Send each write of a document once the one
+before answered. The document then holds a write that landed once its own
+entry for <code>session.clientId</code> in <code>heldWrites</code> reaches that number. Read it
+with <code>Object.hasOwn</code>, since a client id can be <code>__proto__</code>.</p>
+</li>
+<li>
+<p>Show whether a document has unsaved changes. A <code>WorkingCopy</code> tells you
+through <code>dirty</code> and <code>onDidChangeDirty</code>. Without one, every document the
+server sends carries <code>text.dirty</code>, and
+<code>DataEvents.onDidChangeDocumentDirty</code> tells you when it changes, whoever
+made the edit or the save.</p>
+</li>
+<li>
+<p>End the session with <code>dispose()</code> when that part of the UI goes away. Any
+save still on its way reaches the server first. After that, every call on
+the session fails with <code>SessionClosedError</code>. Wait for a <code>WorkingCopy</code>'s
+<code>whenWritesSettled()</code> before that, or the edits it has not yet sent are
+never sent. Ending the session closes its documents on the server. A
+<code>close()</code> would wait for the writes too, and for an open still under way,
+within the same bound, but then sends a close request, which a server that
+never answers leaves pending.</p>
+</li>
+</ol>
+<h2 id="process-diagnostics">Process diagnostics</h2>
+<p>Diagnostics inspect the server process, so only enable them on connections
+whose callers may see all the data in that process.</p>
+<p>Generated Node servers accept <code>--enable-diagnostics</code> and an optional
+<code>--diagnostics-directory &lt;path&gt;</code> at startup. This enables diagnostics for every
+data connection to that process. A directory alone leaves them disabled. For
+a host you compose yourself, bind the provider per connection:</p>
+<ol>
+<li>On a Node host, import <code>nodeDataServerDiagnostics</code> from
+<code>@hydranium/data-server/node</code> and pass its result as <code>diagnostics</code> when you
+construct the <code>DataServer</code> for that connection. Without a provider, the
+server rejects diagnostics requests. <code>diagnosticsFromArgs()</code> from the same
+entry reads the two startup flags above and returns the provider or
+<code>undefined</code>.</li>
+<li>If you need snapshots and profiles in a particular directory, pass
+<code>directory</code> to that factory. Otherwise it creates a private temporary
+directory on first use. The client cannot change the destination. Your host
+owns cleanup, and heap snapshots may contain secrets from any client.</li>
+<li>Call <code>dumpServerState</code> through the connection. A reply containing the
+server's heap usage confirms the provider is bound. Order Flow's
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/order-flow/vscode-servers/README.md">Theia servers extension</a>
+enables it for the example's diagnostics commands.</li>
+</ol>
+<h2 id="when-the-connection-drops">When the connection drops</h2>
+<p>When the connection comes back, each session picks up where it left off: it
+reopens your documents, and if the server lost your unsaved edits in the
+meantime, it sends them again. Only when someone else changed a document while
+you were away does it leave that document alone and tell the user their edits
+were lost, through your port's <code>reportError</code>.</p>
+<p>A <code>WorkingCopy</code> on a connection that hears deletions, such as
+<code>DataConnectionWithEvents</code>, needs nothing more from you. Without one, listen to
+<code>session.onDidRestoreDocument</code>, which fires for each document the session opened
+again, or could not. A document deleted while the connection was down gets no
+restore event: you hear of it as a deletion when you listen for one, and
+otherwise its unsaved text is reported lost. No update event tells you of a
+change made while the connection was down, and a restarted server numbers
+versions afresh, so take the document and its version from the event, or read
+the document again when the event carries none. Treat a document whose event
+says <code>reopened: false</code> as closed. Gate a write on a version together with the
+<code>epoch</code> of the document it came from, as <code>baseEpoch</code>. A restarted server
+refuses a version from before the restart with a <code>ConflictError</code>, whenever you
+make the call, and a reconnect to the same server keeps the epoch. One gated on
+<code>'any'</code> is sent. To tell a restart from a brief drop without a document, listen
+to <code>session.onDidRegister</code>. It fires before the restore events, and its
+<code>restarted</code> says whether the reconnect reached another epoch.</p>
+<p>How long the server keeps your unsaved text after a drop is its
+<code>releaseGraceMs</code>, an option of <code>DefaultHydraniumTextDocuments</code> in the server's
+shared module. A client that is back within it finds its edits still there.</p>
+<h2 id="in-theia">In Theia</h2>
+<p><code>bindDataConnection</code> also makes Theia end your sessions when the page closes,
+so the server lets go of their documents at once. While a save is still on its
+way, it holds the page open: Electron waits for the save, and a browser asks the
+user before leaving.</p>
+<h2 id="without-the-client-library">Without the client library</h2>
+<p>A client written in another language speaks the protocol directly. Register a
+session with <code>createSession({ clientId, label })</code>, and send that <code>clientId</code> on
+every document request: the server treats each request as that session's.
+Wait for a save's answer before you send the close, or the save fails because
+the document is no longer open.</p>
+<h2 id="going-further">Going further</h2>
+<p><a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/docs/contributing/design/client-sessions.md">Client sessions</a> describes exactly
+what the server does with each request, and how a reconnect decides what to
+send again.</p>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/hydranium/edit/main/docs/guides/connect-a-data-client.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#the-seam">The seam</a></li><li class="docs-toc__l2"><a href="#steps">Steps</a></li><li class="docs-toc__l2"><a href="#process-diagnostics">Process diagnostics</a></li><li class="docs-toc__l2"><a href="#when-the-connection-drops">When the connection drops</a></li><li class="docs-toc__l2"><a href="#in-theia">In Theia</a></li><li class="docs-toc__l2"><a href="#without-the-client-library">Without the client library</a></li><li class="docs-toc__l2"><a href="#going-further">Going further</a></li></ul></nav>
+</div>
+<script defer src="../../../../assets/js/docs-search.js"></script>
+<script type="module" src="../../../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

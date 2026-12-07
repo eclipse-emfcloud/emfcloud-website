@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>The four document layers | Hydranium | EMF Cloud</title>
+  <meta name="description" content="&quot;Document&quot; means four different things in Hydranium, and mixing them up is the most common source of wrong reads and lost writes. Each layer answers one…">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/hydranium/concepts/document-layers/">
+  <link rel="preload" href="../../../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <link rel="icon" href="../../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="The four document layers | Hydranium | EMF Cloud">
+  <meta property="og:description" content="&quot;Document&quot; means four different things in Hydranium, and mixing them up is the most common source of wrong reads and lost writes. Each layer answers one…">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/hydranium/concepts/document-layers/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The four document layers | Hydranium | EMF Cloud">
+  <meta name="twitter:description" content="&quot;Document&quot; means four different things in Hydranium, and mixing them up is the most common source of wrong reads and lost writes. Each layer answers one…">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../../../assets/js/theme.js"></script>
+  <script defer src="../../../../assets/js/copy.js"></script>
+  <script defer src="../../../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../../../">
+      <img src="../../../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../../architecture/">Architecture</a></li>
+        <li><a href="../../../../ai/">AI</a></li>
+        <li><a href="../../../../migration/">Migration</a></li>
+        <li><a href="../../../../components/">Components</a></li>
+        <li><a href="../../../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../../../">Overview</a></li><li class="is-current-set"><a href="../../">Hydranium</a><div class="docs-nav__pages"><p class="docs-nav__group" id="docs-nav-group-0">Adopting</p><ul aria-labelledby="docs-nav-group-0"><li><a href="../../adopting/getting-started/">Getting started</a></li><li><a href="../../adopting/packages/">Packages</a></li><li><a href="../../adopting/requirements/">Requirements</a></li><li><a href="../../adopting/troubleshooting/">Troubleshooting</a></li><li><a href="../../adopting/status/">Status and limitations</a></li></ul><p class="docs-nav__group" id="docs-nav-group-1">Concepts</p><ul aria-labelledby="docs-nav-group-1"><li><a href="../how-it-works/">How it works</a></li><li><a href="../customizing-services/">Customizing services</a></li><li><a href="../customizing-names-and-scope/">Customizing names, scope and visibility</a></li><li><a href="./" aria-current="page">The four document layers</a></li></ul><p class="docs-nav__group" id="docs-nav-group-2">Guides</p><ul aria-labelledby="docs-nav-group-2"><li><a href="../../guides/coding-agent-skills/">Work with coding-agent skills</a></li><li><a href="../../guides/add-validation-check/">Add a validation check</a></li><li><a href="../../guides/ship-a-standard-library/">Ship a standard library</a></li><li><a href="../../guides/translate-your-language/">Translate your language</a></li><li><a href="../../guides/test-your-language/">Test your language</a></li><li><a href="../../guides/data-server-method/">Add a data-server method</a></li><li><a href="../../guides/editable-diagram/">Make a diagram editable</a></li><li><a href="../../guides/connect-a-data-client/">Connect a data client</a></li><li><a href="../../guides/host-in-theia/">Host in Theia</a></li><li><a href="../../guides/host-in-a-browser/">Host in a browser</a></li><li><a href="../../guides/host-in-vscode/">Host in VS Code</a></li><li><a href="../../guides/compose-a-server/">Compose a server by hand</a></li></ul></div></li><li><a href="../../../modelhub/">Model Hub</a></li><li><a href="../../../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="the-four-document-layers">The four document layers</h1>
+<p class="callout callout--warning docs-status" data-pagefind-ignore><span class="callout__title">Alpha.</span> The Hydranium API still changes between releases, so pin exact versions. <a href="../../adopting/status/">Status and limitations</a></p>
+
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#the-layers">The layers</a></li><li class="docs-toc__l3"><a href="#layer-1-can-lag-layer-2s-ast">Layer 1 can lag layer 2's AST</a></li><li class="docs-toc__l3"><a href="#layer-3--astdocument-the-live-ast-with-its-version">Layer 3 — AstDocument, the live AST with its version</a></li><li class="docs-toc__l3"><a href="#layer-4--transferdocument-the-wire-envelope">Layer 4 — TransferDocument, the wire envelope</a></li><li class="docs-toc__l2"><a href="#crossing-between-them">Crossing between them</a></li><li class="docs-toc__l2"><a href="#versions">Versions</a></li><li class="docs-toc__l3"><a href="#reading-a-transfer-document">Reading a transfer document</a></li><li class="docs-toc__l3"><a href="#one-edit-version-by-version">One edit, version by version</a></li><li class="docs-toc__l3"><a href="#comparing-the-two-versions">Comparing the two versions</a></li><li class="docs-toc__l3"><a href="#waiting-for-a-current-model">Waiting for a current model</a></li><li class="docs-toc__l2"><a href="#what-a-write-says-it-was-based-on">What a write says it was based on</a></li><li class="docs-toc__l2"><a href="#a-transfer-write-preserves-comments-but-not-layout">A transfer write preserves comments, but not layout</a></li><li class="docs-toc__l2"><a href="#where-an-adopters-alias-belongs">Where an adopter's alias belongs</a></li></ul></nav></details>
+
+<p>&quot;Document&quot; means four different things in Hydranium, and mixing them up is the
+most common source of wrong reads and lost writes. Each layer answers one
+question: what the user typed, what Langium built from it, what the server
+hands to your in-process code, and what crosses the wire to a client.</p>
+<p>This page tells you which type you are holding, what it carries, and how to
+read its versions.</p>
+<h2 id="the-layers">The layers</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="The layers">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Layer</th>
+<th>Type</th>
+<th>Owned by</th>
+<th>Carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>LSP text</td>
+<td><code>TextDocument</code></td>
+<td><code>vscode-languageserver-textdocument</code></td>
+<td>the characters, plus the text store's version counter</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Langium build artifact</td>
+<td><code>LangiumDocument</code></td>
+<td><code>langium</code></td>
+<td>the live parse result, CST, references, build state</td>
+</tr>
+<tr>
+<td>3</td>
+<td>AST-layer envelope</td>
+<td><code>AstDocument&lt;TAst, TDiagnostic&gt;</code></td>
+<td><code>@hydranium/core</code></td>
+<td>the live AST root + the diagnostics and model version read with it</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Wire envelope</td>
+<td><code>TransferDocument&lt;TTransfer, TDiagnostic&gt;</code></td>
+<td><code>@hydranium/protocol</code></td>
+<td>a <code>model</code> (transfer root + diagnostics + version + hash) and a <code>text</code> (version + hash + dirty)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Layers 1 and 2 come from upstream; Hydranium uses them as they are. Layers 3
+and 4 are Hydranium's own. They carry the same model, but they are separate
+types on purpose, so the compiler stops you from passing one where the other
+belongs.</p>
+<p>Where your code meets each layer:</p>
+<ul>
+<li><strong>Langium services</strong> you write, such as a scope provider, work with a
+<code>LangiumDocument</code>. Its AST root is <code>parseResult.value</code>.</li>
+<li><strong><code>ModelService</code> reads</strong> in server code return an <code>AstDocument</code>.</li>
+<li><strong>A data client</strong> receives a <code>TransferDocument</code> over the wire.</li>
+<li><strong>A text editor</strong> edits the text that layer 1 holds.</li>
+</ul>
+<h3 id="layer-1-can-lag-layer-2s-ast">Layer 1 can lag layer 2's AST</h3>
+<p>Normally <code>LangiumDocument.textDocument</code> holds the exact text its AST was
+parsed from. An integrity repair can break that on one path.</p>
+<p>When a repair hits a document no client has open, in <code>'editor'</code> sync mode it
+is staged for the next open instead of being written to disk. Until that open,
+<code>textDocument</code> can still mirror disk while the AST already carries the repair.</p>
+<p>So read a repair from the AST, never from the text:</p>
+<ul>
+<li>Read <code>parseResult.value</code>, or an <code>AstDocument</code> or <code>TransferDocument</code>. All of
+them project the AST.</li>
+<li>Do not read <code>textDocument.getText()</code>.</li>
+</ul>
+<p><code>IntegrityService.SettledState</code> is the phase after which repairs are in the
+AST. A document that does not parse gets no repair until it does.</p>
+<p>A repair at the <code>Linked</code> phase also changes what other documents link to. The
+same build relinks them, so at <code>SettledState</code> they resolve into the repaired
+AST, and a build-phase pass after integrity gets them too. They join the array
+the passes were handed, so a pass that keeps that array sees it grow. A
+dependent the relink re-reads from its text reaches the <code>Parsed</code>,
+<code>IndexedContent</code> and <code>ComputedScopes</code> listeners and passes again, alone, while
+the build is at <code>Linked</code>. A <code>Linked</code> pass that runs before integrity has read
+the dependents already, so it reads the repair in a build after it. A listener
+on the <code>Linked</code> phase itself, through <code>onBuildPhase</code> or <code>onModelsBuilt</code>, sees
+the relink only when it registers after <code>BuildPipelineIntegration</code>. It does
+unless your eager services register theirs first, and then no later build shows
+it the repair. The dependents' own <code>Linked</code> rules run against the repair, again
+if they ran before it. If your rules keep repairing each other's output, they
+stop once they have repaired one document again <code>maxRepeatRepairs</code> times in a
+build, an option of <code>DefaultIntegrityService</code>, and a <code>warn</code> names the rule.</p>
+<h3 id="layer-3--astdocument-the-live-ast-with-its-version">Layer 3 — <code>AstDocument</code>, the live AST with its version</h3>
+<p><code>AstDocument&lt;TAst extends AstNode, TDiagnostic&gt;</code>
+(<code>core/src/documents/ast-document-manager.ts</code>) pairs the AST root a build
+holds with the diagnostics and the model version read with it. The
+<code>ModelService</code> reads return it.</p>
+<ul>
+<li><strong>Do not mutate the root.</strong> It is the build's own <code>parseResult.value</code>,
+shared with every reader. A mutation changes what every reader sees without
+a write, so no conflict gate notices it. To change the model, edit a copy or
+a transfer model and write that through a session.</li>
+<li><strong><code>version</code> and <code>diagnostics</code> are as read.</strong> A later build does not move
+them.</li>
+<li><strong><code>diagnostics</code> is absent until the document is validated</strong>, and <code>[]</code> once
+it is validated and nothing was found.</li>
+<li><strong>Send <code>version</code> back as your write's <code>baseVersion</code>.</strong> It names the text the
+root was parsed from; see <a href="#what-a-write-says-it-was-based-on">What a write says it was based
+on</a>.</li>
+</ul>
+<h3 id="layer-4--transferdocument-the-wire-envelope">Layer 4 — <code>TransferDocument</code>, the wire envelope</h3>
+<p><code>TransferDocument&lt;TTransfer extends TransferElement, TDiagnostic&gt;</code>
+(<code>protocol/src/transfer-document.ts</code>) is <code>{ uri, model?, text? }</code>:</p>
+<ul>
+<li><strong><code>model</code></strong> is the encoded, frozen form of an <code>AstDocument</code>'s model: the
+same version and diagnostics, plus a <code>hash</code>. It is absent when the document
+does not exist.</li>
+<li><strong><code>text</code></strong> is the server's text state (<code>version</code>, <code>hash</code>, <code>dirty</code>), read
+when the document is sent. It is absent when the server holds no text for
+the document. Its version can be ahead of the model's; see <a href="#comparing-the-two-versions">Comparing the
+two versions</a>.</li>
+</ul>
+<p>The root is a <code>TransferElement</code>: no <code>$container</code> back-references, and
+cross-references as strings. That is the shape that can be serialized to
+JSON.</p>
+<h2 id="crossing-between-them">Crossing between them</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Crossing between them">
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AST → transfer</td>
+<td><code>TransferEncoder.toTransfer*</code> (<code>core/src/langium/transfer/transfer-encoder.ts</code>)</td>
+</tr>
+<tr>
+<td>AST or transfer → text</td>
+<td>the per-language <code>Serializer</code> slot on the language module</td>
+</tr>
+<tr>
+<td>transfer → AST</td>
+<td>serialize to text, then re-parse</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>There is no direct transfer-to-AST converter. The parser and linker are the
+way back.</p>
+<h2 id="versions">Versions</h2>
+<p>One counter numbers a document's text: the text store's
+(<code>DefaultHydraniumTextDocuments</code>, carried as <code>TextDocument.version</code>). It moves
+exactly when the shared text changes and never goes back while the server runs.
+Every other version names one value of that counter:</p>
+<ul>
+<li>A <strong>model version</strong> (<code>ModelVersion</code>) is the value for the text a model was
+parsed from.</li>
+<li>A <strong>text version</strong> (<code>TextVersion</code>) is the value for the text the server
+holds now.</li>
+</ul>
+<h3 id="reading-a-transfer-document">Reading a transfer document</h3>
+<p>A document the data head sends between an edit and its build:</p>
+<div class="code-block"><p class="code-block__title">JSON with Comments</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">{</span></span>
+<span class="line"><span style="--shiki-light:#116329;--shiki-dark:#7EE787">   "uri"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"file:///workspace/a.x"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">,</span></span>
+<span class="line"><span style="--shiki-light:#116329;--shiki-dark:#7EE787">   "model"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: {</span></span>
+<span class="line"><span style="--shiki-light:#116329;--shiki-dark:#7EE787">      "root"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: { </span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">"$type"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"…"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> },</span></span>
+<span class="line"><span style="--shiki-light:#116329;--shiki-dark:#7EE787">      "diagnostics"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: [], </span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// absent until the document is validated</span></span>
+<span class="line"><span style="--shiki-light:#116329;--shiki-dark:#7EE787">      "version"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">4</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">,</span></span>
+<span class="line"><span style="--shiki-light:#116329;--shiki-dark:#7EE787">      "hash"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"…"</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   },</span></span>
+<span class="line"><span style="--shiki-light:#116329;--shiki-dark:#7EE787">   "text"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: { </span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">"version"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">5</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">"hash"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"…"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">"dirty"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">true</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
+<ul>
+<li><strong>Write against <code>model.version</code>.</strong> A write's <code>baseVersion</code> is the
+<code>model.version</code> of the model it edits, 4 here. <code>text.version</code> is a
+<code>TextVersion</code> and does not compile in that field.</li>
+<li><strong>Render on <code>model.hash</code>.</strong> It fingerprints the model sent and never its
+version, so an update with an unchanged <code>model.hash</code> has nothing new to draw.</li>
+<li><strong>Dirty state is <code>text.dirty</code></strong>, read when the document is sent. A watcher
+learns of later changes through <code>onDocumentDirtyChanged</code>.</li>
+<li><strong><code>model.version</code> below <code>text.version</code></strong> means the text moved and its build
+has not parsed it yet. A watcher is sent an update at version 5 or later. A
+write based on 4 conflicts meanwhile, since the gate compares it with 5.</li>
+<li><strong><code>text</code> can be absent</strong>, when the server holds no text for the document. A
+dirty flip's <code>text</code> is absent when the document no longer exists.</li>
+</ul>
+<h3 id="one-edit-version-by-version">One edit, version by version</h3>
+<div class="code-block" data-mermaid><p class="code-block__title">Mermaid diagram source</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span>sequenceDiagram</span></span>
+<span class="line"><span>    participant Editor</span></span>
+<span class="line"><span>    participant Store as Text store</span></span>
+<span class="line"><span>    participant Build</span></span>
+<span class="line"><span>    participant Watcher as Data client</span></span>
+<span class="line"><span>    Editor->>Store: didChange</span></span>
+<span class="line"><span>    Note over Store: text.version 4 → 5 at once</span></span>
+<span class="line"><span>    Store-->>Watcher: dirty flip with text.version 5, when the answer changes</span></span>
+<span class="line"><span>    Note over Store,Build: debounceMs window, off by default</span></span>
+<span class="line"><span>    Store->>Build: build the document</span></span>
+<span class="line"><span>    Build->>Build: parse text v5, record model version 5</span></span>
+<span class="line"><span>    Build-->>Watcher: update with model.version 5 and text.version 5</span></span></code></pre></div>
+<p>Between the edit and the parse, the model is behind its text: a document sent
+then carries <code>model.version</code> 4 with <code>text.version</code> 5. Once the build has
+parsed, <code>model.version === text.version</code> again.</p>
+<p>A session write moves the same counter. The gate checks its <code>baseVersion</code>
+against <code>text.version</code>, the store applies the text (5 → 6), and the session
+rebuilds before it answers. The answer carries version 6 in both blocks unless
+another edit landed meanwhile.</p>
+<h3 id="comparing-the-two-versions">Comparing the two versions</h3>
+<p>A transfer document carries both versions. How they compare tells you whether
+the model is current:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Comparing the two versions">
+<table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Means</th>
+<th>What follows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model.version === text.version</code></td>
+<td>in sync: the model was parsed from the text the server holds</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td><code>model.version &lt; text.version</code></td>
+<td>behind: the text moved and its build has not parsed it yet</td>
+<td>a watcher is sent an update at <code>text.version</code> or later; a reader takes it or reads again. A write based on <code>model.version</code> conflicts, and its writer reconciles</td>
+</tr>
+<tr>
+<td><code>model.version &gt; text.version</code></td>
+<td>never, within one server lifetime</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The text moves first, at the edit; the model moves when a build parses that
+text. The data head sends a watcher every new model version. When only the
+text moved (whitespace, a comment the encoder drops), the update keeps the
+same <code>model.hash</code>. So a client that skips a render on an equal <code>model.hash</code>
+still learns the new version.</p>
+<p><code>&gt;</code> cannot happen, because a model version is a value the counter already had
+and the counter never goes back. A restarted server numbers afresh in another
+epoch, so a version names text only with the <code>epoch</code> every document carries. A
+write gated on a version names that epoch as <code>baseEpoch</code>, and the server refuses
+one that is not its own. Compare <code>text.hash</code> across a restart, as
+<code>DataSession</code>'s restore does.</p>
+<h3 id="waiting-for-a-current-model">Waiting for a current model</h3>
+<p>Every <code>ModelService</code> wait resolves once the document reaches the state with a
+root parsed from text no older than the store's version when you called. A
+later edit does not extend that target. Pick a read by what you want to happen
+until then:</p>
+<ul>
+<li><strong><code>snapshot(uri)</code></strong> does not wait. It returns the <code>AstDocument</code> as it stands,
+or <code>undefined</code> for a missing document or one the builder has not parsed
+yet.</li>
+<li><strong><code>ensureDocumentState(uri, state?)</code></strong>, and the phase shortcuts <code>parsed</code>,
+<code>linked</code>, <code>settled</code>, <code>indexed</code> and <code>validated</code>, build a missing document or
+one behind its text, then wait. The default state is
+<code>IntegrityService.SettledState</code>. When the build keeps failing, they reject
+with an error naming the document and the state.</li>
+<li><strong><code>waitForDocumentState(uri, state)</code></strong> and <strong><code>waitForDocumentSettled(uri)</code></strong>
+only wait. They reject for a missing document, and otherwise wait for
+another build or their cancellation token.</li>
+</ul>
+<p>Diagnostics come only from the <code>Validated</code> state. If you need them, call
+<code>validated(uri)</code>.</p>
+<p>Rules for where you wait or write:</p>
+<ul>
+<li><strong>Never await a wait inside a build phase listener.</strong> It waits for a build
+that cannot start until your code returns.</li>
+<li><strong>Never await a build or a write inside a request or a read.</strong> Langium runs
+the provider of every document request, such as completion or hover, inside
+a <code>WorkspaceLock.read</code>, and a build or write waits for every running read.
+On Node, such a wait through the framework, in a request or in your own
+<code>WorkspaceLock.read</code>, rejects with <code>ReadLockWaitError</code> once the lock's
+<code>readWaitGraceMs</code> has passed with no build running. An awaited nested
+<code>WorkspaceLock.read</code> is refused the same way when it waits for a write or
+for the batch your read runs in. A session <code>update</code> or <code>save</code> refused this
+way has already applied its text. In a browser host a provider's wait hangs,
+since Langium awaits the document before it calls your provider and a
+browser has no async context to carry the read across that <code>await</code>. An
+awaited <code>WorkspaceLock.write</code> is never refused and hangs on every host. A
+hang is reported once a write has waited <code>stalledWriteWarnMs</code>. Wait only for
+a state the document reached before the request, or start the build through
+<code>runInReadLockScope</code> with no read and do not await it.</li>
+<li><strong>Inside a build's write-lock scope on a Node host</strong>, a wait checks the state
+alone, since a syncing build cannot start there. <code>ensureDocumentState</code> on a
+missing document then rejects with <code>ReentrantWriteLockError</code> unless
+<code>ModelServiceOptions.allowReentrantBuilds</code> is set.</li>
+<li><strong>Never start a write from inside a build.</strong> A <code>ModelService</code> write, such as
+a session's <code>update</code> or <code>save</code>, or a <code>rebuild</code>, called from an integrity
+rule, a build-phase pass or a build listener waits for the build that called
+it, which waits for the write. A Node host that loads <code>@hydranium/core/node</code>
+detects this and rejects the call with <code>ReentrantWriteLockError</code>. A browser
+host cannot detect it: the call hangs, every later build queues behind it,
+and only the lock's stalled-write log after <code>stalledWriteWarnMs</code> reports it.
+An integrity rule that only changes the AST is unaffected, since the
+framework writes its repair.</li>
+</ul>
+<h2 id="what-a-write-says-it-was-based-on">What a write says it was based on</h2>
+<p>A write's <code>baseVersion</code> is the version its read returned: the model version of
+the model you edited. That holds for both write styles:</p>
+<ul>
+<li><strong>Snapshot-diff:</strong> you project the model, edit the projection and write the
+result. Declare the version the projection carried.</li>
+<li><strong>Read-then-write:</strong> you read the document, author a change from it and
+write it. Declare the version that read returned.</li>
+</ul>
+<p>The gate compares <code>baseVersion</code> with the store's version when the text is
+applied. If they are equal, the write applies. Otherwise it fails with a
+<code>ConflictError</code> naming both, and applies nothing. <code>'any'</code> skips the gate and
+overwrites whatever the server holds.</p>
+<p>The field's type is <code>BaseVersion</code>, which is <code>ModelVersion | 'any'</code>, and it is
+required. Only reads hand out a <code>ModelVersion</code>, so the version a read returned
+fits the field as is:</p>
+<!-- snippet-skip: contrasting fragments shown outside any enclosing method -->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// Right: the version is the one the read returned, next to the read.</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> snapshot</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> await</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> modelService.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">validated</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(uri);</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">await</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> session.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">save</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({ uri, model: </span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">edited</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(snapshot.root), baseVersion: snapshot.version });</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// Explicitly ungated, for a write with no reader behind it.</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">await</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> session.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">save</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({ uri, model, baseVersion: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'any'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> });</span></span></code></pre></div>
+<p>Over the data wire a version also names its epoch. A gated write sends the
+<code>epoch</code> of the document the version came from as <code>baseEpoch</code>, so the type
+there is <code>BaseVersionGate</code>, which requires one with the other.</p>
+<p><code>document.textDocument.version</code> and <code>text.version</code> do not compile in that
+field. Both name the text the server holds now, which can be newer than the
+model you edited, and the write would silently overwrite the newer text.
+<code>asModelVersion</code> forces a number through if you really need to.</p>
+<p>A gate that never fires looks like a gate that found no conflict. Test yours
+by advancing the document between the read and the write and asserting a
+<code>ConflictError</code>, not by checking that ordinary writes succeed.</p>
+<h2 id="a-transfer-write-preserves-comments-but-not-layout">A transfer write preserves comments, but not layout</h2>
+<p>A form or diagram edit reaches the server as a transfer model. The only way
+back to text is the serializer, which emits the whole document. So <strong>the file
+is rewritten, not patched</strong>, and most lines come back in the serializer's
+layout.</p>
+<p>What survives:</p>
+<ul>
+<li><strong>Comments and the trailing whitespace.</strong> The <code>trivia</code> preservers carry them
+over from the document being overwritten. They are registered per language
+by default; an empty registry switches preservation off. A document created
+from a model, or one that was blank, ends with the default ending,
+<code>DocumentEndingPreserver.DEFAULT_ENDING</code> unless a subclass changes it, in
+the line terminator of the body.</li>
+<li><strong>Only comments tied to exactly one node.</strong> A comment is dropped when its
+node has no identity from the <code>NameProvider</code>, when two siblings share one,
+or when the write deleted the node. Reordering a list can drop its members'
+comments.</li>
+<li><strong>A comment follows its node's name.</strong> If one write renames a node and gives
+the old name to another node, the comment lands on the other node.</li>
+</ul>
+<p>To give the preserver the right identity:</p>
+<ul>
+<li>Point <code>NameProviderOptions.nameProperties</code> at the real identifier wherever
+<code>name</code> is only a display label.</li>
+<li>For nodes identified outside the naming surface, override <code>anchorKey</code> on
+<code>CommentPreserver</code>, as <code>OrderFlowCommentPreserver</code> in the order-flow example
+does. Those comments are not carried across a rename.</li>
+</ul>
+<p><strong>Tell your users.</strong> Two consequences you decide about rather than let them
+discover:</p>
+<ul>
+<li>Layout is transient even though comments are not. If your language's users
+hand-format their files, a form or diagram write normalises that formatting.
+Set <code>ModelServiceOptions.keepUnchangedText</code> to keep it when a write leaves
+the model unchanged.</li>
+<li>A text editor and a form editor over the same file is still supported. The
+LSP head mirrors the rewritten text straight back into the open editor, but
+the diff a user sees after one field edit spans the file.</li>
+</ul>
+<p>To normalise layout on demand instead, bind Langium's <code>lsp.Formatter</code> slot for
+<code>textDocument/formatting</code>.</p>
+<h2 id="where-an-adopters-alias-belongs">Where an adopter's alias belongs</h2>
+<p>You will usually want your own names rather than repeating the generics. Both
+envelopes are plain generic interfaces, so an alias is all you need:</p>
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">type</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> MyAstDocument</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> AstDocument</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">MyRoot</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">MyAstDiagnostic</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">type</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> MyTransferDocument</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> TransferDocument</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">MyTransferRoot</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">MyTransferDiagnostic</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>;</span></span></code></pre></div>
+<p>Three rules keep aliases from mixing the layers up again:</p>
+<ol>
+<li><strong>Alias each layer separately.</strong> One alias covering &quot;the document&quot; pushes
+the AST-or-transfer decision back to every call site.</li>
+<li><strong>Keep the layer in the name.</strong> An alias called <code>MyDocument</code> reads as
+whichever layer the reader last had in mind.</li>
+<li><strong>Give each layer its own diagnostic type.</strong> <code>AstDocument</code> carries an
+<code>AstDiagnostic</code>, which is an LSP <code>Diagnostic</code>. <code>TransferDocument</code> carries
+what <code>TransferEncoder.toTransferDiagnostic</code> produced. They share no field
+types: <code>severity</code> is LSP's numeric enum on one and a string union on the
+other. <code>AstDocument</code>'s constraint rejects one alias for both.</li>
+</ol>
+<p>For the rationale behind the two envelopes and the version machinery, see
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/docs/contributing/design/document-layers.md">Document layers: design</a>.</p>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/hydranium/edit/main/docs/concepts/document-layers.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#the-layers">The layers</a></li><li class="docs-toc__l3"><a href="#layer-1-can-lag-layer-2s-ast">Layer 1 can lag layer 2's AST</a></li><li class="docs-toc__l3"><a href="#layer-3--astdocument-the-live-ast-with-its-version">Layer 3 — AstDocument, the live AST with its version</a></li><li class="docs-toc__l3"><a href="#layer-4--transferdocument-the-wire-envelope">Layer 4 — TransferDocument, the wire envelope</a></li><li class="docs-toc__l2"><a href="#crossing-between-them">Crossing between them</a></li><li class="docs-toc__l2"><a href="#versions">Versions</a></li><li class="docs-toc__l3"><a href="#reading-a-transfer-document">Reading a transfer document</a></li><li class="docs-toc__l3"><a href="#one-edit-version-by-version">One edit, version by version</a></li><li class="docs-toc__l3"><a href="#comparing-the-two-versions">Comparing the two versions</a></li><li class="docs-toc__l3"><a href="#waiting-for-a-current-model">Waiting for a current model</a></li><li class="docs-toc__l2"><a href="#what-a-write-says-it-was-based-on">What a write says it was based on</a></li><li class="docs-toc__l2"><a href="#a-transfer-write-preserves-comments-but-not-layout">A transfer write preserves comments, but not layout</a></li><li class="docs-toc__l2"><a href="#where-an-adopters-alias-belongs">Where an adopter's alias belongs</a></li></ul></nav>
+</div>
+<script defer src="../../../../assets/js/docs-search.js"></script>
+<script type="module" src="../../../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

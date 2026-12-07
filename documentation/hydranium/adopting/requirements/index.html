@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Requirements for a consuming project | Hydranium | EMF Cloud</title>
+  <meta name="description" content="What your project must satisfy before @hydranium/* installs and compiles. The one that surprises people is the single physical copy of Langium.">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/hydranium/adopting/requirements/">
+  <link rel="preload" href="../../../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <link rel="icon" href="../../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Requirements for a consuming project | Hydranium | EMF Cloud">
+  <meta property="og:description" content="What your project must satisfy before @hydranium/* installs and compiles. The one that surprises people is the single physical copy of Langium.">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/hydranium/adopting/requirements/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Requirements for a consuming project | Hydranium | EMF Cloud">
+  <meta name="twitter:description" content="What your project must satisfy before @hydranium/* installs and compiles. The one that surprises people is the single physical copy of Langium.">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../../../assets/js/theme.js"></script>
+  <script defer src="../../../../assets/js/copy.js"></script>
+  <script defer src="../../../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../../../">
+      <img src="../../../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../../architecture/">Architecture</a></li>
+        <li><a href="../../../../ai/">AI</a></li>
+        <li><a href="../../../../migration/">Migration</a></li>
+        <li><a href="../../../../components/">Components</a></li>
+        <li><a href="../../../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../../../">Overview</a></li><li class="is-current-set"><a href="../../">Hydranium</a><div class="docs-nav__pages"><p class="docs-nav__group" id="docs-nav-group-0">Adopting</p><ul aria-labelledby="docs-nav-group-0"><li><a href="../getting-started/">Getting started</a></li><li><a href="../packages/">Packages</a></li><li><a href="./" aria-current="page">Requirements</a></li><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../status/">Status and limitations</a></li></ul><p class="docs-nav__group" id="docs-nav-group-1">Concepts</p><ul aria-labelledby="docs-nav-group-1"><li><a href="../../concepts/how-it-works/">How it works</a></li><li><a href="../../concepts/customizing-services/">Customizing services</a></li><li><a href="../../concepts/customizing-names-and-scope/">Customizing names, scope and visibility</a></li><li><a href="../../concepts/document-layers/">The four document layers</a></li></ul><p class="docs-nav__group" id="docs-nav-group-2">Guides</p><ul aria-labelledby="docs-nav-group-2"><li><a href="../../guides/coding-agent-skills/">Work with coding-agent skills</a></li><li><a href="../../guides/add-validation-check/">Add a validation check</a></li><li><a href="../../guides/ship-a-standard-library/">Ship a standard library</a></li><li><a href="../../guides/translate-your-language/">Translate your language</a></li><li><a href="../../guides/test-your-language/">Test your language</a></li><li><a href="../../guides/data-server-method/">Add a data-server method</a></li><li><a href="../../guides/editable-diagram/">Make a diagram editable</a></li><li><a href="../../guides/connect-a-data-client/">Connect a data client</a></li><li><a href="../../guides/host-in-theia/">Host in Theia</a></li><li><a href="../../guides/host-in-a-browser/">Host in a browser</a></li><li><a href="../../guides/host-in-vscode/">Host in VS Code</a></li><li><a href="../../guides/compose-a-server/">Compose a server by hand</a></li></ul></div></li><li><a href="../../../modelhub/">Model Hub</a></li><li><a href="../../../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="requirements-for-a-consuming-project">Requirements for a consuming project</h1>
+<p class="callout callout--warning docs-status" data-pagefind-ignore><span class="callout__title">Alpha.</span> The Hydranium API still changes between releases, so pin exact versions. <a href="../status/">Status and limitations</a></p>
+
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#node-2213-or-newer">Node 22.13 or newer</a></li><li class="docs-toc__l2"><a href="#npm-116-or-newer-or-vitest-below-41">npm 11.6 or newer, or vitest below 4.1</a></li><li class="docs-toc__l2"><a href="#one-physical-copy-of-langium-and-the-wire-stack-pinned-under-it">One physical copy of Langium, and the wire stack pinned under it</a></li><li class="docs-toc__l2"><a href="#typescript-54-or-newer">TypeScript 5.4 or newer</a></li><li class="docs-toc__l2"><a href="#glsp-27-or-newer">GLSP 2.7 or newer</a></li><li class="docs-toc__l2"><a href="#a-resolver-that-reads-exports">A resolver that reads exports</a></li><li class="docs-toc__l3"><a href="#tools-that-resolve-imports-their-own-way">Tools that resolve imports their own way</a></li><li class="docs-toc__l3"><a href="#why-vscode-jsonrpc8-is-not-a-way-out">Why vscode-jsonrpc@8 is not a way out</a></li><li class="docs-toc__l3"><a href="#several-copies-of-vscode-jsonrpc-in-one-install">Several copies of vscode-jsonrpc in one install</a></li><li class="docs-toc__l2"><a href="#install-hydraniums-lsp-connection-features">Install Hydranium's LSP connection features</a></li><li class="docs-toc__l2"><a href="#a-c-toolchain-for-the-theia-electron-host">A C++ toolchain for the Theia Electron host</a></li><li class="docs-toc__l2"><a href="#coding-agent-skill-installer">Coding-agent skill installer</a></li><li class="docs-toc__l2"><a href="#related">Related</a></li></ul></nav></details>
+
+<p>What your project must satisfy before <code>@hydranium/*</code> installs and compiles.
+The one that surprises people is the single physical copy of Langium.</p>
+<h2 id="node-2213-or-newer">Node 22.13 or newer</h2>
+<p>The packages declare this floor in <code>engines.node</code>. The Theia client packages
+are CommonJS and <code>require()</code> the ES-module heads, which Node supports
+unflagged only from 22.13.</p>
+<h2 id="npm-116-or-newer-or-vitest-below-41">npm 11.6 or newer, or <code>vitest</code> below 4.1</h2>
+<p>npm before 11.6, including every npm a Node 22 release bundles, crashes on a
+fresh install that includes <code>vitest</code> 4.1 or later, with <code>Cannot read properties of null (reading 'edgesOut')</code>
+(<a href="https://github.com/npm/cli/issues/8261">npm/cli#8261</a>). <code>init</code> holds the
+scaffold's <code>vitest</code> at <code>~4.0.18</code>, unless it can tell that every npm installing
+the project is 11.6 or later. Raise the hold yourself once that is true.</p>
+<h2 id="one-physical-copy-of-langium-and-the-wire-stack-pinned-under-it">One physical copy of Langium, and the wire stack pinned under it</h2>
+<p>The files <code>langium-cli</code> generates import <code>langium</code> directly, so your project
+declares <code>langium</code> as well as the framework. If your declaration resolves to a
+different version from the one <code>@hydranium/langium</code> depends on, npm silently
+installs a second copy. Your generated code then runs on one copy and the
+framework on the other:</p>
+<ul>
+<li><code>tsc</code> fails with errors that do not name the cause, such as
+<code>Types have separate declarations of a private property</code>.</li>
+<li>A cancelled validation check that imports <code>langium</code> reports
+<code>An error occurred during validation: Symbol(OperationCancelled)</code>.</li>
+<li>The server refuses to start when your AST reflection comes from another copy.</li>
+</ul>
+<p>Declare these exact versions, as <code>init</code> does:</p>
+<ul>
+<li><code>langium</code> <code>4.4.0</code></li>
+<li><code>vscode-languageserver</code> <code>10.1.2</code></li>
+<li><code>vscode-languageserver-protocol</code> <code>3.18.4</code></li>
+<li><code>vscode-jsonrpc</code> <code>9.0.3</code></li>
+<li><code>vscode-languageserver-types</code> <code>3.18.4</code></li>
+</ul>
+<p>The LSP stack is pinned with Langium because each
+<code>vscode-languageserver-protocol</code> release pins its own <code>vscode-jsonrpc</code> and
+<code>vscode-languageserver-types</code> exactly. Any protocol release other than <code>3.18.4</code>
+brings a second copy of each beside the ones <code>vscode-languageserver@10.1.2</code>
+uses. Bump <code>langium</code> and this stack together.</p>
+<p>With a Theia host, also pin every <code>@theia/*</code> package at one exact version.
+GLSP's Theia integration accepts any Theia from 1.66, so without a pin of your
+own npm installs the newest Theia beside yours. Theia 1.74 pins
+<code>vscode-languageserver-protocol</code> <code>3.17.5</code>, which pins
+<code>vscode-languageserver-types</code> <code>3.17.5</code>; that copy takes the top of the tree
+unless you pin <code>3.18.4</code>.</p>
+<p>With a VS Code host, also pin <code>vscode-languageclient</code> <code>10.1.2</code>. Each release
+pins <code>vscode-languageserver-protocol</code> exactly, and only <code>10.1.2</code> pins <code>3.18.4</code>.
+Its package exports <code>vscode-languageclient/node</code>, so an import of
+<code>vscode-languageclient/node.js</code> no longer resolves.</p>
+<p>The framework's peer ranges follow the same chain. <code>@hydranium/core</code> declares
+<code>vscode-languageserver</code> at <code>~10.1.2</code> and <code>vscode-languageserver-protocol</code> at
+<code>&gt;=3.18.4 &lt;3.18.5</code>, and every head declares <code>vscode-jsonrpc</code> at <code>^9.0.3</code>.
+Protocol <code>3.18.5</code> pins <code>vscode-jsonrpc</code> <code>10.0.0</code>, so the protocol range stops
+below it, although Langium's <code>~3.18.2</code> admits it. If you declare a version
+outside a range, npm refuses the install with <code>ERESOLVE</code> and names the
+required and the found version.</p>
+<p>Pins take effect only on a from-scratch install. Deleting the lockfile alone
+leaves stale nested copies behind:</p>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">rm</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -rf</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> node_modules</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> package-lock.json</span></span>
+<span class="line"><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> install</span></span></code></pre></div>
+<p><strong>In a workspace,</strong> declare the same exact pins in the root's
+<code>devDependencies</code> too, as <code>init --monorepo</code> prints. Do not put them in the
+root's <code>overrides</code>, which would force them on every other member. npm installs
+a root's own dependencies at the top of the tree. Without them, another
+member's <code>langium</code> or LSP packages can take the top, and your package gets its
+own copies beside the framework's, even of the same versions.</p>
+<p><strong>With yarn 1,</strong> also declare
+<code>&quot;resolutions&quot;: { &quot;**/langium/vscode-languageserver-protocol&quot;: &quot;3.18.4&quot; }</code>.
+npm settles Langium's <code>~3.18.2</code> on your declared <code>3.18.4</code>. Yarn 1 nests the
+newest 3.18 under <code>langium</code> instead. Do not add a resolution for
+<code>vscode-jsonrpc</code>: it would force GLSP's own copy onto 9.x, and GLSP fails at
+startup.</p>
+<h2 id="typescript-54-or-newer">TypeScript 5.4 or newer</h2>
+<p>The declarations of Langium and its LSP stack use <code>NoInfer</code>, which TypeScript
+5.4 introduced. <code>skipLibCheck</code>, which an <code>init</code> scaffold sets, hides the errors
+an older compiler reports, but those types then resolve to an error type.
+Nothing in your install enforces this floor.</p>
+<p>The <code>client/</code> package <code>init</code> emits with a diagram, the two VS Code extensions
+<code>--hosts vscode</code> emits, and the Theia extension <code>--hosts theia-browser</code> or
+<code>--hosts theia-electron</code> emits, need TypeScript 5.8. They are CommonJS, the
+client because GLSP's client is, and require the ES protocol package, which
+TypeScript allows from 5.8 under <code>nodenext</code>.</p>
+<h2 id="glsp-27-or-newer">GLSP 2.7 or newer</h2>
+<p>The GLSP heads accept <code>@eclipse-glsp/*</code> from 2.7 within major version 2. npm
+refuses an older version with <code>ERESOLVE</code>, and the heads' code references GLSP
+API that 2.6 does not export.</p>
+<p>GLSP 2.7: its client imports the <code>@vscode/codicons</code> stylesheet without
+declaring the package, so a page that bundles a diagram declares it. GLSP 2.8
+declares it itself.</p>
+<h2 id="a-resolver-that-reads-exports">A resolver that reads <code>exports</code></h2>
+<p>Every 9.x release of <code>vscode-jsonrpc</code> ships an <code>exports</code> map and no <code>main</code> or
+<code>typings</code> field. Under classic <code>moduleResolution: &quot;Node&quot;</code>, TypeScript ignores
+<code>exports</code>, so it fails with
+<code>TS2307: Cannot find module 'vscode-jsonrpc'</code> before reaching any Hydranium
+code. <code>vscode-jsonrpc/node</code> fails the same way. The framework cannot repair
+this, because the packaging is <code>vscode-jsonrpc</code>'s own. Each <code>@hydranium/*</code>
+subpath is also reachable only through <code>exports</code>.</p>
+<p>Set one of:</p>
+<ul>
+<li><code>module</code> and <code>moduleResolution</code> both to <code>&quot;NodeNext&quot;</code>;</li>
+<li>for bundled code, <code>moduleResolution: &quot;Bundler&quot;</code> with <code>module: &quot;ESNext&quot;</code>.</li>
+</ul>
+<p><code>&quot;Node16&quot;</code> reads <code>exports</code> too, but <code>module: &quot;Node16&quot;</code> rejects a CommonJS file
+that imports an ES-module <code>@hydranium/*</code> package (TS1479).</p>
+<h3 id="tools-that-resolve-imports-their-own-way">Tools that resolve imports their own way</h3>
+<p>Some tools resolve with their own settings rather than your <code>tsconfig.json</code>.
+They miss every specifier reachable only through <code>exports</code>, which <code>tsc</code>
+resolves: each <code>@hydranium/&lt;pkg&gt;/&lt;name&gt;</code> subpath, and <code>vscode-jsonrpc</code> even at
+its root.</p>
+<p><strong>ts-jest</strong> cannot load TypeScript 7, the compiler <code>init</code> declares. Keep it for
+<code>tsc</code> and give ts-jest TypeScript 6's API under the name <code>typescript</code>:</p>
+<div class="code-block"><p class="code-block__title">JSON</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">{</span></span>
+<span class="line"><span style="--shiki-light:#116329;--shiki-dark:#7EE787">  "devDependencies"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: {</span></span>
+<span class="line"><span style="--shiki-light:#116329;--shiki-dark:#7EE787">    "@typescript/native"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"npm:typescript@^7.0.2"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">,</span></span>
+<span class="line"><span style="--shiki-light:#116329;--shiki-dark:#7EE787">    "typescript"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"npm:@typescript/typescript6@^6.0.2"</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
+<p>ts-jest loads <code>typescript</code> from the directory Jest runs in first. In a
+workspace whose root declares TypeScript 7, put the same pair in the root's
+<code>devDependencies</code>, or run Jest from the member (<code>npm test -w &lt;member&gt;</code>).</p>
+<p>On its CommonJS path, ts-jest replaces <code>Node16</code>, <code>NodeNext</code> and <code>Bundler</code>
+with <code>Node10</code>, which ignores <code>exports</code>, unless it is 29.4.11 or later on
+TypeScript 6 with <code>moduleResolution</code> set, as above. Otherwise its type-check
+reports <code>TS2307</code> for each of them. Either:</p>
+<ul>
+<li>run ts-jest 29.4.11 or later on TypeScript 6, or on the pair above, with
+<code>moduleResolution</code> set;</li>
+<li>or set <code>diagnostics: false</code> in the ts-jest options and keep <code>tsc</code> as your
+type-check.</li>
+</ul>
+<p>A Jest test on the CommonJS path also cannot load an ES-module package, which
+is every <code>@hydranium/*</code> package except <code>@hydranium/protocol</code> and the Theia
+client packages: it fails with <code>Must use import to load ES Module</code>. Run Jest
+under <code>node --experimental-vm-modules</code>, and either:</p>
+<ul>
+<li>use Jest 30.4 or later on Node 24.9 or later;</li>
+<li>or switch Jest to its ESM mode, with <code>extensionsToTreatAsEsm: ['.ts']</code> and
+ts-jest's <code>useESM</code>. From Jest 30.4, ts-jest reports no type errors there.</li>
+</ul>
+<p><strong>eslint-plugin-import</strong> resolves through <code>eslint-import-resolver-node</code>, so
+<code>import/no-unresolved</code> reports each of them with
+<code>Unable to resolve path to module</code>. In your ESLint <code>settings</code>, either:</p>
+<ul>
+<li>install <code>eslint-import-resolver-typescript</code> and set
+<code>'import/resolver': { typescript: true }</code>, which reads <code>exports</code>;</li>
+<li>or set
+<code>'import/resolver': { node: { engines: false, exportsCategory: 'require-esm' } }</code>,
+the <code>exports</code> rules of the Node floor above. eslint-plugin-import brings
+<code>eslint-import-resolver-node</code> 0.3.10, the first release that reads them.
+0.4.0, which you install yourself
+(<code>npm i -D eslint-import-resolver-node@0.4.0</code>), needs no setting: it reads
+them from your <code>engines.node</code>, which <code>init</code> sets. On 0.4.0,
+<code>exportsCategory</code> without <code>engines: false</code> resolves nothing.</li>
+</ul>
+<h3 id="why-vscode-jsonrpc8-is-not-a-way-out">Why <code>vscode-jsonrpc@8</code> is not a way out</h3>
+<p>Every protocol release in the Langium chain pins a 9.x exactly, so installing
+<code>8.x</code> adds a copy beside Langium's rather than replacing it.</p>
+<h3 id="several-copies-of-vscode-jsonrpc-in-one-install">Several copies of <code>vscode-jsonrpc</code> in one install</h3>
+<p>The pins above settle the copy at the top of your tree. They cannot remove
+nested copies: <code>@eclipse-glsp/*</code> packages bring <code>vscode-jsonrpc@8.2.0</code>, and
+each GLSP package can nest its own.</p>
+<p>A typed message (a <code>RequestType</code> or <code>NotificationType</code>) built by one copy and
+sent over a connection another copy created throws
+<code>Unknown parameter structure auto</code>. The framework and <code>vscode-languageserver</code>
+send by method name on the connections they create. A connection your code
+creates or hands over is yours to cover:</p>
+<ul>
+<li><strong>Wherever you hand GLSP a connection,</strong> wrap it with <code>sendByMethodName</code> from
+<code>@hydranium/protocol</code>. Its return type matches what the receiver expects, so
+you need no cast. For a GLSP client's <code>connectionProvider</code>, use
+<code>glspConnection</code> from <code>@hydranium/glsp-client</code>, which wraps it the same way:
+that option is a union, which older TypeScript versions cannot infer the
+wrapper's type from.</li>
+<li><strong>In VS Code,</strong> override <code>createConnection</code> on GLSP's
+<code>SocketGlspVscodeServer</code>. Build the socket connection with
+<code>createMessageConnection(reader, writer, logger)</code> and return it wrapped in
+<code>sendByMethodName</code>, as the order-flow VS Code example does. The default
+creates the connection from GLSP's own copy and takes no logger.</li>
+<li><strong>Where you send a typed message over a raw connection,</strong> such as the data
+socket, wrap the connection the same way or send by method string.</li>
+</ul>
+<p>Errors also lose information across copies. A connection keeps a thrown
+<code>ResponseError</code>'s code and data only when the error comes from its own copy;
+any other reaches the caller as a generic <code>InternalError</code>, and one a handler
+returns is sent as a successful result. The framework builds its data and GLSP
+connections from its own copy. On the LSP connection, Langium's errors and your
+handlers' <code>@hydranium/protocol</code> errors keep their codes only with the exact
+pins above.</p>
+<p>Recognise errors with <code>isResponseError</code> and the <code>is…Error</code> guards from
+<code>@hydranium/protocol</code>, never with <code>instanceof</code>.</p>
+<h2 id="install-hydraniums-lsp-connection-features">Install Hydranium's LSP connection features</h2>
+<p>Create every LSP connection with <code>withHydraniumLspFeatures</code>:</p>
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { createConnection, ProposedFeatures } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'vscode-languageserver/node'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { withHydraniumLspFeatures } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/core/lsp'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> connection</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> createConnection</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">withHydraniumLspFeatures</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(ProposedFeatures.all));</span></span></code></pre></div>
+<p>Without it, the console reports <code>Sending log message failed</code> during normal
+teardown, when a peer has already disconnected. Unexpected logging failures
+stay visible. <code>startLanguageServer</code> receives a connection already created, so
+it cannot add the features for you.</p>
+<h2 id="a-c-toolchain-for-the-theia-electron-host">A C++ toolchain for the Theia Electron host</h2>
+<p><code>--hosts theia-electron</code> adds <code>@theia/electron</code>, which depends on
+<code>native-keymap</code>. That module ships no prebuilt binary, so <code>npm install</code>
+compiles it with <code>node-gyp</code>, which needs Python and a C++ compiler. On Linux it
+also needs the X11 and xkbfile development headers, <code>libx11-dev</code> and
+<code>libxkbfile-dev</code> on Debian and Ubuntu.</p>
+<h2 id="coding-agent-skill-installer">Coding-agent skill installer</h2>
+<p>The scaffold uses <code>skills@1.7.6</code>. For the manual installation and update
+commands in <a href="../../guides/coding-agent-skills/">Work with coding-agent skills</a>,
+set the same exact installer version:</p>
+<div class="code-block"><p class="code-block__title">Shell</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> SKILLS_INSTALLER</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">skills@1.7.6</span></span></code></pre></div>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../status/">Status and limitations</a>: what the exact pin costs you.</li>
+<li><a href="../troubleshooting/">Troubleshooting a server you are building</a>: the
+symptoms a duplicated copy produces.</li>
+</ul>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/hydranium/edit/main/docs/adopting/requirements.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#node-2213-or-newer">Node 22.13 or newer</a></li><li class="docs-toc__l2"><a href="#npm-116-or-newer-or-vitest-below-41">npm 11.6 or newer, or vitest below 4.1</a></li><li class="docs-toc__l2"><a href="#one-physical-copy-of-langium-and-the-wire-stack-pinned-under-it">One physical copy of Langium, and the wire stack pinned under it</a></li><li class="docs-toc__l2"><a href="#typescript-54-or-newer">TypeScript 5.4 or newer</a></li><li class="docs-toc__l2"><a href="#glsp-27-or-newer">GLSP 2.7 or newer</a></li><li class="docs-toc__l2"><a href="#a-resolver-that-reads-exports">A resolver that reads exports</a></li><li class="docs-toc__l3"><a href="#tools-that-resolve-imports-their-own-way">Tools that resolve imports their own way</a></li><li class="docs-toc__l3"><a href="#why-vscode-jsonrpc8-is-not-a-way-out">Why vscode-jsonrpc@8 is not a way out</a></li><li class="docs-toc__l3"><a href="#several-copies-of-vscode-jsonrpc-in-one-install">Several copies of vscode-jsonrpc in one install</a></li><li class="docs-toc__l2"><a href="#install-hydraniums-lsp-connection-features">Install Hydranium's LSP connection features</a></li><li class="docs-toc__l2"><a href="#a-c-toolchain-for-the-theia-electron-host">A C++ toolchain for the Theia Electron host</a></li><li class="docs-toc__l2"><a href="#coding-agent-skill-installer">Coding-agent skill installer</a></li><li class="docs-toc__l2"><a href="#related">Related</a></li></ul></nav>
+</div>
+<script defer src="../../../../assets/js/docs-search.js"></script>
+<script type="module" src="../../../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

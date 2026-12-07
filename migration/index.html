@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Migrating Eclipse RCP and EMF modeling tools to the web | EMF Cloud</title>
+  <meta name="description" content="How EMF Cloud components map to the parts of an Eclipse RCP or EMF modeling tool, the steps of a migration to Hydranium, and the Model Server bridge.">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/migration/">
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Migrating Eclipse RCP and EMF modeling tools to the web | EMF Cloud">
+  <meta property="og:description" content="How EMF Cloud components map to the parts of an Eclipse RCP or EMF modeling tool, the steps of a migration to Hydranium, and the Model Server bridge.">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/migration/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Migrating Eclipse RCP and EMF modeling tools to the web | EMF Cloud">
+  <meta name="twitter:description" content="How EMF Cloud components map to the parts of an Eclipse RCP or EMF modeling tool, the steps of a migration to Hydranium, and the Model Server bridge.">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../assets/js/theme.js"></script>
+  <script defer src="../assets/js/copy.js"></script>
+  <script defer src="../assets/js/scroll.js"></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../">
+      <img src="../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../architecture/">Architecture</a></li>
+        <li><a href="../ai/">AI</a></li>
+        <li><a href="../migration/" aria-current="page">Migration</a></li>
+        <li><a href="../components/">Components</a></li>
+        <li><a href="../documentation/">Documentation</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-head wrap" aria-labelledby="page-title">
+  <h1 id="page-title">Moving an Eclipse RCP or EMF modeling tool to the web</h1>
+  <p class="lead">Moving an RCP modeling tool to the web means rebuilding the model layer, the editors and the workbench on a web stack. EMF Cloud provides that stack, and each part of an RCP tool has a counterpart in it. This page shows which component takes over which part, and how a migration can proceed.</p>
+</section>
+
+<section class="section wrap" aria-labelledby="target">
+  <div class="grid">
+    <div class="prose" style="--span: 12">
+      <h2 id="target">From RCP and EMF to EMF Cloud</h2>
+      <p>With Hydranium, the metamodel becomes a Langium grammar. Langium generates the TypeScript types of the AST from it, and that AST is the model all editors work on. Text, diagram and form editors each connect to it through their own protocol, in Theia, in VS Code or in a web app of your own.</p>
+      <p>If nobody types the files by hand, the grammar can describe a generic syntax such as JSON or YAML, and Langium's index still manages the cross-references.</p>
+      <p class="next-links"><a href="../architecture/">How the architecture works</a> <a href="https://eclipse-emfcloud.github.io/hydranium/">Open the live demo</a></p>
+    </div>
+    <div style="--span: 12">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="map-caption">
+        <table class="map map--notes">
+          <caption id="map-caption">From RCP and EMF to the EMF Cloud stack</caption>
+          <thead><tr><th scope="col">Today</th><th scope="col">With EMF Cloud</th><th scope="col">Notes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">EMF metamodel</th><td>Langium grammar</td><td>Langium generates the TypeScript types of the AST from the grammar. The example below shows one class.</td></tr>
+            <tr><th scope="row">XMI resources</th><td>Text files</td><td>In your language's syntax, or as JSON or YAML. They diff and merge like code.</td></tr>
+            <tr><th scope="row">EMF validation</th><td>Langium validation</td><td>Plus Hydranium's integrity rules, which check and repair across documents.</td></tr>
+            <tr><th scope="row">Xtext</th><td>Langium</td><td>A grammar-based language workbench like Xtext, in TypeScript, with LSP support built in.</td></tr>
+            <tr><th scope="row">GEF, Sirius</th><td>Eclipse GLSP or another diagram library</td><td>GLSP diagrams connect to the GLSP head, other libraries to the data API.</td></tr>
+            <tr><th scope="row">Property views</th><td>Forms on the data API</td><td>Any form library, for example JSON Forms, React or Vue.</td></tr>
+            <tr><th scope="row">RCP workbench</th><td>Theia, VS Code or a web app</td><td>Theia runs in the browser or as an Electron desktop app.</td></tr>
+            <tr><th scope="row">Headless logic</th><td>CLI or service</td><td>Existing Java code such as generators, compilers and simulation engines can be reused and is called from the new tool and from agents.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <h3 class="ecore-example__title">Example: an Ecore class as a Langium rule</h3>
+  <div class="grid ecore-example">
+    <div class="code-block" style="--span: 6">
+      <p class="code-block__title">process.ecore (excerpt)</p>
+      <pre><code>&lt;<span class="k">eClassifiers</span> xsi:type=<span class="s">"ecore:EClass"</span> name=<span class="s">"Process"</span>&gt;
+  &lt;<span class="k">eStructuralFeatures</span> xsi:type=<span class="s">"ecore:EAttribute"</span> name=<span class="s">"name"</span>
+    eType=<span class="s">"ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"</span>/&gt;
+  &lt;<span class="k">eStructuralFeatures</span> xsi:type=<span class="s">"ecore:EReference"</span> name=<span class="s">"subject"</span>
+    eType=<span class="s">"#//Entity"</span>/&gt;
+  &lt;<span class="k">eStructuralFeatures</span> xsi:type=<span class="s">"ecore:EReference"</span> name=<span class="s">"tasks"</span>
+    upperBound=<span class="s">"-1"</span> eType=<span class="s">"#//Task"</span> containment=<span class="s">"true"</span>/&gt;
+&lt;/<span class="k">eClassifiers</span>&gt;</code></pre>
+    </div>
+    <div style="--span: 6">
+      <div class="code-block">
+        <p class="code-block__title">process.langium (excerpt)</p>
+        <pre><code><span class="n">Process</span>:
+    <span class="s">'process'</span> name=ID <span class="s">'for'</span> subject=[<span class="r">Entity</span>:ID] <span class="s">'{'</span>
+        tasks+=<span class="r">Task</span>*
+    <span class="s">'}'</span>;</code></pre>
+      </div>
+      <div class="prose">
+        <p>A hand-written illustration of the mapping. The containment reference <code>tasks</code> becomes <code>Task</code> elements nested inside the braces. The non-containment reference <code>subject</code> becomes the cross-reference <code>[Entity:ID]</code>, which Langium resolves by name across files.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="steps">
+  <div class="grid">
+    <div class="prose" style="--span: 7">
+      <h2 id="steps">How a migration to Hydranium proceeds</h2>
+      <ol>
+        <li>Write the grammar for your metamodel and scaffold the project with <code>npx @hydranium/cli init</code>. The language server for the text editor comes from the grammar. Instead of writing the grammar by hand, you can implement a transformation that derives a generic Langium grammar from the Ecore metamodel, for example for a YAML-based syntax.</li>
+        <li>Convert the existing model files into the new format. <code>hydranium-cli validate</code> then checks the converted workspace and reports references that do not resolve, also in CI.</li>
+        <li>Port the validation rules and add integrity rules where a change in one document affects another.</li>
+        <li>Add the diagram and form editors one at a time, each on the same model.</li>
+        <li>Decide case by case what happens to the existing Java code. Generators, compilers and other headless logic can stay in Java and run behind a CLI or a service, so the new tool, CI and agents call one implementation. Port code to TypeScript where it is small, closely tied to the editors or has to run in the browser.</li>
+      </ol>
+      <p>The order can change. A team whose users mostly work in diagrams may port those first, with a minimal grammar behind them.</p>
+    </div>
+    <div class="callout" style="--span: 5">
+      <p class="callout__title">The broader questions</p>
+      <p>Which parts to migrate at all, where AI-assisted development speeds a migration up, and how to run the old and the new tool side by side are covered in EclipseSource's <a href="https://eclipsesource.com/blog/2026/10/06/migrating-eclipse-rcp-applications-and-tools-in-2026/">guide to migrating Eclipse RCP applications in 2026</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="bridge">
+  <div class="grid">
+    <div class="prose" style="--span: 8">
+      <h2 id="bridge">Migrating only the frontend: the EMF Model Server</h2>
+      <p>Moving the model management off EMF is not always feasible, for example when other Java tools or generators depend on the EMF models and their API, or when the old product and the new web editors must share models for a while. You can still move the frontend to the web. The <a href="../components/#modelserver">EMF Model Server</a> keeps the EMF models in Java and makes them available to web editors over REST and JSON-RPC, with editing and undo on the Java side.</p>
+      <p>This keeps a Java backend next to a TypeScript frontend, with a sync protocol between them. With Hydranium, the editors and the agent tooling share one TypeScript stack.</p>
+      <p>Other ways to share work during the transition: run GLSP diagrams in both products, or move a textual DSL to the Language Server Protocol so that old and new tools use the same language support.</p>
+      <p class="next-links"><a href="../documentation/modelserver/">Model Server documentation</a> <a href="../components/">All components</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="agents">
+  <div class="grid">
+    <div class="prose" style="--span: 5">
+      <h2 id="agents">Agents in the migrated tool</h2>
+      <p>The headless logic behind a CLI or a service and the typed data API are also what an agent calls. In the OCX demo, an agent builds an AUTOSAR-style model from a specification through domain operations, and the engineer reviews the result in the diagram.</p>
+      <p><a href="../ai/">CLI, skills and MCP for agents</a></p>
+    </div>
+    <figure class="figure" style="--span: 7">
+      <video controls muted playsinline preload="none" width="1600" height="900" poster="../assets/img/shots/ocx-autosar-poster.webp" aria-describedby="v-ocx">
+        <source src="../assets/video/ocx-autosar.mp4" type="video/mp4">
+        <a href="../assets/video/ocx-autosar.mp4">Download the OCX demo video (MP4)</a>
+      </video>
+      <figcaption id="v-ocx">The OCX demo, built with Theia AI and Eclipse GLSP: an agent creates and changes an AUTOSAR-style model. (1:23, no audio)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="read">
+  <h2 id="read">Further reading</h2>
+  <ul class="built-on reading">
+    <li><a href="https://eclipsesource.com/blog/2026/10/06/migrating-eclipse-rcp-applications-and-tools-in-2026/">Modernizing Eclipse RCP applications and tools in 2026</a> <span class="muted">Where AI speeds up a migration, reuse versus rewrite, and the dual-tool phase.</span></li>
+    <li><a href="https://eclipsesource.com/blog/2026/09/23/how-to-build-tools-and-ides-in-2026/">How to build tools and IDEs in 2026</a> <span class="muted">Choosing the target platform and designing for humans and agents.</span></li>
+  </ul>
+</section>
+
+<section class="support-band" aria-labelledby="support">
+  <div class="wrap support-band__inner">
+    <div>
+      <h2 id="support">Support</h2>
+      <p>Questions and bug reports go to GitHub, where maintainers and community members answer. EclipseSource, one of the companies developing EMF Cloud, offers professional support, training and sponsored development.</p>
+    </div>
+    <a class="btn btn--secondary" href="../support/">Get Support</a>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

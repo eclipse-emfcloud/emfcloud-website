@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Diagram Editor Implementation | Model Hub | EMF Cloud</title>
+  <meta name="description" content="Diagram editors with the Model Hub: a GLSP source model storage, a GModel factory and model operations through a Model Service.">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/modelhub/diagram-editors/">
+  <link rel="preload" href="../../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="icon" href="../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Diagram Editor Implementation | Model Hub | EMF Cloud">
+  <meta property="og:description" content="Diagram editors with the Model Hub: a GLSP source model storage, a GModel factory and model operations through a Model Service.">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/modelhub/diagram-editors/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Diagram Editor Implementation | Model Hub | EMF Cloud">
+  <meta name="twitter:description" content="Diagram editors with the Model Hub: a GLSP source model storage, a GModel factory and model operations through a Model Service.">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../../assets/js/theme.js"></script>
+  <script defer src="../../../assets/js/copy.js"></script>
+  <script defer src="../../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../../">
+      <img src="../../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../architecture/">Architecture</a></li>
+        <li><a href="../../../ai/">AI</a></li>
+        <li><a href="../../../migration/">Migration</a></li>
+        <li><a href="../../../components/">Components</a></li>
+        <li><a href="../../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../../">Overview</a></li><li><a href="../../hydranium/">Hydranium</a></li><li class="is-current-set"><a href="../">Model Hub</a><div class="docs-nav__pages"><ul><li><a href="../">Overview</a></li><li><a href="../model-hub-api/">Model Hub API</a></li><li><a href="../contributions/">Contributing modeling languages</a></li><li><a href="../form-editors/">Form editors</a></li><li><a href="./" aria-current="page">Diagram editors</a></li></ul></div></li><li><a href="../../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="diagram-editor-implementation">Diagram Editor Implementation</h1>
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#introduction">Introduction</a></li><li class="docs-toc__l2"><a href="#modelhub-integration">ModelHub Integration</a></li><li class="docs-toc__l3"><a href="#sourcemodelstorage">SourceModelStorage</a></li><li class="docs-toc__l3"><a href="#gmodelfactory">GModelFactory</a></li><li class="docs-toc__l3"><a href="#model-operations">Model Operations</a></li><li class="docs-toc__l2"><a href="#example">Example</a></li><li class="docs-toc__l3"><a href="#workflowmodelstorage">WorkflowModelStorage</a></li><li class="docs-toc__l3"><a href="#customgmodelfactory">CustomGModelFactory</a></li><li class="docs-toc__l3"><a href="#model-operations-via-the-custommodelservice">Model Operations via the CustomModelService</a></li></ul></nav></details>
+
+<p><img src="../../../assets/img/docs/diagramanimated.gif" alt="Overview of GLSP with Model Hub" width="1196" height="750" loading="lazy" decoding="async"></p>
+<h2 id="introduction">Introduction</h2>
+<p>You can build diagram editors with the <a href="https://eclipse.dev/glsp/">GLSP framework</a> on top of the <a href="https://github.com/eclipse-emfcloud/modelhub">Model Hub</a>. The GLSP diagram editor reads and changes the model through the <code>ModelHub</code> and <code>ModelService</code> interfaces.</p>
+<h2 id="modelhub-integration">ModelHub Integration</h2>
+<h3 id="sourcemodelstorage">SourceModelStorage</h3>
+<p>The source model storage handles persistence of source models — loading from and saving to the model state. A source model is the underlying data model from which the diagram's graphical representation (graph model) is generated.</p>
+<p>With ModelHub integration, these responsibilities are elegantly handled by the <code>ModelHub</code> itself, which provides:</p>
+<ul>
+<li>Model loading</li>
+<li>Subscription to model changes</li>
+<li>Dirty state tracking</li>
+<li>Model saving functionality</li>
+</ul>
+<h3 id="gmodelfactory">GModelFactory</h3>
+<p>The graph model factory transforms the source model (from the model state) into a graphical representation (<code>GModelRoot</code>). For complex transformations like creating edges, the <code>CustomModelService</code> provides reference resolution capabilities.</p>
+<h3 id="model-operations">Model Operations</h3>
+<p>Operations on the model are forwarded to the <a href="../contributions/#model-service-implementation">CustomModelService</a>, which provides specialized functions for model manipulation — such as dedicated create/delete functions that incorporate diagram-specific data like canvas positions.</p>
+<h2 id="example">Example</h2>
+<h3 id="workflowmodelstorage">WorkflowModelStorage</h3>
+<p>The <code>WorkflowModelStorage</code> demonstrates how to load and save source models via the <code>ModelHub</code>:</p>
+<h4 id="load-the-source-model">Load the source model</h4>
+<p>Fetch the <code>CustomModelRoot</code> from the <code>modelHub</code>:</p>
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelHub.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">getModel</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">CustomModelRoot</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>(modelUri);</span></span></code></pre></div>
+<details><summary>Detailed implementation</summary>
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  async </span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">loadSourceModel</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(action: RequestModelAction): </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">Promise</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">&#x3C;void></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    const modelUri </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">getUri</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(action);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    const customModel </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> await</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelHub.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">getModel</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">CustomModelRoot</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>(modelUri);</span></span>
+<span class="line"><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">    if</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (!</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">customModel</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> &#x26;&#x26; customModel.workflows.length &#x3C; 1)) {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      throw</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> GLSPServerError</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Expected Model with at least one workflow'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    this.modelState.setSemanticRoot(modelUri, customModel);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    this.subscribeToChanges(modelUri);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span></code></pre></div>
+</details>
+<h4 id="subscribe-to-model-changes">Subscribe to model changes</h4>
+<p>Maintain real-time synchronization with model changes:</p>
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.subscription </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelHub.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">subscribe</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(modelUri);</span></span>
+<span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.subscription.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">onModelChanged</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> async</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">modelId</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> string</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">newModel</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> object</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">  // handle model update</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
+<details><summary>Detailed implementation</summary>
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">private </span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">subscribeToChanges</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(modelUri: string): </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">void</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">    this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.subscription </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelHub.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">subscribe</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(modelUri);</span></span>
+<span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">    this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.subscription.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">onModelChanged</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> async</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">modelId</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> string</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">newModel</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> object</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      if</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">!</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">newModel </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">||</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> newModel.workflows.</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">length</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> &#x3C;</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> 1</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">        throw</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> GLSPServerError</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Expected Model with at least one workflow'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      }</span></span>
+<span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">      this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelState.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">setSemanticRoot</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(modelId, newModel);</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> actions</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> await</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.submissionHandler.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">submitModel</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">();</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> dirtyStateAction</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> actions.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">find</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">action</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> action.kind </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">===</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> SetDirtyStateAction.</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">KIND</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">);</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      if</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (dirtyStateAction </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">&#x26;&#x26;</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> SetDirtyStateAction.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">is</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(dirtyStateAction)) {</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        dirtyStateAction.isDirty </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelHub.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">isDirty</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelState.semanticUri);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      }</span></span>
+<span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">      this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.actionDispatcher.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">dispatchAll</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(actions);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    };</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span></code></pre></div>
+</details>
+<h4 id="save-model">Save model</h4>
+<p>Trigger model saving through the ModelHub:</p>
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelHub.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">save</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(modelUri)</span></span></code></pre></div>
+<details><summary>Detailed implementation</summary>
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">async </span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">saveSourceModel</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(action: SaveModelAction): </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">Promise</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">&#x3C;void></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    const modelUri </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> action.fileUri </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">??</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelState.semanticUri;</span></span>
+<span class="line"><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">    if</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">modelUri</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      await</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelHub.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">save</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(modelUri);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span></code></pre></div>
+</details>
+<h3 id="customgmodelfactory">CustomGModelFactory</h3>
+<p>Resolve references using the <code>CustomModelServer</code> to properly translate the source model into a <code>GModelRoot</code>:</p>
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  @</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">inject</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(CustomModelServer)</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  protected </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">modelServer</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: CustomModelServer;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">  ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  protected async </span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">createEdge</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(edge: Flow): </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">Promise</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">&#x3C;</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">GEdge</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    const [sourceNode, targetNode] = await Promise.all([</span></span>
+<span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">      this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelServer.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">resolve</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">Node</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>(edge.source </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">as</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> Required</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">NodeReferenceInfo</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>),</span></span>
+<span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">      this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelServer.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">resolve</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">Node</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>(edge.target </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">as</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> Required</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">NodeReferenceInfo</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>)</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    ]);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    return GEdge.builder()</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      .id(edge.id)</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      .sourceId(sourceNode.id)</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      .targetId(targetNode.id)</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      .build();</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span></code></pre></div>
+<h3 id="model-operations-via-the-custommodelservice">Model Operations via the CustomModelService</h3>
+<p>Forward model operations to the <code>CustomModelService</code> for clean, maintainable code:</p>
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  override </span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">createCommand</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(operation: CreateNodeOperation): MaybePromise</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">&#x3C;</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">Command </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">|</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> undefined</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    return new </span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">CustomModelCommand</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      this.modelState,</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      this.serializer,</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      () </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">createWorkflowNode</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">operation</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    );</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  async </span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">createWorkflowNode</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(operation: CreateNodeOperation): </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">Promise</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">&#x3C;void></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    const container </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelState.semanticRoot;</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    const modelService </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelHub.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">getModelService</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">CustomModelService</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>(</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">CUSTOM_SERVICE_KEY</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    const modelId </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelState.semanticUri;</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    await modelService?.createNode(modelId, container.workflows[</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">0</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">], {</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      posX: </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">getLocation</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(operation)?.x </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">??</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> Point.</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">ORIGIN</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.x,</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      posY: </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">getLocation</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(operation)?.y </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">??</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> Point.</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">ORIGIN</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.y,</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      type: </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">getNodeType</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(operation)</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    });</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span></code></pre></div>
+<p>This approach works for all diagram editor operations including deleting elements, resizing, repositioning, and editing labels.</p>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/emfcloud-website-source/edit/master/src/docs/modelhub/diagram-editors.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#introduction">Introduction</a></li><li class="docs-toc__l2"><a href="#modelhub-integration">ModelHub Integration</a></li><li class="docs-toc__l3"><a href="#sourcemodelstorage">SourceModelStorage</a></li><li class="docs-toc__l3"><a href="#gmodelfactory">GModelFactory</a></li><li class="docs-toc__l3"><a href="#model-operations">Model Operations</a></li><li class="docs-toc__l2"><a href="#example">Example</a></li><li class="docs-toc__l3"><a href="#workflowmodelstorage">WorkflowModelStorage</a></li><li class="docs-toc__l3"><a href="#customgmodelfactory">CustomGModelFactory</a></li><li class="docs-toc__l3"><a href="#model-operations-via-the-custommodelservice">Model Operations via the CustomModelService</a></li></ul></nav>
+</div>
+<script defer src="../../../assets/js/docs-search.js"></script>
+<script type="module" src="../../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

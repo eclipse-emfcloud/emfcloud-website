@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Host in a browser | Hydranium | EMF Cloud</title>
+  <meta name="description" content="Use this when your language should run in a plain web page, with no backend: every head in a web worker, the editors and the diagram in the page. The…">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/hydranium/guides/host-in-a-browser/">
+  <link rel="preload" href="../../../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <link rel="icon" href="../../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Host in a browser | Hydranium | EMF Cloud">
+  <meta property="og:description" content="Use this when your language should run in a plain web page, with no backend: every head in a web worker, the editors and the diagram in the page. The…">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/hydranium/guides/host-in-a-browser/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Host in a browser | Hydranium | EMF Cloud">
+  <meta name="twitter:description" content="Use this when your language should run in a plain web page, with no backend: every head in a web worker, the editors and the diagram in the page. The…">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../../../assets/js/theme.js"></script>
+  <script defer src="../../../../assets/js/copy.js"></script>
+  <script defer src="../../../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../../../">
+      <img src="../../../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../../architecture/">Architecture</a></li>
+        <li><a href="../../../../ai/">AI</a></li>
+        <li><a href="../../../../migration/">Migration</a></li>
+        <li><a href="../../../../components/">Components</a></li>
+        <li><a href="../../../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../../../">Overview</a></li><li class="is-current-set"><a href="../../">Hydranium</a><div class="docs-nav__pages"><p class="docs-nav__group" id="docs-nav-group-0">Adopting</p><ul aria-labelledby="docs-nav-group-0"><li><a href="../../adopting/getting-started/">Getting started</a></li><li><a href="../../adopting/packages/">Packages</a></li><li><a href="../../adopting/requirements/">Requirements</a></li><li><a href="../../adopting/troubleshooting/">Troubleshooting</a></li><li><a href="../../adopting/status/">Status and limitations</a></li></ul><p class="docs-nav__group" id="docs-nav-group-1">Concepts</p><ul aria-labelledby="docs-nav-group-1"><li><a href="../../concepts/how-it-works/">How it works</a></li><li><a href="../../concepts/customizing-services/">Customizing services</a></li><li><a href="../../concepts/customizing-names-and-scope/">Customizing names, scope and visibility</a></li><li><a href="../../concepts/document-layers/">The four document layers</a></li></ul><p class="docs-nav__group" id="docs-nav-group-2">Guides</p><ul aria-labelledby="docs-nav-group-2"><li><a href="../coding-agent-skills/">Work with coding-agent skills</a></li><li><a href="../add-validation-check/">Add a validation check</a></li><li><a href="../ship-a-standard-library/">Ship a standard library</a></li><li><a href="../translate-your-language/">Translate your language</a></li><li><a href="../test-your-language/">Test your language</a></li><li><a href="../data-server-method/">Add a data-server method</a></li><li><a href="../editable-diagram/">Make a diagram editable</a></li><li><a href="../connect-a-data-client/">Connect a data client</a></li><li><a href="../host-in-theia/">Host in Theia</a></li><li><a href="./" aria-current="page">Host in a browser</a></li><li><a href="../host-in-vscode/">Host in VS Code</a></li><li><a href="../compose-a-server/">Compose a server by hand</a></li></ul></div></li><li><a href="../../../modelhub/">Model Hub</a></li><li><a href="../../../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="host-in-a-browser">Host in a browser</h1>
+<p class="callout callout--warning docs-status" data-pagefind-ignore><span class="callout__title">Alpha.</span> The Hydranium API still changes between releases, so pin exact versions. <a href="../../adopting/status/">Status and limitations</a></p>
+
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#the-seam">The seam</a></li><li class="docs-toc__l2"><a href="#steps">Steps</a></li><li class="docs-toc__l2"><a href="#when-something-stays-silent">When something stays silent</a></li><li class="docs-toc__l2"><a href="#going-further">Going further</a></li></ul></nav></details>
+
+<p>Use this when your language should run in a plain web page, with no backend:
+every head in a web worker, the editors and the diagram in the page. The
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/order-flow/browser/README.md">order-flow browser example</a> does
+everything below with all three heads; each step names the file to look at.
+<code>init --hosts browser</code> scaffolds a smaller page doing the same for your own
+language, which <a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/examples/bookstore/host-browser/README.md">bookstore's</a>
+shows as emitted.</p>
+<p>Heads: LSP · data · GLSP</p>
+<h2 id="the-seam">The seam</h2>
+<p>The heads' <code>.</code> entries run anywhere, a browser included. Anything that needs
+Node sits behind a <code>/node</code> subpath, such as <code>@hydranium/core/node</code>, and your
+browser bundle must not import one. What starts a head in a worker sits behind
+a <code>/browser</code> subpath of its package. Run all heads in one worker, so they share
+one workspace.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>
+<p><strong>Bundle for the browser.</strong> Build with esbuild at <code>platform: 'browser'</code>, and
+alias the bare specifier <code>'path'</code> to a POSIX shim: one framework module
+imports it for a seam a browser never calls. Alias nothing else. A real Node
+import anywhere then fails your build, which is the check you want, rather
+than failing at runtime in a worker with no console. If you mount a diagram,
+add <code>loader: { '.ttf': 'dataurl' }</code> for GLSP's font, and declare
+<code>@vscode/codicons</code> if your GLSP client does not
+(<a href="../../adopting/requirements/#glsp-27-or-newer">GLSP requirements</a>).
+If you minify, keep class names (<code>keepNames</code>): the log tags the framework's
+and sprotty's classes by name.</p>
+</li>
+<li>
+<p><strong>Give every head its own <code>MessagePort</code>.</strong> In the page, build the <code>Worker</code>
+and hand it to <code>connectWorkerHeads</code> from <code>@hydranium/client-browser</code>, which
+creates one <code>MessageChannel</code> per head and transfers the ports to the worker
+in the framework's bootstrap message. In the worker, answer that message
+with <code>hostHeadsInWorker</code> from <code>@hydranium/core/browser</code>: it calls your
+<code>start</code> with the ports, and you start each head on its port with the
+starter from its package. Never bind a head to the worker's global scope:
+heads on one global read each other's messages, and GLSP posts a startup
+string there whatever you configure. Each starter connects its port so that
+closing a connection on one end closes the head on the other; the LSP
+starter also closes the language client's documents when the page closes
+its end, since a worker has no process to exit. Keep <code>start</code> synchronous,
+as its type says: a message that arrives while the worker awaits between
+building a head and listening is lost. See <code>src/worker/order-flow-worker.ts</code>.</p>
+<p>Import <code>reflect-metadata</code> first in the worker's entry, before any module
+with an Inversify decorator. GLSP's server classes read their metadata when
+they are defined, so a later import gives a container that resolves
+nothing, with errors naming an injected parameter rather than the import.</p>
+</li>
+</ol>
+<!-- snippet-preamble
+import { LogLevel, ServerModule } from '@eclipse-glsp/server';
+import type { DiagramModule } from '@eclipse-glsp/server';
+import type { ServerSharedServices } from '@hydranium/core';
+import { GlspClientLogger, HydraniumGlspAppModule } from '@hydranium/glsp-server';
+import type { Connection } from 'vscode-languageserver';
+declare const fileSystem: Promise<object>;
+declare function createMyServices(context: { connection: Connection }): { shared: ServerSharedServices };
+declare const myDiagramModule: DiagramModule;
+-->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { hostHeadsInWorker, startLanguageServerInWorker } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/core/browser'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { DataServer } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/data-server'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { startDataServerInWorker } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/data-server/browser'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { startGlspServerInWorker } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/glsp-server/browser'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">hostHeadsInWorker</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(fileSystem, (</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">ports</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">restored</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> shared</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> startLanguageServerInWorker</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(ports.lsp, </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">connection</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =></span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> createMyServices</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({ connection, </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">...</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">restored }).shared);</span></span>
+<span class="line"><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">   startDataServerInWorker</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(ports.data, shared, </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">connection</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =></span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> DataServer</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(connection, shared));</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> glsp</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> startGlspServerInWorker</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      context: ports.glsp,</span></span>
+<span class="line"><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">      createLogger</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">caller</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =></span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> GlspClientLogger</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(shared, { logLevel: LogLevel.info, component: caller }),</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      serverModule: </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> ServerModule</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">().</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">configureDiagramModule</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(myDiagramModule),</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      appModules: [</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> HydraniumGlspAppModule</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({ shared })]</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   });</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   return</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { shared, started: [glsp.started] };</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">});</span></span></code></pre></div>
+<p>Hand back the GLSP head's <code>started</code>, since that head reports a failed
+launch through it rather than by throwing; without a diagram, return the
+shared tier alone. Once <code>start</code> has returned and every <code>started</code> has
+resolved, the page is told the heads are up. A failure in <code>start</code>, in what
+you prepared, or in a head's <code>started</code> ends the page's heads; a failure
+later reaches the page as a report, which <code>onWorkerError</code> delivers. Report
+a failure of your own with <code>reportWorkerError</code>.</p>
+<p>Without an LSP head, compose the services with no connection and pass
+<code>hostHeadsInWorker</code> the workspace root as <code>{ rootUri }</code>: it brings the
+workspace up from that root, which the LSP handshake would otherwise do,
+and fails the bootstrap without one. <code>init --hosts browser</code> emits this
+worker for a head set without <code>lsp</code>.</p>
+<ol start="3">
+<li><strong>Give the workspace a filesystem.</strong> Without one, reads fail and writes go
+nowhere. For content held in memory, spread <code>inMemoryFileSystem</code> where a
+Node host spreads <code>NodeFileSystem</code>:</li>
+</ol>
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { inMemoryFileSystem } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/core'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// Seed keys are relative to `rootUri`.</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> fileSystem</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> inMemoryFileSystem</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   rootUri: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'file:///order-flow'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">,</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   seed: { </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'orders/orders.domain'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'project orders'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">});</span></span></code></pre></div>
+<p>A provider of your own must be writable, or the framework ignores it and
+the workspace looks empty, and it must answer Langium's synchronous reads,
+so an async store such as IndexedDB cannot sit behind it directly.</p>
+<ol start="4">
+<li><strong>Keep edits across a reload, if you want to.</strong> <code>persistentFileSystem</code> keeps
+the files in memory and mirrors every write to a store.
+<code>IndexedDbFileSystemStore</code> from <code>@hydranium/core/browser</code> is one; a store of
+your own is three async methods over whatever the page has. Hand its
+promise to <code>hostHeadsInWorker</code>, which awaits it before <code>start</code>, since a
+message that arrives while a head is awaiting is lost:</li>
+</ol>
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { persistentFileSystem } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/core'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { IndexedDbFileSystemStore } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/core/browser'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> fileSystem</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> persistentFileSystem</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   store: </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> IndexedDbFileSystemStore</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'my-app-workspace'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">),</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   rootUri: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'file:///order-flow'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">,</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   seed: { </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'orders/orders.domain'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'project orders'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">});</span></span></code></pre></div>
+<p>The seed is the baseline and the store holds the changes, so a returning
+visitor gets their edits over your latest seed. A save fails when the store
+refuses the write, as it will when the quota is full. The document stays
+unsaved, and the next save retries the write. The database is shared
+by every page on the origin, so name it after your app. Once the store can
+differ from the seed, open your editors on the text the worker holds, not on
+the seed in your bundle: an editor opened on the seed overwrites the restored
+document. Pass <code>hostHeadsInWorker</code> the root you give <code>persistentFileSystem</code>
+as <code>{ rootUri }</code>, and <code>heads.ready</code> resolves with the ready message, whose
+<code>workspace</code> holds every file under the root, keyed by its URI-encoded path
+below it, and the paths that came out of the store. The store's <code>clear()</code>
+returns the next load to the seed.</p>
+<ol start="5">
+<li>
+<p><strong>Validate once the workspace is up.</strong> The first build of the workspace does
+not validate, so a page that only waits would see no diagnostics at all.
+<code>hostHeadsInWorker</code> builds every document with validation once
+<code>WorkspaceManager.workspaceInitialized</code> resolves, and reports a build that
+fails.</p>
+</li>
+<li>
+<p><strong>Save through the LSP head, or the diagram.</strong> An editor's <code>didSave</code>
+writes nothing: LSP leaves the write to the client, and a page has no disk.
+Call <code>save(uri)</code> or <code>saveAll()</code> on the <code>MonacoLspClient</code> you build in
+step 9. Each asks the worker to persist the text every <code>didChange</code> already
+gave it, in a request the LSP starter answers and advertises, so a page
+with only text editors needs no other head. The worker refuses a document
+whose buffer does not hold its text, such as while a server edit is still on
+its way to the editor; the document stays unsaved for the next save. A
+diagram edit reaches the editor once the server has answered it, so await
+the mount's <code>whenEditsSettled()</code> before the save, and one save covers both.
+A data session's update is the same: await its <code>whenWritesSettled()</code> too.
+Each resolves <code>false</code> once its bound passes with an edit still unanswered;
+refuse the save then, since it would miss that edit.</p>
+<p>A page with no text editor saves its diagram instead: request
+<code>RequestSaveModelAction</code> from <code>@hydranium/protocol</code> through the diagram
+container's action dispatcher. The GLSP head answers with
+<code>ModelSavedAction</code> once the documents the diagram edits are written, and
+rejects the request when the write fails. A data session saves the text the
+server holds with <code>persistDocument</code>.</p>
+<p>Guard a reload on the mount's <code>editsInFlight</code> as well as on what is unsaved:
+a diagram edit the server has not answered yet shows in neither the diagram's
+dirty state nor the editor, so a reload right after it drops it. On the LSP
+page a switch to another file awaits <code>whenEditsSettled()</code> too; the page
+without LSP saves before a switch, behind the edit. On both the diagram is
+<code>inert</code> meanwhile, since an edit made during the wait would outlast it. See
+<code>src/diagram.ts</code> and <code>src/editor.ts</code> in a scaffold made with
+<code>--hosts browser</code>. A page that writes through a data session guards on its
+<code>hasWritesInFlight</code> the same way. A field edit that writes more than once,
+as one rereading after a conflict does, counts itself from the first write
+to the last, since the session counts each write alone. A <code>WorkingCopy</code>
+from <code>@hydranium/protocol</code> does, and has a <code>hasWritesInFlight</code> of its own.</p>
+</li>
+<li>
+<p><strong>Show the server's log.</strong> The server logs every head over LSP
+<code>window/logMessage</code>, and a page with no handler loses all of it. Pass the
+handler as <code>onLogMessage</code> to <code>initializeLanguageClient</code>, which registers it
+before the connection listens, so you also see the first build, and keep
+only the newest lines. See <code>src/page/log-panel.ts</code>. Without an LSP head
+the server logs to the worker's console instead.</p>
+</li>
+<li>
+<p><strong>Mount the diagram.</strong> Build <code>HydraniumGlspClient</code> from
+<code>@hydranium/glsp-client</code> over the GLSP head's connection from
+<code>connectWorkerHeads</code>, wrapped with <code>glspConnection</code> from
+<code>@hydranium/glsp-client</code>, and hand it with your diagram module's initializer
+and the element to <code>mountGlspDiagram</code>. Upstream's <code>GLSPWebWorkerProvider</code>
+starts a worker of its own, so it is not the piece to use. The mount adds
+the framework's client module, so a failed load and sprotty's own errors
+reach your logger instead of vanishing, and supplies what a shell would:
+framing, canvas bounds that follow the element's size and position, the
+server's messages and progress shown on the diagram, touch input and a
+context menu GLSP stops warning about. The page supplies the
+element's CSS: a height and <code>position: relative</code>, so the tool palette stays
+on it; <code>touch-action: none</code>, or the browser takes a finger drag as a pan;
+and the <code>&lt;svg&gt;</code> sized to it, as in
+<code>#mount &gt; svg { width: 100%; height: 100% }</code>, or the diagram draws only what
+fits in 300×150. See <code>src/page/process-diagram.ts</code>.</p>
+</li>
+<li>
+<p><strong>Make the text editor a full client.</strong> Run the handshake with
+<code>initializeLanguageClient</code> from <code>@hydranium/client-browser</code>: it answers the
+server's capability registrations and its configuration request, which the
+server sends while the workspace comes up, then sends <code>initialize</code> and
+<code>initialized</code>. Pass it <code>MONACO_CLIENT_CAPABILITIES</code> from
+<code>@hydranium/client-browser/monaco</code> as <code>capabilities</code>, which declares what
+the Monaco client renders. In its <code>beforeInitialized</code> hook, once the
+server's answer is known, build a <code>MonacoLspClient</code> from
+<code>@hydranium/client-browser/monaco</code> over the connection with your language
+table and register your diagnostics handler, which hands each notification
+to the client's <code>applyDiagnostics</code>; a second handler for the same
+notification replaces the first. The client registers the languages and
+the providers, answers <code>workspace/applyEdit</code>, and sends <code>didOpen</code>,
+<code>didChange</code> and <code>didClose</code> for the documents you open through it. What
+stays yours (<code>src/page/monaco-setup.ts</code>):</p>
+<ul>
+<li>Tell Monaco where its editor worker is. Assign <code>self.MonacoEnvironment</code>
+with a <code>getWorker</code> that builds the worker from a path your build gives
+you, at module scope, before any editor or model exists.
+<code>monaco-editor-core</code> ships no editor-worker entry, so bundle one of your
+own (<code>src/page/monaco-editor-worker.ts</code>). Left out, Monaco asks for a
+script no bundle emits, and the error appears only on the first edit.</li>
+<li>Without a TextMate grammar, turn on <code>highlightKeywords</code> and
+<code>highlightComments</code> in your semantic token provider's options, so the
+server colours those too, and add theme rules named by your server's
+token types. A host with a grammar leaves them off.</li>
+<li>Open each editor's document with <code>openDocument</code>, on the text the worker
+holds, and create the editor with <code>createEditor</code>, which keeps the
+settings a server-driven language needs under your theme and layout.</li>
+<li>Go-to-definition needs an opener for a target in another document: pass
+yours to <code>registerEditorOpener</code>. For a target with no file behind it,
+such as a built-in library, <code>openContentDocument</code> returns a model on the
+text the server holds, takes the server's new text when it changes, and
+is closed once the server holds it no more. It needs
+<code>workspace.textDocumentContent</code> among the capabilities you declare, and
+those capabilities, which <code>beforeInitialized</code> receives, passed to the
+client as <code>clientCapabilities</code>. Every editor that shows it is
+read-only while it does, since the server owns the text, and gets your
+own <code>readOnly</code> back after. Answer <code>false</code> when the server has none. It
+rejects when the request fails, so report that from your opener. Close
+the model with <code>closeDocument</code> once no editor shows it. A model closed
+for a document the server dropped leaves its editors blank, so show
+another document from its <code>onWillDispose</code>.</li>
+</ul>
+</li>
+</ol>
+<h2 id="when-something-stays-silent">When something stays silent</h2>
+<ul>
+<li><strong>The worker does not start, and the error says nothing.</strong> A <code>Worker</code> URL
+resolves against the page, not the module creating it. Derive it from your
+build, and report the URL you tried.</li>
+<li><strong>The worker failed, and the console is empty.</strong> A failed workspace walk,
+a failed validating build and an unhandled rejection in the worker are
+reported to the page by <code>hostHeadsInWorker</code>; show what <code>onWorkerError</code>
+reports. An uncaught throw reaches the page as the <code>Worker</code>'s own <code>error</code>
+event, which <code>connectWorkerHeads</code> reports too.</li>
+<li><strong>A diagram never loads in an automated test.</strong> It renders on animation
+frames, which a hidden tab never gets. Drive tests with Playwright, whose
+headless Chromium counts as visible.</li>
+<li><strong>A write never finishes, and every later build waits.</strong> A model-service
+write or <code>rebuild</code> started from an integrity rule, a build-phase pass or a
+build listener waits for its own build; a Node host rejects it, a browser
+host cannot. Keep writes out of build callbacks, as
+<a href="../../concepts/document-layers/#waiting-for-a-current-model">where you wait or write</a>
+says.</li>
+<li><strong>The data head's diagnostics requests fail.</strong> Server state, heap snapshots
+and profiling need Node, so in a browser they reject; latency still works.</li>
+</ul>
+<p>Limits that hold for any browser host: a page or worker that dies ends no
+session; a worker that fails before its heads are up has its pending requests
+rejected, but one that dies later leaves them waiting, since a port cannot
+report either; and a closing tab cannot wait for a save. See
+<a href="../../adopting/status/#unsaved-edits-are-kept-only-so-far">Status and limitations</a>.</p>
+<h2 id="going-further">Going further</h2>
+<p><a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/docs/contributing/design/browser-hosting.md">Browser hosting</a> explains the
+packaging gate behind the <code>.</code> and <code>/node</code> split, and why the browser bundle is
+still the stricter check.</p>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/hydranium/edit/main/docs/guides/host-in-a-browser.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#the-seam">The seam</a></li><li class="docs-toc__l2"><a href="#steps">Steps</a></li><li class="docs-toc__l2"><a href="#when-something-stays-silent">When something stays silent</a></li><li class="docs-toc__l2"><a href="#going-further">Going further</a></li></ul></nav>
+</div>
+<script defer src="../../../../assets/js/docs-search.js"></script>
+<script type="module" src="../../../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

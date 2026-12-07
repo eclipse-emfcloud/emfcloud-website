@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Make a diagram editable | Hydranium | EMF Cloud</title>
+  <meta name="description" content="Use this when a GLSP diagram must write model changes back to the shared workspace. It is not needed for a read-only projection; a read-only diagram can stop…">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/documentation/hydranium/guides/editable-diagram/">
+  <link rel="preload" href="../../../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/site.css">
+  <link rel="icon" href="../../../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../../../../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Make a diagram editable | Hydranium | EMF Cloud">
+  <meta property="og:description" content="Use this when a GLSP diagram must write model changes back to the shared workspace. It is not needed for a read-only projection; a read-only diagram can stop…">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/documentation/hydranium/guides/editable-diagram/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Make a diagram editable | Hydranium | EMF Cloud">
+  <meta name="twitter:description" content="Use this when a GLSP diagram must write model changes back to the shared workspace. It is not needed for a read-only projection; a read-only diagram can stop…">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../../../../assets/js/theme.js"></script>
+  <script defer src="../../../../assets/js/copy.js"></script>
+  <script defer src="../../../../assets/js/scroll.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../../../">
+      <img src="../../../../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../../architecture/">Architecture</a></li>
+        <li><a href="../../../../ai/">AI</a></li>
+        <li><a href="../../../../migration/">Migration</a></li>
+        <li><a href="../../../../components/">Components</a></li>
+        <li><a href="../../../../documentation/" aria-current="page">Documentation</a></li>
+        <li><a href="../../../../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="docs wrap">
+  <div class="docs-sidebar">
+    <div class="docs-search" role="search" data-docs-search hidden>
+      <label class="visually-hidden" for="docs-search-input">Search the documentation</label>
+      <input class="docs-search__input" id="docs-search-input" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status">
+      <p class="visually-hidden" id="docs-search-status" role="status" aria-live="polite"></p>
+      <div class="docs-search__panel" id="docs-search-results" role="region" aria-label="Search results" hidden></div>
+    </div>
+    <details class="docs-menu">
+      <summary>Documentation menu</summary>
+    </details>
+    <nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul class="docs-nav__sets"><li><a href="../../../">Overview</a></li><li class="is-current-set"><a href="../../">Hydranium</a><div class="docs-nav__pages"><p class="docs-nav__group" id="docs-nav-group-0">Adopting</p><ul aria-labelledby="docs-nav-group-0"><li><a href="../../adopting/getting-started/">Getting started</a></li><li><a href="../../adopting/packages/">Packages</a></li><li><a href="../../adopting/requirements/">Requirements</a></li><li><a href="../../adopting/troubleshooting/">Troubleshooting</a></li><li><a href="../../adopting/status/">Status and limitations</a></li></ul><p class="docs-nav__group" id="docs-nav-group-1">Concepts</p><ul aria-labelledby="docs-nav-group-1"><li><a href="../../concepts/how-it-works/">How it works</a></li><li><a href="../../concepts/customizing-services/">Customizing services</a></li><li><a href="../../concepts/customizing-names-and-scope/">Customizing names, scope and visibility</a></li><li><a href="../../concepts/document-layers/">The four document layers</a></li></ul><p class="docs-nav__group" id="docs-nav-group-2">Guides</p><ul aria-labelledby="docs-nav-group-2"><li><a href="../coding-agent-skills/">Work with coding-agent skills</a></li><li><a href="../add-validation-check/">Add a validation check</a></li><li><a href="../ship-a-standard-library/">Ship a standard library</a></li><li><a href="../translate-your-language/">Translate your language</a></li><li><a href="../test-your-language/">Test your language</a></li><li><a href="../data-server-method/">Add a data-server method</a></li><li><a href="./" aria-current="page">Make a diagram editable</a></li><li><a href="../connect-a-data-client/">Connect a data client</a></li><li><a href="../host-in-theia/">Host in Theia</a></li><li><a href="../host-in-a-browser/">Host in a browser</a></li><li><a href="../host-in-vscode/">Host in VS Code</a></li><li><a href="../compose-a-server/">Compose a server by hand</a></li></ul></div></li><li><a href="../../../modelhub/">Model Hub</a></li><li><a href="../../../modelserver/">EMF Model Server</a></li></ul></nav>
+  </div>
+  <article class="docs-main" id="content" tabindex="-1">
+    <div class="prose docs-content" data-pagefind-body>
+<h1 id="make-a-diagram-editable">Make a diagram editable</h1>
+<p class="callout callout--warning docs-status" data-pagefind-ignore><span class="callout__title">Alpha.</span> The Hydranium API still changes between releases, so pin exact versions. <a href="../../adopting/status/">Status and limitations</a></p>
+
+<details class="docs-toc-inline" data-pagefind-ignore><summary>On this page</summary><nav aria-label="On this page"><ul><li class="docs-toc__l2"><a href="#the-seam">The seam</a></li><li class="docs-toc__l2"><a href="#steps">Steps</a></li><li class="docs-toc__l2"><a href="#a-diagram-that-writes-more-than-one-file">A diagram that writes more than one file</a></li><li class="docs-toc__l2"><a href="#how-you-know-it-worked">How you know it worked</a></li><li class="docs-toc__l2"><a href="#what-this-guide-does-not-give">What this guide does not give</a></li></ul></nav></details>
+
+<p>Use this when a GLSP diagram must write model changes back to the shared
+workspace. It is not needed for a read-only projection; a read-only diagram can
+stop at a model state and GModel factory.</p>
+<p>Heads: GLSP · LSP · data</p>
+<h2 id="the-seam">The seam</h2>
+<p>The framework supplies the lifecycle around a diagram, but the adopter owns the
+diagram language, GModel factory, source storage, operation handlers, and
+configuration. <code>AbstractHydraniumGlspDiagramModule</code> is the per-diagram seam; the
+app module is process-wide. The recording command turns an AST mutation into a
+shared-model update, so the LSP and data heads observe the same write. See
+<a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/packages/glsp-server/README.md">GLSP server</a> and
+<a href="../host-in-a-browser/">Host in a browser</a> for host-specific bring-up.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Subclass the diagram module and bind the model state, storage,
+configuration, GModel factory, and submission handler. The module declares
+no grammar: a session uses the language its loaded document routes to.</li>
+</ol>
+<!-- snippet-preamble
+import type { BindingTarget, DiagramConfiguration, GModelFactory, ModelState, ModelSubmissionHandler, SourceModelStorage } from '@eclipse-glsp/server';
+declare const AppModelState: BindingTarget<ModelState>;
+declare const AppModelStorage: BindingTarget<SourceModelStorage>;
+declare const AppDiagramConfiguration: BindingTarget<DiagramConfiguration>;
+declare const AppGModelFactory: BindingTarget<GModelFactory>;
+declare const AppSubmissionHandler: BindingTarget<ModelSubmissionHandler>;
+-->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { AbstractHydraniumGlspDiagramModule } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/glsp-server'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> class</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> AppDiagramModule</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> extends</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> AbstractHydraniumGlspDiagramModule</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   readonly</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> diagramType</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'app-diagram'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   protected</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> override</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> bindModelState</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">()</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> BindingTarget</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">ModelState</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      return</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> AppModelState;</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   protected</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> override</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> bindSourceModelStorage</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">()</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> BindingTarget</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">SourceModelStorage</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      return</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> AppModelStorage;</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   protected</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> override</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> bindDiagramConfiguration</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">()</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> BindingTarget</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">DiagramConfiguration</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      return</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> AppDiagramConfiguration;</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   protected</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> override</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> bindGModelFactory</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">()</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> BindingTarget</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">GModelFactory</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      return</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> AppGModelFactory;</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   protected</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> override</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> bindModelSubmissionHandler</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">()</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> BindingTarget</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">ModelSubmissionHandler</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      return</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> AppSubmissionHandler;</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
+<ol start="2">
+<li>
+<p>Add an operation handler for every edit the diagram offers. Change
+<code>sourceRoot</code> inside a <code>HydraniumGlspRecordingCommand</code>: the operation works
+on a copy nobody else sees, writes the change once when it completes, and
+undo and redo apply that one change. The rules that keep it working:</p>
+<ul>
+<li>Resolve nodes in <code>createCommand</code> or in the command: both run inside the
+operation, so a node of the diagram's document resolves to the copy.</li>
+<li>Edit another document through <code>modelState.operationRootOf(uri)</code>, never
+through a root read from the model service.</li>
+<li>A node of the copy belongs to no document. Pass
+<code>modelState.builtNodeOf(node)</code> to anything that looks a document up: a
+scope, a qualified name.</li>
+<li>Build references with <code>modelState.referenceTo(target, source)</code>, and ask
+for reference candidates with
+<code>modelState.referenceInfoOf(node, property)</code>, passed to
+<code>modelState.candidateProviderFor(node)?.find</code>. For a node not created
+yet, as in a palette, use
+<code>modelState.referenceInfoAt(container, path, property)</code>, with one
+<code>SyntheticStep</code> from <code>@hydranium/protocol</code> per level from <code>container</code>
+down to the new node.</li>
+<li>One gesture is one operation. Combine edits in a <code>CompoundOperation</code>,
+and never dispatch an operation and await it from a GModel factory, a
+submit or an undo: the two wait for each other forever.</li>
+</ul>
+<p><a href="https://github.com/eclipse-emfcloud/hydranium/blob/37204bf4674296a1fbaa8e1f02e58fdcb394b1de/docs/contributing/design/glsp-operations.md">GLSP operations</a> explains each
+rule, and what runs again on undo and redo.</p>
+</li>
+</ol>
+<!-- snippet-preamble
+import type { Command, CreateNodeOperation, MaybePromise } from '@eclipse-glsp/server';
+import { JsonCreateNodeOperationHandler } from '@eclipse-glsp/server';
+import { HydraniumGlspRecordingCommand, ReconcilingTransferHydraniumGlspState } from '@hydranium/glsp-server';
+import type { AstNode } from '@hydranium/langium';
+import type { TransferElement } from '@hydranium/protocol';
+type AppNode = AstNode & { name: string };
+type AppRoot = AstNode & { readonly $type: 'AppRoot'; nodes: AppNode[] };
+type AppSourceModel = TransferElement & { nodes: AppNode[] };
+class AppGlspState extends ReconcilingTransferHydraniumGlspState<AppRoot, { AppRoot: AppSourceModel }> {}
+declare const appState: AppGlspState;
+declare const createAppNode: (operation: CreateNodeOperation) => AppNode;
+-->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">class</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> AppCreateNodeOperationHandler</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> extends</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> JsonCreateNodeOperationHandler</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   declare</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> protected</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> modelState</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> typeof</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> appState;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   override</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> readonly</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> label</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'Create node'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   override</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> readonly</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> elementTypeIds</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> [</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'app-node'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">];</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   override</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> createCommand</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">operation</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> CreateNodeOperation</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> MaybePromise</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">Command</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> |</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> undefined</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> node</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> createAppNode</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(operation);</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">      return</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> HydraniumGlspRecordingCommand</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelState, </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'Create node'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, () </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">         this</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.modelState.sourceRoot.nodes.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">push</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(node);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      });</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
+<p>The concrete command can be a thin adopter subclass, as in the example's
+<code>OrderFlowCommand</code>; the important part is that the handler mutates the
+framework state through the recording-command path rather than changing a
+detached projection or only the GModel.</p>
+<ol start="3">
+<li>Preserve GLSP's default operation handlers when adding yours. The base
+<code>DiagramModule</code> binds <code>CompoundOperationHandler</code> and
+<code>LayoutOperationHandler</code>; omitting <code>super.configureOperationHandlers(...)</code>
+silently removes both.</li>
+</ol>
+<!-- snippet-preamble
+import type { InstanceMultiBinding, OperationHandlerConstructor } from '@eclipse-glsp/server';
+import { AbstractHydraniumGlspDiagramModule } from '@hydranium/glsp-server';
+import type { BindingTarget, DiagramConfiguration, GModelFactory, ModelState, ModelSubmissionHandler, SourceModelStorage } from '@eclipse-glsp/server';
+declare abstract class AppDiagramModule extends AbstractHydraniumGlspDiagramModule {
+   readonly diagramType: string;
+   protected bindModelState(): BindingTarget<ModelState>;
+   protected bindSourceModelStorage(): BindingTarget<SourceModelStorage>;
+   protected bindDiagramConfiguration(): BindingTarget<DiagramConfiguration>;
+   protected bindGModelFactory(): BindingTarget<GModelFactory>;
+   protected bindModelSubmissionHandler(): BindingTarget<ModelSubmissionHandler>;
+}
+declare const AppCreateNodeOperationHandler: OperationHandlerConstructor;
+-->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> class</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> AppDiagramModuleWithHandlers</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> extends</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> AppDiagramModule</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">   protected</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> override</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> configureOperationHandlers</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">binding</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657"> InstanceMultiBinding</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">OperationHandlerConstructor</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>)</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">:</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> void</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span class="line"><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">      super</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">configureOperationHandlers</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(binding);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      binding.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">add</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(AppCreateNodeOperationHandler);</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   }</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></div>
+<ol start="4">
+<li>Start the GLSP server with the app module and the diagram module. Use the
+same shared services tree as the LSP and data heads so a diagram write is
+visible to text and data clients.</li>
+</ol>
+<!-- snippet-preamble
+import type { MessageConnection } from 'vscode-jsonrpc';
+import type { ServerSharedServices } from '@hydranium/core';
+declare const shared: ServerSharedServices & { readonly lsp: { readonly Connection: MessageConnection } };
+declare const AppDiagramModuleWithHandlers: new () => import('@hydranium/glsp-server').AbstractHydraniumGlspDiagramModule;
+-->
+<div class="code-block"><p class="code-block__title">TypeScript</p><pre class="shiki shiki-themes github-light-default github-dark-default" style="--shiki-light:#1f2328;--shiki-dark:#e6edf3;--shiki-light-bg:#ffffff;--shiki-dark-bg:#0d1117" tabindex="0"><code><span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { ServerModule } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@eclipse-glsp/server'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { GlspClientLogger, HydraniumGlspAppModule } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/glsp-server'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { startGlspServer } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@hydranium/glsp-server/node'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">startGlspServer</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({</span></span>
+<span class="line"><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">   createLogger</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">caller</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =></span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> GlspClientLogger</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(shared, { component: caller }),</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   serverModule: </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> ServerModule</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">().</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">configureDiagramModule</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> AppDiagramModuleWithHandlers</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">()),</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   appModules: [</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">new</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> HydraniumGlspAppModule</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({ shared })],</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">   lspConnection: shared.lsp.Connection</span></span>
+<span class="line"><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">});</span></span></code></pre></div>
+<h2 id="a-diagram-that-writes-more-than-one-file">A diagram that writes more than one file</h2>
+<p>Some diagrams keep part of their state in a second file, such as a layout file
+beside the model. Build your state on <code>ReconcilingMultiDocumentGlspState</code> and
+name the extra file in an override of <code>trackWriteSet</code>, with
+<code>trackSecondaryDocument(uri)</code>. The diagram then writes its files together: if
+another client changed any of them since you read it, none is written, and the
+conflict resolver gets the whole set. Saving the diagram saves every file it
+has open.</p>
+<p>If the extra file may not exist yet, as on the first drag in a diagram that was
+never laid out, override <code>openForWrite</code> and create it there with
+<code>createSecondaryDocument</code>: a write never creates a file. Make the file's first
+text from an empty model with <code>ModelService.modelToText</code>, so it gets the
+ending a write would give it. If the write then fails before it lands, the
+diagram closes the file again, so the failed operation leaves no new file
+behind. The order-flow example's <code>OrderFlowGlspState</code> does this for its
+<code>.layout</code> file.</p>
+<p>Each extra file is checked against the version it had when the diagram last
+read its main file. To write over whatever another client did to it instead,
+override <code>secondaryBaseVersion</code> to return <code>'any'</code>.</p>
+<h2 id="how-you-know-it-worked">How you know it worked</h2>
+<p>Test each operation as the scaffold's diagram test does: start your diagram
+module in <code>makeGlspHarness</code> over a scratch workspace, open a document, dispatch
+the operation, and wait for the dirty state the server sends once the edit is
+written. Then assert the document's text, and that an undo and a redo take the
+change out and put it back. When the operation can affect another grammar,
+assert that document too.</p>
+<p>Check that the test can fail: remove the operation handler, or the write in
+its recording command, and the test must turn red. The order-flow example's
+version is <code>server/test/glsp/process-operations.integration.test.ts</code>, and
+<a href="../test-your-language/">Test your language</a> covers the rest.</p>
+<h2 id="what-this-guide-does-not-give">What this guide does not give</h2>
+<p>It does not provide a GModel factory, operation semantics, or a host client.
+Those are necessarily adopter-owned. It also does not make an arbitrary
+diagram safe to edit: validation, conflict handling, undo/redo policy, and the
+choice of primary versus secondary source documents remain part of the diagram
+design.</p>
+
+    </div>
+    <p class="docs-edit"><a href="https://github.com/eclipse-emfcloud/hydranium/edit/main/docs/guides/editable-diagram.md">Edit this page on GitHub</a></p>
+  </article>
+  <nav class="docs-toc" aria-labelledby="docs-toc-title"><p class="docs-toc__title" id="docs-toc-title">On this page</p><ul><li class="docs-toc__l2"><a href="#the-seam">The seam</a></li><li class="docs-toc__l2"><a href="#steps">Steps</a></li><li class="docs-toc__l2"><a href="#a-diagram-that-writes-more-than-one-file">A diagram that writes more than one file</a></li><li class="docs-toc__l2"><a href="#how-you-know-it-worked">How you know it worked</a></li><li class="docs-toc__l2"><a href="#what-this-guide-does-not-give">What this guide does not give</a></li></ul></nav>
+</div>
+<script defer src="../../../../assets/js/docs-search.js"></script>
+<script type="module" src="../../../../assets/js/diagrams.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../../../../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

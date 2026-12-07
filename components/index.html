@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+  <title>Components: Hydranium, Langium, GLSP, Theia and EMF Model Server | EMF Cloud</title>
+  <meta name="description" content="The open-source components behind EMF Cloud modeling tools: what Hydranium, Langium, GLSP, Theia, VS Code, JSON Forms, Model Hub and Model Server each do.">
+  
+  <link rel="canonical" href="https://eclipse.dev/emfcloud/components/">
+  <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EMF Cloud">
+  <meta property="og:title" content="Components: Hydranium, Langium, GLSP, Theia and EMF Model Server | EMF Cloud">
+  <meta property="og:description" content="The open-source components behind EMF Cloud modeling tools: what Hydranium, Langium, GLSP, Theia, VS Code, JSON Forms, Model Hub and Model Server each do.">
+  <meta property="og:url" content="https://eclipse.dev/emfcloud/components/">
+  <meta property="og:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta property="og:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Components: Hydranium, Langium, GLSP, Theia and EMF Model Server | EMF Cloud">
+  <meta name="twitter:description" content="The open-source components behind EMF Cloud modeling tools: what Hydranium, Langium, GLSP, Theia, VS Code, JSON Forms, Model Hub and Model Server each do.">
+  <meta name="twitter:image" content="https://eclipse.dev/emfcloud/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EMF Cloud: modeling tools with text, diagrams and forms on one live model. A process text, a diagram and a form connected to one model.">
+  <script defer src="../assets/js/theme.js"></script>
+  <script defer src="../assets/js/copy.js"></script>
+  <script defer src="../assets/js/scroll.js"></script>
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../">
+      <img src="../assets/img/logo.png" alt="" role="presentation" width="48" height="28">
+      <span>EMF Cloud</span>
+    </a>
+    <details class="menu">
+      <summary><span class="menu__closed">Menu</span><span class="menu__open">Close</span></summary>
+    </details>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../architecture/">Architecture</a></li>
+        <li><a href="../ai/">AI</a></li>
+        <li><a href="../migration/">Migration</a></li>
+        <li><a href="../components/" aria-current="page">Components</a></li>
+        <li><a href="../documentation/">Documentation</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li class="site-nav__icon">
+          <a href="https://github.com/eclipse-emfcloud">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="visually-hidden">EMF Cloud on GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" data-state="system" hidden>
+      <svg class="theme-toggle__icon" data-icon="system" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"/></svg>
+      <svg class="theme-toggle__icon" data-icon="light" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon" data-icon="dark" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+      <span class="theme-toggle__label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-head wrap" aria-labelledby="page-title">
+  <h1 id="page-title">The components of the stack</h1>
+  <p class="lead">Hydranium is the EMF Cloud component most new tools start with. It builds on Eclipse projects that are developed under Eclipse Foundation governance. Model Hub and the EMF Model Server cover narrower cases.</p>
+</section>
+
+<section class="section wrap" aria-labelledby="core">
+  <h2 id="core" class="visually-hidden">Core</h2>
+  <article class="component component--main" aria-labelledby="hydranium">
+    <div class="component__id">
+      <picture>
+        <source srcset="../assets/img/hydranium-logo-dark.svg" media="(prefers-color-scheme: dark)" data-theme-variant="dark">
+        <img src="../assets/img/hydranium-logo.svg" width="140" height="140" alt="Hydranium logo">
+      </picture>
+      <h3 id="hydranium">Hydranium</h3>
+      <p class="muted">EMF Cloud. MIT license.</p>
+    </div>
+    <div class="component__body prose">
+      <p>Text, diagrams and forms on one live model, for modeling languages built on Langium. One server holds the model and serves it through an LSP head for text, a GLSP head for diagrams and a typed data API for forms, trees and generators. It runs as a Node process for VS Code and Theia, or in a web worker in the browser. <code>hydranium-cli</code> scaffolds projects and validates models from the terminal.</p>
+      <div class="callout callout--warning">
+        <p>Hydranium is alpha. Every merge publishes a prerelease to npm, and the API still changes between releases, so pin exact versions and use the same version for every <code>@hydranium/*</code> package. <a href="../documentation/hydranium/adopting/status/">Status and limitations</a></p>
+      </div>
+      <p>Alpha refers to the API. Three protocol heads already run on one shared workspace, in the live demo and in the examples. Use Hydranium now if you can track releases closely and adapt your code when an API moves. If you need a stable dependency for a product on a fixed schedule, wait. Releases have no changelog yet.</p>
+      <dl class="props component__facts">
+        <dt>Server</dt><dd><code>@hydranium/core</code>, <code>data-server</code>, <code>glsp-server</code>, <code>langium</code> (pins one exact Langium version)</dd>
+        <dt>Clients</dt><dd><code>@hydranium/protocol</code>, plus client packages for Theia, VS Code and a plain web page</dd>
+        <dt>Tooling</dt><dd><code>@hydranium/cli</code>, <code>@hydranium/conformance</code></dd>
+        <dt>Versions</dt><dd>Node, Langium, GLSP and Theia versions for the current release: <a href="../documentation/hydranium/adopting/requirements/">Requirements</a></dd>
+      </dl>
+      <p class="next-links"><a href="../documentation/hydranium/adopting/getting-started/">Get started<span class="visually-hidden"> with Hydranium</span></a> <a href="../documentation/hydranium/">Documentation<span class="visually-hidden"> for Hydranium</span></a> <a href="https://github.com/eclipse-emfcloud/hydranium">Source on GitHub<span class="visually-hidden"> for Hydranium</span></a> <a href="https://eclipse-emfcloud.github.io/hydranium/">Live demo</a></p>
+    </div>
+  </article>
+</section>
+
+<section class="section wrap" aria-labelledby="built-on">
+  <h2 id="built-on">Built on</h2>
+  <div class="components">
+    <article class="component" aria-labelledby="langium">
+      <div class="component__id"><h3 id="langium">Eclipse Langium</h3><p class="muted">MIT license</p></div>
+      <div class="component__body prose">
+        <p>A language engineering toolkit in TypeScript. From a grammar it generates the parser and the AST types, and it provides linking, scoping, validation, the workspace index and a language server. Hydranium's shared workspace runs on Langium's document pipeline.</p>
+        <p class="next-links"><a href="https://langium.org/">langium.org</a> <a href="https://langium.org/docs/">Documentation<span class="visually-hidden"> for Eclipse Langium</span></a></p>
+      </div>
+    </article>
+    <article class="component" aria-labelledby="glsp">
+      <div class="component__id"><h3 id="glsp">Eclipse GLSP</h3><p class="muted">EPL-2.0 or GPL-2.0 with Classpath exception</p></div>
+      <div class="component__body prose">
+        <p>The Graphical Language Server Platform: a client-server protocol and framework for web-based diagram editors. Hydranium's GLSP head derives diagrams from the model and writes diagram edits back. GLSP also ships an MCP server package that lets agents inspect and edit GLSP diagrams. Hydranium does not enable it by default.</p>
+        <p class="next-links"><a href="https://eclipse.dev/glsp/">eclipse.dev/glsp</a> <a href="https://eclipse.dev/glsp/documentation/">Documentation<span class="visually-hidden"> for Eclipse GLSP</span></a> <a href="../ai/#mcp">GLSP and MCP</a></p>
+      </div>
+    </article>
+    <article class="component" aria-labelledby="theia">
+      <div class="component__id"><h3 id="theia">Eclipse Theia</h3><p class="muted">EPL-2.0 or GPL-2.0 with Classpath exception</p></div>
+      <div class="component__body prose">
+        <p>A platform for building tools and IDEs that run in the browser or as Electron desktop apps. Hydranium ships client packages for Theia. In GLSP's Theia integration, Theia AI connects agents to the GLSP MCP server without configuration.</p>
+        <p class="next-links"><a href="https://theia-ide.org/">theia-ide.org</a> <a href="https://theia-ide.org/docs/">Documentation<span class="visually-hidden"> for Eclipse Theia</span></a></p>
+      </div>
+    </article>
+    <article class="component" aria-labelledby="vscode">
+      <div class="component__id"><h3 id="vscode">VS Code</h3><p class="muted">Code - OSS: MIT license</p></div>
+      <div class="component__body prose">
+        <p>A VS Code extension starts the same language server. Text runs through the language client, and the diagram and forms run in webviews. Hydranium ships the client packages for this setup.</p>
+        <p class="next-links"><a href="https://code.visualstudio.com/">code.visualstudio.com</a> <a href="https://code.visualstudio.com/api">Extension API<span class="visually-hidden"> of VS Code</span></a></p>
+      </div>
+    </article>
+    <article class="component" aria-labelledby="jsonforms">
+      <div class="component__id"><h3 id="jsonforms">JSON Forms</h3><p class="muted">MIT license</p></div>
+      <div class="component__body prose">
+        <p>Forms rendered from a JSON Schema and a UI schema, for React, Angular and Vue. It is one option for forms on the data API. There is no integration package: the data API is a typed data source, so you connect it, or plain React or Vue, in your own code.</p>
+        <p class="next-links"><a href="https://jsonforms.io/">jsonforms.io</a> <a href="https://jsonforms.io/docs/">Documentation<span class="visually-hidden"> for JSON Forms</span></a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="alternatives">
+  <h2 id="alternatives">For narrower cases</h2>
+  <div class="components">
+    <article class="component" aria-labelledby="modelhub">
+      <div class="component__id"><h3 id="modelhub">Model Hub</h3><p class="muted">EMF Cloud. EPL-2.0 or MIT.</p></div>
+      <div class="component__body prose">
+        <p>A TypeScript model management framework for tools without text editing or reference indexing, where JSON files are fine. Model services run JSON Patch commands on command stacks with undo and redo. Contributions add persistence, validation and triggers. It has an integration for Theia.</p>
+        <p class="next-links"><a href="../documentation/modelhub/">Documentation<span class="visually-hidden"> for Model Hub</span></a> <a href="https://github.com/eclipse-emfcloud/modelhub">Source on GitHub<span class="visually-hidden"> for Model Hub</span></a></p>
+      </div>
+    </article>
+    <article class="component" aria-labelledby="modelserver">
+      <div class="component__id"><h3 id="modelserver">EMF Model Server</h3><p class="muted">EMF Cloud. EPL-2.0 or MIT.</p></div>
+      <div class="component__body prose">
+        <p>A Java server that exposes existing EMF models to web editors over REST and JSON-RPC, with editing and undo. Clients exist for Java and TypeScript (<code>@eclipse-emfcloud/modelserver-client</code>), with integrations for Theia and GLSP. Use it as a bridge while models cannot move. The <a href="../migration/#bridge">migration page</a> compares the bridge with migrating.</p>
+        <p class="next-links"><a href="../documentation/modelserver/">Documentation<span class="visually-hidden"> for the EMF Model Server</span></a> <a href="https://github.com/eclipse-emfcloud/emfcloud-modelserver">Source on GitHub<span class="visually-hidden"> for the EMF Model Server</span></a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="site-footer__about">
+      <h2>EMF Cloud</h2>
+      <p>EMF Cloud is an <a href="https://projects.eclipse.org/projects/ecd.emfcloud">Eclipse Foundation project</a> within <a href="https://projects.eclipse.org/projects/ecd">Eclipse Cloud Development</a>. Its <a href="https://projects.eclipse.org/projects/ecd.emfcloud/who">project leads</a> are Eugen Neufeld, Philip Langer and Maximilian Koegel.</p>
+    </section>
+    <section>
+      <h2>Related projects</h2>
+      <ul>
+        <li><a href="https://eclipse.dev/glsp/">Eclipse GLSP</a></li>
+        <li><a href="https://langium.org/">Eclipse Langium</a></li>
+        <li><a href="https://theia-ide.org/">Eclipse Theia</a></li>
+        <li><a href="https://jsonforms.io/">JSON Forms</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="https://www.eclipse.org/legal/privacy.php">Privacy policy</a></li>
+        <li><a href="https://www.eclipse.org/legal/termsofuse.php">Terms of use</a></li>
+        <li><a href="https://www.eclipse.org/legal/copyright.php">Copyright</a></li>
+        <li><a href="https://www.eclipse.org/legal/">Legal</a></li>
+      </ul>
+    </section>
+    <div class="site-footer__funding">
+      <img src="../assets/img/BMBF_Logo.svg" alt="Funded by the German Federal Ministry of Education and Research" width="168" height="104" loading="lazy">
+    </div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2375e895e9be4dc1a3672df5c8b9d320"}'></script>
+</body>
+</html>

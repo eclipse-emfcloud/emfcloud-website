@@ -1,1 +1,38 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>https://www.eclipse.dev/emfcloud/documentation/overview/</loc></url><url><loc>https://www.eclipse.dev/emfcloud/documentation/gettingstarted/</loc></url><url><loc>https://www.eclipse.dev/emfcloud/documentation/approaches/</loc></url><url><loc>https://www.eclipse.dev/emfcloud/documentation/langiumapproach/</loc></url><url><loc>https://www.eclipse.dev/emfcloud/documentation/modelhubapproach/</loc></url><url><loc>https://www.eclipse.dev/emfcloud/documentation/emf/</loc></url><url><loc>https://www.eclipse.dev/emfcloud/documentation/additionals/</loc></url><url><loc>https://www.eclipse.dev/emfcloud/categories/</loc></url><url><loc>https://www.eclipse.dev/emfcloud/contact/</loc></url><url><loc>https://www.eclipse.dev/emfcloud/documentation/</loc></url><url><loc>https://www.eclipse.dev/emfcloud/</loc></url><url><loc>https://www.eclipse.dev/emfcloud/support/</loc></url><url><loc>https://www.eclipse.dev/emfcloud/tags/</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://eclipse.dev/emfcloud/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/ai/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/architecture/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/components/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/adopting/getting-started/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/adopting/packages/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/adopting/requirements/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/adopting/status/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/adopting/troubleshooting/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/concepts/customizing-names-and-scope/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/concepts/customizing-services/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/concepts/document-layers/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/concepts/how-it-works/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/guides/add-validation-check/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/guides/coding-agent-skills/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/guides/compose-a-server/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/guides/connect-a-data-client/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/guides/data-server-method/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/guides/editable-diagram/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/guides/host-in-a-browser/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/guides/host-in-theia/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/guides/host-in-vscode/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/guides/ship-a-standard-library/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/guides/test-your-language/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/hydranium/guides/translate-your-language/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/modelhub/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/modelhub/contributions/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/modelhub/diagram-editors/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/modelhub/form-editors/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/modelhub/model-hub-api/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/documentation/modelserver/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/migration/</loc></url>
+  <url><loc>https://eclipse.dev/emfcloud/support/</loc></url>
+</urlset>
